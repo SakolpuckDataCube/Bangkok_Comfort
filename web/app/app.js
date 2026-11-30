@@ -119,7 +119,7 @@ const ROLES = {
 };
 const S = {
   user: store.get("user", null),
-  hour: 14, start: "N01", goal: "N21", profile: "auto", ask: null,
+  hour: 14, start: "N01", goal: "N21", startPoi: null, goalPoi: null, profile: "auto", ask: null,
   tour: {hour: 14, start: "P01", duration: 120, need: "none", interest: "all", replan: null},
   report: {last: null, file: null, edge: "E-TNA-01", period: "night"},
   prefs: Object.assign({fs: 16, hc: false, speed: "normal", voice: false}, store.get("prefs", {})),
@@ -175,10 +175,10 @@ const MAP = {
       try { const r = await fetch(OSM_TILE.replace("{z}/{x}/{y}", "15/25649/15127"), {signal: timeout(4000)}); if (!r.ok) throw 0; style = RASTER; this.mode = "raster"; }
       catch { this.mode = "offline"; }
     }
-    const m = this.m = new maplibregl.Map({container: "map", style, center: [100.5143, 13.7388], zoom: 16, pitch: 56, bearing: -28,
+    const m = this.m = new maplibregl.Map({container: "map", style, center: [100.5116, 13.7382], zoom: 16, pitch: 56, bearing: -28,
       maxPitch: 70, attributionControl: false, antialias: true});
     m.addControl(new maplibregl.NavigationControl({visualizePitch: true}), "bottom-right");
-    m.addControl(new maplibregl.AttributionControl({compact: false, customAttribution: "เส้นทาง: Comfort Router demo (พิกัด schematic)"}), "bottom-right");
+    m.addControl(new maplibregl.AttributionControl({compact: false, customAttribution: "เส้นทางเดิน: © OpenStreetMap contributors (ODbL) · คะแนนเป็นข้อมูลจำลอง"}), "bottom-right");
     m.on("load", () => {
       this.setup(); this.ready = true;
       this.phase(document.body.dataset.phase); if (SUN[S.hour]) this.light(SUN[S.hour], document.body.dataset.phase);
@@ -293,14 +293,21 @@ function hull(P){
   const h = lo.slice(0, -1).concat(up.slice(0, -1)); h.push(h[0]); return h;
 }
 const line = coords => ({type: "Feature", properties: {}, geometry: {type: "LineString", coordinates: coords}});
-const edgeLine = id => { const e = EDGE[id]; return line([ll(e.from), ll(e.to)]); };
-const edgeMid = id => { const e = EDGE[id]; return [(NODE[e.from].lon + NODE[e.to].lon) / 2, (NODE[e.from].lat + NODE[e.to].lat) / 2]; };
+// เส้นของ edge ตามทางเดินจริงใน OSM ([lat, lon] จาก API -> [lon, lat] ของ MapLibre) ไม่มีก็ใช้เส้นตรง
+const edgeCoords = (id, from) => { const e = EDGE[id], g = e.geometry && e.geometry.length > 1 ? e.geometry.map(([la, lo]) => [lo, la]) : [ll(e.from), ll(e.to)];
+  return from === e.to ? g.slice().reverse() : g; };
+const edgeLine = id => line(edgeCoords(id));
+const edgeMid = id => { const g = edgeCoords(id); return g[Math.floor(g.length / 2)]; };
+// เส้นทางทั้งเส้น: ต่อ edge ตามลำดับการเดิน nodes[i] -> nodes[i+1]
+const routeCoords = r => { const out = []; (r.edge_ids || []).forEach((id, i) => { const g = edgeCoords(id, r.nodes[i]); out.push(...(out.length ? g.slice(1) : g)); });
+  return out.length ? out : (r.nodes || []).map(ll); };
+const packCenter = () => { const xs = PACK.nodes.map(n => n.lon), ys = PACK.nodes.map(n => n.lat); return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2]; };
 const netFeatures = () => PACK.edges.map(e => edgeLine(e.id));
 function mapModeText(){
   return {vector: "แผนที่ฐาน OpenStreetMap ผ่าน OpenFreeMap · เงาอาคารคำนวณในเบราว์เซอร์จากความสูงอาคารใน OSM",
     raster: "แผนที่ฐาน OpenStreetMap (ไม่มีอาคาร 3 มิติ)",
     offline: '<span class="offline">' + ic("warn") + "ออฟไลน์</span> โหลดแผนที่ฐานไม่ได้ แสดงเฉพาะโครงข่ายทางเดินของ demo"}[MAP.mode]
-    + " · เส้นทางลากตามพิกัด schematic ใน nodes.csv จึงยังไม่ทับแนวถนนจริงทุกช่วง";
+    + " · เส้นทางลากตามทางเดินจริงใน OpenStreetMap บางจุดเชื่อมต่อเป็นค่าประมาณ (ดู coord_source ใน nodes.csv)";
 }
 
 /* =====================================================================
@@ -396,6 +403,10 @@ function speak(text){
   speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "th-TH"; u.rate = .95; speechSynthesis.speak(u);
 }
 const poiOptions = (sel, key = "node") => PACK.pois.map(p => `<option value="${esc(p[key])}" ${p[key] === sel ? "selected" : ""}>${esc(p.name_th)}</option>`).join("");
+// ตัวเลือกต้นทาง/ปลายทางใช้ POI id เป็นค่า จำ POI ที่เลือกไว้ ถ้า node เปลี่ยนจากทางอื่น (เช่นพิมพ์ถาม) ใช้ POI แรกของ node นั้น
+const pickPoi = (poiId, node) => POI[poiId] && POI[poiId].node === node ? poiId : (PACK.pois.find(p => p.node === node) || {}).id;
+const pointOptions = (poiId, node) => { const sel = pickPoi(poiId, node);
+  return PACK.pois.map(p => `<option value="${esc(p.id)}" ${p.id === sel ? "selected" : ""}>${esc(p.name_th)}</option>`).join("") + (sel ? "" : `<option value="" selected>${esc(nodeName(node))}</option>`); };
 
 /* =====================================================================
    LOGIN
@@ -445,10 +456,10 @@ function pageLogin(v){
     $("#facts").innerHTML = `<span class="lift num">${Math.round(r.length_m)} ม. · ${Math.round(r.duration_min)} นาที จาก ${esc(shortName(rr.start.name)[0])}</span>
       <span class="lift num">ร่มเงา ${r.scores.shade}/100 ตอน ${pad2(S.hour)}:00</span><span class="lift">พื้นที่นำร่อง เยาวราช ถึง ตลาดน้อย</span>`;
     MAP.scene(() => {
-      MAP.set("route", [line(r.nodes.map(ll))]); MAP.set("net", netFeatures());
+      MAP.set("route", [line(routeCoords(r))]); MAP.set("net", netFeatures());
       MAP.marker(ll(r.nodes[0]), `<div class="puck">${ic("train")}</div>`); MAP.marker(ll(r.nodes.at(-1)), `<div class="puck">${ic("cup")}</div>`, "goal");
       const mobile = innerWidth < 900;
-      MAP.m.jumpTo({center: [100.5152, 13.7387], zoom: mobile ? 15.6 : 16.3, pitch: 60, bearing: -40});
+      MAP.m.jumpTo({center: packCenter(), zoom: mobile ? 15.6 : 16.3, pitch: 60, bearing: -40});
       if (!mobile) MAP.m.setPadding({left: Math.min(innerWidth * .35, 520), right: 470, top: 0, bottom: 0});
       MAP.startSpin();
     });
@@ -522,6 +533,21 @@ function pageRoute(v){
   };
   renderRoute();
 }
+/* อากาศตอนนี้ (Open-Meteo) cache ฝั่งเบราว์เซอร์ 10 นาที เซิร์ฟเวอร์ก็ cache อีกชั้น */
+const weatherNow = () => cached("wx|" + Math.floor(Date.now() / 600000), () => api.get("/api/weather"));
+async function renderWeather(){
+  let w; try { w = await weatherNow(); } catch { w = null; }
+  const el = $("#wx"); if (!el) return;
+  if (!w || !w.live){ el.hidden = false; el.innerHTML = `<p class="small muted" style="margin:0">${ic("warn")} ${esc((w && w.message_th) || "ดึงข้อมูลอากาศไม่ได้ตอนนี้")} · เส้นทางยังใช้งานได้ตามปกติ</p>`; return; }
+  const at = (w.observed_at || "").slice(11, 16), f1 = v => v == null ? "-" : Number(v).toFixed(0);
+  const bits = [`${f1(w.temperature_c)}°C รู้สึกเหมือน ${f1(w.apparent_c)}°C`, w.summary_th, `UV ${f1(w.uv_index)}`,
+    w.pm2_5 != null ? `PM2.5 ${f1(w.pm2_5)} µg/m³ (${w.pm2_5_level_th})` : ""].filter(Boolean);
+  el.hidden = false;
+  el.innerHTML = `<p class="eyebrow">อากาศตอนนี้ ${at ? at + " น." : ""} <span class="tag ${w.stale ? "warn" : "ok"}">${w.stale ? "ข้อมูลเก่า ต่อเน็ตไม่ได้" : "ข้อมูลจริง"}</span></p>
+    <p class="num" style="margin:0;color:var(--ink-2)">${bits.map(esc).join(" · ")}</p>
+    ${(w.advice_th || []).length ? `<ul class="caveats" style="margin-top:8px">${w.advice_th.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+    <p class="small muted" style="margin:6px 0 0">${esc(w.attribution)} · PM2.5 จากแบบจำลอง ไม่ใช่สถานีวัด · ยังไม่ได้ใช้ปรับคะแนนเส้นทาง</p>`;
+}
 async function curRoute(){ const rr = await routesFor(S.hour); return rr.routes.find(r => r.profile === S.profile) || rr.routes[0]; }
 async function renderRoute(){
   const box = $("#rs"); if (!box) return;
@@ -541,9 +567,9 @@ async function renderRoute(){
   box.innerHTML = `
     <div class="sec">
       <div class="picker">
-        <span class="d"></span><select class="input" id="selA" aria-label="จุดเริ่มต้น">${poiOptions(S.start)}</select>
+        <span class="d"></span><select class="input" id="selA" aria-label="จุดเริ่มต้น">${pointOptions(S.startPoi, S.start)}</select>
         <button class="iconbtn swap" id="swapBtn" aria-label="สลับต้นทางและปลายทาง">${ic("swap")}</button>
-        <span class="d g"></span><select class="input" id="selB" aria-label="จุดหมาย">${poiOptions(S.goal)}</select>
+        <span class="d g"></span><select class="input" id="selB" aria-label="จุดหมาย">${pointOptions(S.goalPoi, S.goal)}</select>
       </div>
       <button class="btn quiet sm" id="askToggle" style="margin-top:10px" aria-expanded="${!!ask}">${ic("chat")}พิมพ์บอกเองว่าจะไปไหน</button>
       <form class="askbox" id="askForm" ${ask ? "" : "hidden"}>
@@ -555,6 +581,7 @@ async function renderRoute(){
         ${esc(nodeName(ask.res.parsed.start.node))} → ${esc(nodeName(ask.res.parsed.goal.node))} · ${pad2(ask.res.parsed.hour)}:00${ask.res.parsed.interests.length ? " · สนใจ " + ask.res.parsed.interests.map(esc).join(", ") : ""}
         ${ask.res.fallback_reason ? `<div class="small muted" style="margin-top:4px">${esc(ask.res.fallback_reason)}</div>` : ""}</div>` : ""}
     </div>
+    <div class="sec" id="wx" aria-live="polite" hidden></div>
     <div class="sec">
       <div class="timehead">
         <div><div class="clock num">${pad2(S.hour)}:00</div><div class="small muted" style="margin-top:6px">${dateTh()} · ${esc(sun.mode)}</div></div>
@@ -596,6 +623,7 @@ async function renderRoute(){
     <div class="sec"><p class="small muted" style="margin:0">${esc(r.notes.join(" · "))}</p></div>`;
 
   dialSVG($("#dial"), S.hour);
+  renderWeather();
   $("#hour").oninput = e => { S.hour = +e.target.value; applyLight(); renderRoute(); };
   $("#playBtn").onclick = () => {
     if (playTimer){ clearInterval(playTimer); playTimer = null; renderRoute(); return; }
@@ -606,13 +634,18 @@ async function renderRoute(){
     }, 1200);
     renderRoute();
   };
+  // a, b = POI id
   const setPair = (a, b) => {
-    if (a === b) return toast("ต้นทางกับปลายทางต้องไม่ใช่ที่เดียวกัน");
-    S.start = a; S.goal = b; S.ask = null; MAP.fitKey = ""; renderRoute();
+    if (!POI[a] || !POI[b]) { toast("เลือกต้นทางและปลายทางจากรายการ"); return renderRoute(); }
+    const na = POI[a].node, nb = POI[b].node;
+    if (a === b) { toast("ต้นทางกับปลายทางต้องไม่ใช่ที่เดียวกัน"); return renderRoute(); }
+    if (na === nb) { toast(`${POI[a].name_th} กับ ${POI[b].name_th} อยู่จุดเดียวกันในข้อมูลนำร่อง เลือกที่อื่นแทน`); return renderRoute(); }
+    S.start = na; S.goal = nb; S.startPoi = a; S.goalPoi = b; S.ask = null; MAP.fitKey = ""; renderRoute();
   };
-  $("#selA").onchange = e => setPair(e.target.value, S.goal);
-  $("#selB").onchange = e => setPair(S.start, e.target.value);
-  $("#swapBtn").onclick = () => setPair(S.goal, S.start);
+  const curA = () => pickPoi(S.startPoi, S.start), curB = () => pickPoi(S.goalPoi, S.goal);
+  $("#selA").onchange = e => setPair(e.target.value, curB());
+  $("#selB").onchange = e => setPair(curA(), e.target.value);
+  $("#swapBtn").onclick = () => setPair(curB(), curA());
   $("#askToggle").onclick = () => { const f = $("#askForm"); f.hidden = !f.hidden; $("#askToggle").setAttribute("aria-expanded", !f.hidden); if (!f.hidden) $("#askText").focus(); };
   $("#askForm").onsubmit = async e => {
     e.preventDefault();
@@ -633,14 +666,14 @@ async function renderRoute(){
 
   MAP.scene(() => {
     MAP.set("net", netFeatures());
-    MAP.set("alt", groups.filter(g => !g.key.startsWith("blocked") && g.key !== (ok ? r.nodes.join(">") : "")).map(g => line(g.routes[0].nodes.map(ll))));
-    if (ok){ MAP.set("route", [line(r.nodes.map(ll))]); MAP.set("hl", r.rough.map(edgeLine)); }
+    MAP.set("alt", groups.filter(g => !g.key.startsWith("blocked") && g.key !== (ok ? r.nodes.join(">") : "")).map(g => line(routeCoords(g.routes[0]))));
+    if (ok){ MAP.set("route", [line(routeCoords(r))]); MAP.set("hl", r.rough.map(edgeLine)); }
     else MAP.set("hl", (r.blocking_edges || []).map(b => edgeLine(b.edge_id)));
     MAP.marker(ll(S.start), `<div class="puck">${ic(NODE[S.start].transit ? "train" : "pin")}</div><div class="lab">${esc(shortName(nodeName(S.start))[0])}</div>`);
     MAP.marker(ll(S.goal), `<div class="puck">${ic(NODE[S.goal].transit ? "train" : "cup")}</div><div class="lab">${esc(shortName(nodeName(S.goal))[0])}</div>`, "goal");
     if (sp) MAP.marker(ll(sp.poi_node), `<div class="puck">${ic("cup")}</div>`, "small");
     for (const id of ok ? r.rough : []) MAP.marker(edgeMid(id), `<div class="puck" style="color:var(--warn)">${ic("warn")}</div>`, "small");
-    const all = H.routes.filter(x => x.nodes.length).flatMap(x => x.nodes).map(ll);
+    const all = H.routes.filter(x => x.nodes.length).flatMap(routeCoords);
     MAP.fit(all.length ? all : [ll(S.start), ll(S.goal)], `route:${S.start}>${S.goal}`);
   });
 }

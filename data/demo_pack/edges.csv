@@ -1,49 +1,49 @@
 edge_id,street_id,street_name_th,street_name_en,kind,from_node,to_node,length_m,oneway_walk,h_over_w,awning_cover,geometry_source,data_label
-E-CK-01,CK,ถนนเจริญกรุง,Charoen Krung Rd,arterial,N01,N02,120.6,0,0.6,0.15,synthetic_schematic,mock
-E-CK-02,CK,ถนนเจริญกรุง,Charoen Krung Rd,arterial,N02,N03,176.0,0,0.6,0.15,synthetic_schematic,mock
-E-CK-03,CK,ถนนเจริญกรุง,Charoen Krung Rd,arterial,N03,N04,176.0,0,0.6,0.15,synthetic_schematic,mock
-E-CK-04,CK,ถนนเจริญกรุง,Charoen Krung Rd,arterial,N04,N05,176.0,0,0.6,0.15,synthetic_schematic,mock
-E-CK-05,CK,ถนนเจริญกรุง,Charoen Krung Rd,arterial,N05,N06,187.5,0,0.6,0.15,synthetic_schematic,mock
-E-YW-01,YW,ถนนเยาวราช,Yaowarat Rd,arterial,N07,N08,198.9,0,0.6,0.15,synthetic_schematic,mock
-E-YW-02,YW,ถนนเยาวราช,Yaowarat Rd,arterial,N08,N23,99.5,0,0.6,0.15,synthetic_schematic,mock
-E-YW-03,YW,ถนนเยาวราช,Yaowarat Rd,arterial,N23,N09,99.5,0,0.6,0.15,synthetic_schematic,mock
-E-YW-04,YW,ถนนเยาวราช,Yaowarat Rd,arterial,N09,N10,198.9,0,0.6,0.15,synthetic_schematic,mock
-E-SP-01,SP,ซอยวานิช 1 (สำเพ็ง),Soi Wanit 1 (Sampeng Lane),market_alley,N11,N12,219.6,0,3.3,0.75,synthetic_schematic,mock
-E-SP-02,SP,ซอยวานิช 1 (สำเพ็ง),Soi Wanit 1 (Sampeng Lane),market_alley,N12,N13,217.8,0,3.3,0.75,synthetic_schematic,mock
-E-SP-03,SP,ซอยวานิช 1 (สำเพ็ง),Soi Wanit 1 (Sampeng Lane),market_alley,N13,N14,163.1,0,3.3,0.75,synthetic_schematic,mock
-E-SW-01,SW,ถนนทรงวาด,Song Wat Rd,local_street,N15,N16,212.6,0,1.2,0.2,synthetic_schematic,mock
-E-SW-02,SW,ถนนทรงวาด,Song Wat Rd,local_street,N16,N18,205.0,0,1.2,0.2,synthetic_schematic,mock
-E-SW-03,SW,ถนนทรงวาด,Song Wat Rd,local_street,N18,N17,136.5,0,1.2,0.2,synthetic_schematic,mock
-E-TI-01,TI,ตรอกอิสรานุภาพ,Trok Issaranuphap,market_alley,N02,N07,158.4,0,3.3,0.75,synthetic_schematic,mock
-E-TI-02,TI,ตรอกอิสรานุภาพ,Trok Issaranuphap,market_alley,N07,N11,146.8,0,3.3,0.75,synthetic_schematic,mock
-E-PD-01,PD,ซอยผดุงด้าว,Soi Phadung Dao,local_street,N03,N08,169.1,0,1.2,0.2,synthetic_schematic,mock
-E-PD2-01,PD2,ซอยผดุงด้าว ช่วงใต้,Soi Phadung Dao south,alley,N08,N12,140.2,0,2.5,0.3,synthetic_schematic,mock
-E-SS-01,SS,ถนนทรงสวัสดิ์,Song Sawat Rd,local_street,N04,N09,188.2,0,1.2,0.2,synthetic_schematic,mock
-E-SS-02,SS,ถนนทรงสวัสดิ์,Song Sawat Rd,local_street,N09,N13,127.8,0,1.2,0.2,synthetic_schematic,mock
-E-SS-03,SS,ถนนทรงสวัสดิ์,Song Sawat Rd,local_street,N13,N16,148.2,0,1.2,0.2,synthetic_schematic,mock
-E-W2-01,W2,ซอยวานิช 2,Soi Wanit 2,local_street,N05,N24,178.8,0,1.2,0.2,synthetic_schematic,mock
-E-W2-02,W2,ซอยวานิช 2,Soi Wanit 2,local_street,N24,N14,116.3,0,1.2,0.2,synthetic_schematic,mock
-E-W2-03,W2,ซอยวานิช 2,Soi Wanit 2,local_street,N14,N17,126.4,0,1.2,0.2,synthetic_schematic,mock
-E-AR-01,AR,ตรอกมีหลังคา,Covered arcade,arcade,N12,N28,35.6,0,2.5,0.9,synthetic_schematic,mock
-E-AR-02,AR,ตรอกมีหลังคา,Covered arcade,arcade,N28,N29,176.2,0,2.5,0.9,synthetic_schematic,mock
-E-AR-03,AR,ตรอกมีหลังคา,Covered arcade,arcade,N29,N13,35.6,0,2.5,0.9,synthetic_schematic,mock
-E-TNA-01,TNA,ตรอกตลาดน้อย สายตรง,Talat Noi direct lane,lane,N17,N21,128.0,0,2.2,0.25,synthetic_schematic,mock
-E-TNB-01,TNB,ซอยวานิช 2 ช่วงตลาดน้อย,Soi Wanit 2 Talat Noi loop,lane,N17,N25,80.8,0,2.2,0.25,synthetic_schematic,mock
-E-TNB-02,TNB,ซอยวานิช 2 ช่วงตลาดน้อย,Soi Wanit 2 Talat Noi loop,lane,N25,N19,106.3,0,2.2,0.25,synthetic_schematic,mock
-E-TNB-03,TNB,ซอยวานิช 2 ช่วงตลาดน้อย,Soi Wanit 2 Talat Noi loop,lane,N19,N21,71.7,0,2.2,0.25,synthetic_schematic,mock
-E-TNC-01,TNC,ตรอกโรงถ่าน,Trok Rong Than,lane,N19,N20,106.0,0,2.2,0.25,synthetic_schematic,mock
-E-TNC-02,TNC,ตรอกโรงถ่าน,Trok Rong Than,lane,N20,N26,57.5,0,2.2,0.25,synthetic_schematic,mock
-E-TND-01,TND,ทางเชื่อม Coffee Talad Noi,Coffee Talad Noi connector,lane,N20,N21,131.1,0,2.2,0.25,synthetic_schematic,mock
-E-CP-01,CP,ซอยเจริญพาณิชย์,Charoen Phanit,local_street,N11,N15,128.1,0,1.2,0.2,synthetic_schematic,mock
-E-Y6-01,Y6,ซอยเยาวราช 6,Soi Yaowarat 6,alley,N23,N12,113.9,0,2.5,0.3,synthetic_schematic,mock
-E-WM-01,WM,ทางเดินเข้าวัดมังกร,Wat Mangkon approach,footway,N22,N01,111.6,0,1.3,0.2,synthetic_schematic,mock
-E-WM2-01,WM2,ทางเชื่อมวัดมังกร-เจริญกรุง,Wat Mangkon to Charoen Krung,footway,N22,N02,233.6,0,1.3,0.2,synthetic_schematic,mock
-E-CKL-01,CKL,ทางเชื่อมเจริญกรุงใต้,Charoen Krung south link,local_street,N06,N27,180.0,0,1.2,0.2,synthetic_schematic,mock
-E-CKL-02,CKL,ทางเชื่อมเจริญกรุงใต้,Charoen Krung south link,local_street,N27,N17,151.8,0,1.2,0.2,synthetic_schematic,mock
-E-YE-01,YE,ซอยเชื่อมเยาวราช-วานิช,Yaowarat to Wanit link,alley,N10,N14,93.5,0,2.5,0.3,synthetic_schematic,mock
-E-SE-01,SE,ซอยเชื่อมทรงสวัสดิ์-ทรงวาด,Song Sawat to Song Wat link,alley,N13,N18,123.6,0,2.5,0.3,synthetic_schematic,mock
-E-SP2-01,SP2,ตรอกเชื่อมสำเพ็ง-ทรงวาด,Sampeng to Song Wat link,alley,N15,N12,153.7,0,2.5,0.3,synthetic_schematic,mock
-E-W2B-01,W2B,ทางเชื่อมวานิช 2 ตะวันออก,Soi Wanit 2 east link,alley,N24,N27,169.3,0,2.5,0.3,synthetic_schematic,mock
-E-TNE-01,TNE,ตรอกเชื่อมฮงเซียงกง,Hong Sieng Kong link,lane,N25,N26,233.9,0,2.2,0.25,synthetic_schematic,mock
-E-CKE-01,CKE,ทางเชื่อมเจริญกรุง-เยาวราชตะวันออก,Charoen Krung to Yaowarat east,alley,N05,N10,210.2,0,2.5,0.3,synthetic_schematic,mock
-E-HL-01,HL,ทางเดินไป MRT หัวลำโพง,Walk to Hua Lamphong MRT,footway,N26,N30,118.4,0,1.3,0.2,synthetic_schematic,mock
+E-CK-01,CK,ถนนเจริญกรุง,Charoen Krung Rd,arterial,N01,N02,157.4,0,0.6,0.15,osm_shortest_walk,mock
+E-CK-02,CK,ถนนเจริญกรุง,Charoen Krung Rd,arterial,N02,N03,268.2,0,0.6,0.15,osm_shortest_walk,mock
+E-CK-03,CK,ถนนเจริญกรุง,Charoen Krung Rd,arterial,N03,N04,125.1,0,0.6,0.15,osm_shortest_walk,mock
+E-CK-04,CK,ถนนเจริญกรุง,Charoen Krung Rd,arterial,N04,N05,248.1,0,0.6,0.15,osm_shortest_walk,mock
+E-CK-05,CK,ถนนเจริญกรุง,Charoen Krung Rd,arterial,N05,N06,106.6,0,0.6,0.15,osm_shortest_walk,mock
+E-YW-01,YW,ถนนเยาวราช,Yaowarat Rd,arterial,N07,N08,244.1,0,0.6,0.15,osm_shortest_walk,mock
+E-YW-02,YW,ถนนเยาวราช,Yaowarat Rd,arterial,N08,N23,72.4,0,0.6,0.15,osm_shortest_walk,mock
+E-YW-03,YW,ถนนเยาวราช,Yaowarat Rd,arterial,N23,N09,54.3,0,0.6,0.15,osm_shortest_walk,mock
+E-YW-04,YW,ถนนเยาวราช,Yaowarat Rd,arterial,N09,N10,218.5,0,0.6,0.15,osm_shortest_walk,mock
+E-SP-01,SP,ซอยวานิช 1 (สำเพ็ง),Soi Wanit 1 (Sampeng Lane),market_alley,N11,N12,221.8,0,3.3,0.75,osm_shortest_walk,mock
+E-SP-02,SP,ซอยวานิช 1 (สำเพ็ง),Soi Wanit 1 (Sampeng Lane),market_alley,N12,N13,195.4,0,3.3,0.75,osm_shortest_walk,mock
+E-SP-03,SP,ซอยวานิช 1 (สำเพ็ง),Soi Wanit 1 (Sampeng Lane),market_alley,N13,N14,605.6,0,3.3,0.75,osm_shortest_walk,mock
+E-SW-01,SW,ถนนทรงวาด,Song Wat Rd,local_street,N15,N16,412.3,0,1.2,0.2,osm_shortest_walk,mock
+E-SW-02,SW,ถนนทรงวาด,Song Wat Rd,local_street,N16,N18,84.8,0,1.2,0.2,osm_shortest_walk,mock
+E-SW-03,SW,ถนนทรงวาด,Song Wat Rd,local_street,N18,N17,80.3,0,1.2,0.2,osm_shortest_walk,mock
+E-TI-01,TI,ตรอกอิสรานุภาพ,Trok Issaranuphap,market_alley,N02,N07,208.4,0,3.3,0.75,osm_shortest_walk,mock
+E-TI-02,TI,ตรอกอิสรานุภาพ,Trok Issaranuphap,market_alley,N07,N11,131.1,0,3.3,0.75,osm_shortest_walk,mock
+E-PD-01,PD,ซอยผดุงด้าว,Soi Phadung Dao,local_street,N03,N08,156.2,0,1.2,0.2,osm_shortest_walk,mock
+E-PD2-01,PD2,ซอยผดุงด้าว ช่วงใต้,Soi Phadung Dao south,alley,N08,N12,397.0,0,2.5,0.3,osm_shortest_walk,mock
+E-SS-01,SS,ถนนทรงสวัสดิ์,Song Sawat Rd,local_street,N04,N09,139.6,0,1.2,0.2,osm_shortest_walk,mock
+E-SS-02,SS,ถนนทรงสวัสดิ์,Song Sawat Rd,local_street,N09,N13,305.7,0,1.2,0.2,osm_shortest_walk,mock
+E-SS-03,SS,ถนนทรงสวัสดิ์,Song Sawat Rd,local_street,N13,N16,28.2,0,1.2,0.2,osm_shortest_walk,mock
+E-W2-01,W2,ซอยวานิช 2,Soi Wanit 2,local_street,N05,N24,568.1,0,1.2,0.2,osm_shortest_walk,mock
+E-W2-02,W2,ซอยวานิช 2,Soi Wanit 2,local_street,N24,N14,429.7,0,1.2,0.2,osm_shortest_walk,mock
+E-W2-03,W2,ซอยวานิช 2,Soi Wanit 2,local_street,N14,N17,426.2,0,1.2,0.2,osm_shortest_walk,mock
+E-AR-01,AR,ตรอกมีหลังคา,Covered arcade,arcade,N12,N28,323.2,0,2.5,0.9,osm_shortest_walk,mock
+E-AR-02,AR,ตรอกมีหลังคา,Covered arcade,arcade,N28,N29,203.1,0,2.5,0.9,osm_shortest_walk,mock
+E-AR-03,AR,ตรอกมีหลังคา,Covered arcade,arcade,N29,N13,244.8,0,2.5,0.9,osm_shortest_walk,mock
+E-TNA-01,TNA,ตรอกตลาดน้อย สายตรง,Talat Noi direct lane,lane,N17,N21,471.5,0,2.2,0.25,osm_shortest_walk,mock
+E-TNB-01,TNB,ซอยวานิช 2 ช่วงตลาดน้อย,Soi Wanit 2 Talat Noi loop,lane,N17,N25,105.3,0,2.2,0.25,osm_shortest_walk,mock
+E-TNB-02,TNB,ซอยวานิช 2 ช่วงตลาดน้อย,Soi Wanit 2 Talat Noi loop,lane,N25,N19,293.6,0,2.2,0.25,osm_shortest_walk,mock
+E-TNB-03,TNB,ซอยวานิช 2 ช่วงตลาดน้อย,Soi Wanit 2 Talat Noi loop,lane,N19,N21,243.8,0,2.2,0.25,osm_shortest_walk,mock
+E-TNC-01,TNC,ตรอกโรงถ่าน,Trok Rong Than,lane,N19,N20,122.6,0,2.2,0.25,osm_shortest_walk,mock
+E-TNC-02,TNC,ตรอกโรงถ่าน,Trok Rong Than,lane,N20,N26,275.1,0,2.2,0.25,osm_shortest_walk,mock
+E-TND-01,TND,ทางเชื่อม Coffee Talad Noi,Coffee Talad Noi connector,lane,N20,N21,341.0,0,2.2,0.25,osm_shortest_walk,mock
+E-CP-01,CP,ซอยเจริญพาณิชย์,Charoen Phanit,local_street,N11,N15,210.9,0,1.2,0.2,osm_shortest_walk,mock
+E-Y6-01,Y6,ซอยเยาวราช 6,Soi Yaowarat 6,alley,N23,N12,379.6,0,2.5,0.3,osm_shortest_walk,mock
+E-WM-01,WM,ทางเดินเข้าวัดมังกร,Wat Mangkon approach,footway,N22,N01,285.2,0,1.3,0.2,osm_shortest_walk,mock
+E-WM2-01,WM2,ทางเชื่อมวัดมังกร-เจริญกรุง,Wat Mangkon to Charoen Krung,footway,N22,N02,127.8,0,1.3,0.2,osm_shortest_walk,mock
+E-CKL-01,CKL,ทางเชื่อมเจริญกรุงใต้,Charoen Krung south link,local_street,N06,N27,559.0,0,1.2,0.2,osm_shortest_walk,mock
+E-CKL-02,CKL,ทางเชื่อมเจริญกรุงใต้,Charoen Krung south link,local_street,N27,N17,450.2,0,1.2,0.2,osm_shortest_walk,mock
+E-YE-01,YE,ซอยเชื่อมเยาวราช-วานิช,Yaowarat to Wanit link,alley,N10,N14,595.0,0,2.5,0.3,osm_shortest_walk,mock
+E-SE-01,SE,ซอยเชื่อมทรงสวัสดิ์-ทรงวาด,Song Sawat to Song Wat link,alley,N13,N18,99.1,0,2.5,0.3,osm_shortest_walk,mock
+E-SP2-01,SP2,ตรอกเชื่อมสำเพ็ง-ทรงวาด,Sampeng to Song Wat link,alley,N15,N12,351.1,0,2.5,0.3,osm_shortest_walk,mock
+E-W2B-01,W2B,ทางเชื่อมวานิช 2 ตะวันออก,Soi Wanit 2 east link,alley,N24,N27,453.7,0,2.5,0.3,osm_shortest_walk,mock
+E-TNE-01,TNE,ตรอกเชื่อมฮงเซียงกง,Hong Sieng Kong link,lane,N25,N26,141.1,0,2.2,0.25,osm_shortest_walk,mock
+E-CKE-01,CKE,ทางเชื่อมเจริญกรุง-เยาวราชตะวันออก,Charoen Krung to Yaowarat east,alley,N05,N10,215.4,0,2.5,0.3,osm_shortest_walk,mock
+E-HL-01,HL,ทางเดินไป MRT หัวลำโพง,Walk to Hua Lamphong MRT,footway,N26,N30,815.4,0,1.3,0.2,osm_shortest_walk,mock

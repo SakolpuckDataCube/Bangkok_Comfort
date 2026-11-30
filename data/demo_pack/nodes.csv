@@ -1,31 +1,31 @@
 node_id,name_th,name_en,lat,lon,local_x_m,local_y_m,is_transit_entrance,coord_source,last_verified_at,data_label
-N01,MRT วัดมังกร ทางออก 1,Wat Mangkon MRT Exit 1,13.7418,100.5105,0,0,1,synthetic_schematic,,mock
-N02,เจริญกรุง ตัด ตรอกอิสรานุภาพ,Charoen Krung x Trok Issaranuphap,13.741441,100.511517,110,-40,0,synthetic_schematic,,mock
-N03,เจริญกรุง ตัด ซอยผดุงด้าว,Charoen Krung x Soi Phadung Dao,13.740902,100.512997,270,-100,0,synthetic_schematic,,mock
-N04,เจริญกรุง ตัด ทรงสวัสดิ์,Charoen Krung x Song Sawat,13.740363,100.514477,430,-160,0,synthetic_schematic,,mock
-N05,เจริญกรุง ตัด ซอยวานิช 2,Charoen Krung x Soi Wanit 2,13.739824,100.515956,590,-220,0,synthetic_schematic,,mock
-N06,เจริญกรุง ตัด ซอยโยธา,Charoen Krung x Soi Yotha,13.73924,100.517528,760,-285,0,synthetic_schematic,,mock
-N07,เยาวราช ตัด ตรอกอิสรานุภาพ,Yaowarat x Trok Issaranuphap,13.740228,100.51198,160,-175,0,synthetic_schematic,,mock
-N08,เยาวราช ตัด ซอยผดุงด้าว,Yaowarat x Soi Phadung Dao,13.739599,100.513644,340,-245,0,synthetic_schematic,,mock
-N09,เยาวราช ตัด ทรงสวัสดิ์,Yaowarat x Song Sawat,13.73897,100.515309,520,-315,0,synthetic_schematic,,mock
-N10,เยาวราช ฝั่งตะวันออก,Yaowarat east end,13.738342,100.516973,700,-385,0,synthetic_schematic,,mock
-N11,สำเพ็ง ฝั่งตะวันตก,Sampeng west,13.73906,100.512257,190,-305,0,synthetic_schematic,,mock
-N12,สำเพ็ง กลางซอย,Sampeng mid,13.738476,100.513968,375,-370,0,synthetic_schematic,,mock
-N13,สำเพ็ง ฝั่งตะวันออก,Sampeng east,13.737937,100.515679,560,-430,0,synthetic_schematic,,mock
-N14,สำเพ็ง ตัด ซอยวานิช 2,Sampeng x Soi Wanit 2,13.737578,100.516973,700,-470,0,synthetic_schematic,,mock
-N15,ทรงวาด ฝั่งตะวันตก,Song Wat west,13.738072,100.512719,240,-415,0,synthetic_schematic,,mock
-N16,ทรงวาด ตัด ทรงสวัสดิ์,Song Wat x Song Sawat,13.737443,100.514477,430,-485,0,synthetic_schematic,,mock
-N17,ทรงวาด ตัด ซอยวานิช 2,Song Wat x Soi Wanit 2,13.73659,100.517343,740,-580,0,synthetic_schematic,,mock
-N18,ทรงวาด กลางถนน,Song Wat mid-east,13.737039,100.516234,620,-530,0,synthetic_schematic,,mock
-N19,ตรอกตลาดน้อย ด้านเหนือ,Talat Noi lane north,13.735781,100.517806,790,-670,0,synthetic_schematic,,mock
-N20,ตรอกตลาดน้อย ด้านใต้,Talat Noi lane south,13.735242,100.518453,860,-730,0,synthetic_schematic,,mock
-N21,Coffee Talad Noi,Coffee Talad Noi,13.73623,100.518176,830,-620,0,synthetic_schematic,,mock
-N22,วัดมังกรกมลาวาส,Wat Mangkon Kamalawat,13.742519,100.509853,-70,80,0,synthetic_schematic,,mock
-N23,เยาวราช ตัด ซอยเยาวราช 6,Yaowarat x Soi Yaowarat 6,13.739285,100.514477,430,-280,0,synthetic_schematic,,mock
-N24,ซอยวานิช 2 ด้านเหนือ,Soi Wanit 2 north,13.738476,100.516604,660,-370,0,synthetic_schematic,,mock
-N25,ทางเชื่อมตลาดน้อย,Talat Noi link,13.736051,100.516973,700,-640,0,synthetic_schematic,,mock
-N26,ฮงเซียงกง,Hong Sieng Kong,13.735512,100.518823,900,-700,0,synthetic_schematic,,mock
-N27,ทางเชื่อมเจริญกรุงใต้,Charoen Krung south link,13.737758,100.517898,800,-450,0,synthetic_schematic,,mock
-N28,ตรอกมีหลังคา ฝั่งตะวันตก,Covered arcade west,13.738746,100.514107,390,-340,0,synthetic_schematic,,mock
-N29,ตรอกมีหลังคา ฝั่งตะวันออก,Covered arcade east,13.738207,100.51554,545,-400,0,synthetic_schematic,,mock
-N30,MRT หัวลำโพง ทางออก 1,Hua Lamphong MRT Exit 1,13.735108,100.519748,1000,-745,1,synthetic_schematic,,mock
+N01,MRT วัดมังกร ทางออก 1,Wat Mangkon MRT Exit 1,13.741822,100.510296,0,0,1,osm_poi,,mock
+N02,เจริญกรุง ตัด ตรอกอิสรานุภาพ,Charoen Krung x Trok Issaranuphap,13.742654,100.509439,110,-40,0,osm_intersection,,mock
+N03,เจริญกรุง ตัด ซอยผดุงด้าว,Charoen Krung x Soi Phadung Dao,13.741128,100.511362,270,-100,0,osm_intersection,,mock
+N04,เจริญกรุง ตัด ทรงสวัสดิ์,Charoen Krung x Song Sawat,13.740414,100.512257,430,-160,0,osm_intersection,,mock
+N05,เจริญกรุง ตัด ซอยวานิช 2,Charoen Krung x Soi Wanit 2,13.739376,100.512658,590,-220,0,osm_estimate,,mock
+N06,เจริญกรุง ตัด ซอยโยธา,Charoen Krung x Soi Yotha,13.738536,100.512914,760,-285,0,osm_estimate,,mock
+N07,เยาวราช ตัด ตรอกอิสรานุภาพ,Yaowarat x Trok Issaranuphap,13.741034,100.508468,160,-175,0,osm_intersection,,mock
+N08,เยาวราช ตัด ซอยผดุงด้าว,Yaowarat x Soi Phadung Dao,13.740027,100.510469,340,-245,0,osm_intersection,,mock
+N09,เยาวราช ตัด ทรงสวัสดิ์,Yaowarat x Song Sawat,13.739425,100.511464,520,-315,0,osm_intersection,,mock
+N10,เยาวราช ฝั่งตะวันออก,Yaowarat east end,13.738105,100.512816,700,-385,0,osm_estimate,,mock
+N11,สำเพ็ง ฝั่งตะวันตก,Sampeng west,13.740139,100.507681,190,-305,0,osm_intersection,,mock
+N12,สำเพ็ง กลางซอย,Sampeng mid,13.738650,100.509047,375,-370,0,osm_midpoint,,mock
+N13,สำเพ็ง ฝั่งตะวันออก,Sampeng east,13.737123,100.509917,560,-430,0,osm_intersection,,mock
+N14,สำเพ็ง ตัด ซอยวานิช 2,Sampeng x Soi Wanit 2,13.737315,100.512874,700,-470,0,osm_estimate,,mock
+N15,ทรงวาด ฝั่งตะวันตก,Song Wat west,13.738699,100.506422,240,-415,0,osm_intersection,,mock
+N16,ทรงวาด ตัด ทรงสวัสดิ์,Song Wat x Song Sawat,13.736916,100.509766,430,-485,0,osm_intersection,,mock
+N17,ทรงวาด ตัด ซอยวานิช 2,Song Wat x Soi Wanit 2,13.736395,100.511177,740,-580,0,osm_intersection,,mock
+N18,ทรงวาด กลางถนน,Song Wat mid-east,13.736574,100.510458,620,-530,0,osm_midpoint,,mock
+N19,ตรอกตลาดน้อย ด้านเหนือ,Talat Noi lane north,13.733824,100.512049,790,-670,0,osm_poi,,mock
+N20,ตรอกตลาดน้อย ด้านใต้,Talat Noi lane south,13.732869,100.512133,860,-730,0,osm_poi,,mock
+N21,Coffee Talad Noi,Coffee Talad Noi,13.733851,100.513866,830,-620,0,osm_poi,,mock
+N22,วัดมังกรกมลาวาส,Wat Mangkon Kamalawat,13.743492,100.509532,-70,80,0,osm_poi,,mock
+N23,เยาวราช ตัด ซอยเยาวราช 6,Yaowarat x Soi Yaowarat 6,13.739693,100.511044,430,-280,0,osm_midpoint,,mock
+N24,ซอยวานิช 2 ด้านเหนือ,Soi Wanit 2 north,13.736355,100.511172,660,-370,0,osm_estimate,,mock
+N25,ทางเชื่อมตลาดน้อย,Talat Noi link,13.735603,100.510907,700,-640,0,osm_estimate,,mock
+N26,ฮงเซียงกง,Hong Sieng Kong,13.734791,100.511639,900,-700,0,osm_poi,,mock
+N27,ทางเชื่อมเจริญกรุงใต้,Charoen Krung south link,13.737118,100.514724,800,-450,0,osm_estimate,,mock
+N28,ตรอกมีหลังคา ฝั่งตะวันตก,Covered arcade west,13.738663,100.510095,390,-340,0,osm_estimate,,mock
+N29,ตรอกมีหลังคา ฝั่งตะวันออก,Covered arcade east,13.738087,100.511385,545,-400,0,osm_estimate,,mock
+N30,MRT หัวลำโพง ทางออก 1,Hua Lamphong MRT Exit 1,13.737465,100.516735,1000,-745,1,osm_poi,,mock

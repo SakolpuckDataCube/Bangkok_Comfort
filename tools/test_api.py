@@ -490,7 +490,8 @@ class TourTests(unittest.TestCase):
             leg = st["leg"]
             self.assertEqual(leg["from_poi_id"], prev)
             self.assertGreater(len(leg["geometry"]), 0)
-            self.assertEqual(len(leg["geometry"]), len(leg["nodes"]))
+            # เส้นลากตามทางเดินจริงใน OSM จึงมีจุดมากกว่าหรือเท่าจำนวน node
+            self.assertGreaterEqual(len(leg["geometry"]), len(leg["nodes"]))
             h, m = map(int, st["arrive"].split(":"))
             self.assertGreaterEqual(h * 60 + m, prev_end)
             h, m = map(int, st["depart"].split(":"))
@@ -753,6 +754,113 @@ class InclusiveAccessTests(unittest.TestCase):
         from comfort_router import llm
         for k in ("steps_detected", "ramp_detected", "surface_condition", "sidewalk_blocked"):
             self.assertIn(k, llm.VISION_PROMPT)
+
+
+class WeatherTests(unittest.TestCase):
+    """อากาศสดจาก Open-Meteo ทดสอบด้วย fetch ปลอม ไม่ต่อเน็ต"""
+    CUR = {"current": {"time": "2026-11-30T13:45", "temperature_2m": 33.0, "apparent_temperature": 42.0,
+                       "relative_humidity_2m": 60, "precipitation": 0.0, "uv_index": 9.0, "weather_code": 1}}
+
+    def svc(self, fetch, clock):
+        from comfort_router.weather import WeatherService  # noqa: PLC0415
+        return WeatherService(13.738, 100.511, fetch=fetch, clock=clock)
+
+    def setUp(self):
+        self._env = os.environ.pop("COMFORT_OFFLINE", None)
+
+    def tearDown(self):
+        if self._env is not None:
+            os.environ["COMFORT_OFFLINE"] = self._env
+
+    def test_live_values_and_advice(self):
+        calls = []
+        def fetch(url, params):
+            calls.append(url)
+            return {"current": {"pm2_5": 48.0}} if "air-quality" in url else self.CUR
+        w = self.svc(fetch, lambda: 1000.0).current()
+        self.assertTrue(w["live"])
+        self.assertEqual(w["source"], "open-meteo")
+        self.assertEqual(w["temperature_c"], 33.0)
+        self.assertEqual(w["pm2_5_level_th"], "เริ่มมีผลต่อสุขภาพ")
+        self.assertFalse(w["used_for_routing"])
+        self.assertTrue(any("ร้อนจัด" in a for a in w["advice_th"]))
+        self.assertTrue(any("UV" in a for a in w["advice_th"]))
+        self.assertEqual(len(calls), 2)
+
+    def test_cache_then_stale_then_unavailable(self):
+        t = [1000.0]
+        state = {"ok": True}
+        def fetch(url, params):
+            if not state["ok"]:
+                raise OSError("network down")
+            return {"current": {"pm2_5": 10.0}} if "air-quality" in url else self.CUR
+        s = self.svc(fetch, lambda: t[0])
+        self.assertFalse(s.current()["stale"])
+        state["ok"] = False
+        t[0] += 60                       # ภายใน TTL ใช้ cache ไม่เรียกเน็ต
+        self.assertFalse(s.current()["stale"])
+        t[0] += 700                      # หมด TTL เน็ตล่ม -> ค่าเก่า stale
+        w = s.current()
+        self.assertTrue(w["live"] and w["stale"])
+        t[0] += 4 * 3600                 # เก่าเกินไป -> บอกว่าไม่มีข้อมูล ไม่โกหกด้วยค่าเก่า
+        w = s.current()
+        self.assertFalse(w["live"])
+        self.assertEqual(w["source"], "unavailable")
+
+    def test_offline_env_never_calls_network(self):
+        def fetch(url, params):
+            raise AssertionError("must not fetch when offline")
+        os.environ["COMFORT_OFFLINE"] = "1"
+        try:
+            w = self.svc(fetch, lambda: 0.0).current()
+        finally:
+            del os.environ["COMFORT_OFFLINE"]
+        self.assertFalse(w["live"])
+        self.assertEqual(w["source"], "offline")
+
+    def test_endpoint_offline(self):
+        os.environ["COMFORT_OFFLINE"] = "1"
+        try:
+            s = Server()
+            try:
+                out = s.get("/api/weather")
+            finally:
+                s.close()
+        finally:
+            del os.environ["COMFORT_OFFLINE"]
+        self.assertFalse(out["live"])
+
+
+class OsmGeometryTests(unittest.TestCase):
+    """เส้นของ edge มาจากทางเดินจริงใน OSM และต่อกันได้ตามลำดับการเดิน"""
+
+    def test_pack_edges_follow_osm_and_touch_their_nodes(self):
+        s = Server()
+        try:
+            pack = s.get("/api/pack")
+        finally:
+            s.close()
+        nodes = dict((n["id"], n) for n in pack["nodes"])
+        for e in pack["edges"]:
+            self.assertEqual(e["geometry_source"], "osm_shortest_walk", e["id"])
+            g = e["geometry"]
+            self.assertGreaterEqual(len(g), 2, e["id"])
+            a, b = nodes[e["from"]], nodes[e["to"]]
+            self.assertEqual(g[0], [round(a["lat"], 6), round(a["lon"], 6)], e["id"])
+            self.assertEqual(g[-1], [round(b["lat"], 6), round(b["lon"], 6)], e["id"])
+        self.assertTrue(all(n["coord_source"].startswith("osm_") for n in pack["nodes"]))
+
+    def test_route_path_is_continuous(self):
+        st = DemoState(PACK, WEB)
+        r = st.routes_payload(14)["routes"][0]
+        pts = st.pack.path_coords(r["nodes"], r["edge_ids"])
+        first, last = st.pack.nodes[r["nodes"][0]], st.pack.nodes[r["nodes"][-1]]
+        self.assertEqual(pts[0], [round(first["lat"], 6), round(first["lon"], 6)])
+        self.assertEqual(pts[-1], [round(last["lat"], 6), round(last["lon"], 6)])
+        for i, (n, eid) in enumerate(zip(r["nodes"], r["edge_ids"])):
+            self.assertEqual(st.pack.edge_coords(eid, from_node=n)[-1],
+                             [round(st.pack.nodes[r["nodes"][i + 1]]["lat"], 6),
+                              round(st.pack.nodes[r["nodes"][i + 1]]["lon"], 6)])
 
 
 if __name__ == "__main__":

@@ -541,6 +541,12 @@ https://www.openstreetmap.org/copyright
     with open(os.path.join(OUT, "ATTRIBUTION.md"), "w", encoding="utf-8") as f:
         f.write(attribution)
     print("  wrote ATTRIBUTION.md")
+    # วางพิกัดและเส้นลงถนนจริงจาก cache OSM ใน repo (ไม่ต่อเน็ต) ไม่มี cache ก็คงพิกัด schematic ไว้
+    if os.path.exists(os.path.join(OUT, "osm", "walk_ways.json")):
+        sys.path.insert(0, HERE)
+        import apply_osm_geometry  # noqa: E402
+        apply_osm_geometry.apply(verbose=False)
+        print("  applied OSM geometry from data/demo_pack/osm (tools/apply_osm_geometry.py)")
     print("done ->", OUT)
 
 

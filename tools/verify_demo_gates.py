@@ -449,6 +449,9 @@ def main():
     # ---- G6 ทำงานจาก cache ไม่เรียกเน็ต ----------------------------------
     # server.py เป็น local HTTP server ที่ bind 127.0.0.1 ไม่ใช่การเรียกออกนอกเครื่อง
     # จึงยกเว้นไว้ ส่วนที่เหลือคือ core engine ต้องสะอาดจริง
+    # weather.py/net.py = ข้อมูลอากาศสดแบบเสริม เรียกจาก server.py (/api/weather) เท่านั้น
+    # ล่มแล้วระบบเส้นทางทำงานต่อได้ จึงยกเว้น แต่ห้าม module ของ engine import สองไฟล์นี้
+    LIVE_ONLY = ("weather.py", "net.py")
     offenders = []
     for dirpath, _dirs, files in os.walk(os.path.join(ROOT, "src")):
         for fn in files:
@@ -456,13 +459,16 @@ def main():
                 continue
             with io.open(os.path.join(dirpath, fn), encoding="utf-8") as f:
                 body = f.read()
+            if fn in LIVE_ONLY:
+                continue
             for needle in ("overpass", "requests.get", "urllib.request",
-                           "urlopen", "http://", "https://", "nominatim", "socket."):
+                           "urlopen", "http://", "https://", "nominatim", "socket.",
+                           "from .weather", "from .net", "import weather"):
                 if needle in body:
                     offenders.append("%s -> %s" % (fn, needle))
     gate("G6a", "core engine ไม่มีการเรียกเน็ตหรือ OSM/Overpass ตอน runtime",
-         not offenders, "พบ: %s (ยกเว้น server.py ที่ bind 127.0.0.1)"
-         % (offenders or "ไม่มี"))
+         not offenders, "พบ: %s (ยกเว้น server.py ที่ bind 127.0.0.1 และ %s ที่ server เรียกเป็นข้อมูลเสริม)"
+         % (offenders or "ไม่มี", "/".join(LIVE_ONLY)))
 
     # ---- G9 endpoint AI (/api/ask, /api/vision/upload) ทดสอบด้วย caller ปลอม ไม่ใช้เน็ต ----
     import subprocess  # noqa: PLC0415

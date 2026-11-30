@@ -1,0 +1,51 @@
+{
+ "source": "OpenStreetMap via Overpass API",
+ "license": "ODbL 1.0",
+ "attribution": "© OpenStreetMap contributors",
+ "osm_timestamp": "2026-11-30T07:05:11Z",
+ "bbox": "13.7290,100.5030,13.7465,100.5225",
+ "anchors": {
+  "mrt_wat_mangkon_exit1": {
+   "osm": "node/12712575273",
+   "name": "ทางออก 1",
+   "lat": 13.7418225,
+   "lon": 100.5102961
+  },
+  "wat_mangkon_kamalawat": {
+   "osm": "way/301157259",
+   "name": "วัดมังกรกมลาวาส",
+   "lat": 13.7435258,
+   "lon": 100.5095773
+  },
+  "mrt_hua_lamphong_exit1": {
+   "osm": "node/358536242",
+   "name": "Exit 1",
+   "lat": 13.7374649,
+   "lon": 100.516735
+  },
+  "coffee_talad_noi": {
+   "osm": "node/6734162786",
+   "name": "Coffee Talad Noi",
+   "lat": 13.7338351,
+   "lon": 100.5137911
+  },
+  "hong_sieng_kong": {
+   "osm": "node/9329112618",
+   "name": "ฮงเซียงกง",
+   "lat": 13.7347427,
+   "lon": 100.5115917
+  },
+  "so_heng_tai": {
+   "osm": "node/9321020617",
+   "name": "บ้านโซวเฮงไถ่",
+   "lat": 13.7336206,
+   "lon": 100.5121101
+  },
+  "rong_kueak_shrine": {
+   "osm": "way/1157161871",
+   "name": "ศาลเจ้าโรงเกือก",
+   "lat": 13.7328072,
+   "lon": 100.5122077
+  }
+ }
+}
