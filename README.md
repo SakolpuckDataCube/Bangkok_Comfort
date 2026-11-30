@@ -28,12 +28,19 @@
 ## เริ่มใช้งานใน 30 วินาที
 
 ```bash
-python3 tools/build_demo_pack.py      # สร้างข้อมูล demo (ทำครั้งเดียว)
 python3 demo.py                       # ดูผลทั้งหมดบนบรรทัดคำสั่ง
 python3 serve.py                      # เปิด http://127.0.0.1:8000
 python3 tools/verify_demo_gates.py    # ตรวจ Definition of Done ก่อนขึ้นเวที
 ```
 
+ข้อมูลใน `data/demo_pack/` commit ไว้แล้ว (ข้อมูลจริงจาก OpenStreetMap ที่ import แล้ว) รันได้ทันที ไม่ต้องสร้างใหม่
+สร้างข้อมูลใหม่ (ปกติไม่ต้องทำ) pipeline คือ ฐาน schematic (mock) → ข้อมูลจริงจาก OSM:
+```bash
+python3 tools/build_demo_pack.py   # 1) ฐาน schematic 2) เติม accessibility 3) เรียก tools/import_osm.py ต่ออัตโนมัติ (--schematic-only = ข้ามขั้น 2-3)
+python3 tools/import_osm.py        # ขั้น 3 อย่างเดียว ใช้ได้เฉพาะกับฐาน schematic ที่ยังไม่ import (offline, อ่าน data/raw)
+```
+ข้อควรระวัง: `build_demo_pack.py` ยังเขียน `profiles.json` และ `vision_schema.json` แบบเก่าทับของที่ commit ไว้
+หลังรันให้ `git checkout data/demo_pack/profiles.json data/demo_pack/vision_schema.json`
 ไม่ต้อง `pip install` อะไรเลย ใช้ Python 3 standard library ล้วน
 ไม่เรียกเน็ต ไม่เรียก OSM/Overpass ตอนรัน ข้อมูลทั้งหมด cache อยู่ใน repo
 
@@ -62,9 +69,12 @@ python3 tools/verify_demo_gates.py    # ตรวจ Definition of Done ก่�
 
 ทุกข้อนี้ `verify_demo_gates.py` จะขึ้น **WARN** ให้เห็นทุกครั้งที่รัน
 
-1. **พิกัดยังเป็น schematic** ต้องแทนด้วยพิกัดจริงจาก OpenStreetMap
-2. **คะแนนทั้ง 48 segment ยังเป็น mock** ต้องลงเดินสำรวจแล้วกรอก `survey_template.csv`
-3. **ภาพถนน 12 ภาพยังไม่มี** ต้องถ่ายหรือหาภาพที่มีสัญญาอนุญาต แล้วกรอก `photo_manifest.csv`
+1. **พิกัดและเส้นทางมาจาก OpenStreetMap แล้ว** (`osm_derived`) แต่การจับคู่ node บางจุดเป็น approx/uncertain
+   ต้องให้คนตรวจตาม `docs/osm_mapping.md` และ N30 (MRT หัวลำโพง) ยังเป็นตัวแทน (mock)
+2. **คะแนนทั้ง 48 segment คำนวณจาก OSM (`osm_derived`) ไม่ได้สำรวจจริง** ต้องลงเดินสำรวจแล้วกรอก `survey_template.csv`
+   ค่า accessibility (kerb ความกว้าง พื้นผิว) ยังเป็น mock ยกเว้น `has_steps` ที่อ่านจาก OSM
+   ทางออก 1 ของ MRT วัดมังกรใน OSM มีขั้นบันได โปรไฟล์ step-free จึงหาเส้นทางจาก N01 ไม่ได้ (ดู docs/osm_mapping.md)
+3. **ภาพถนน: มีภาพ Commons ที่เป็นตัวเลือก 8 จาก 12 ช่อง (`candidate_needs_review`)** ต้องมีคนดูภาพว่าตรงสภาพจริง แล้วเปลี่ยนเป็น `ready` ที่เหลือต้องถ่ายหรือหาเพิ่ม
 4. **เวลาเปิดร้านเป็นข้อมูลจำลอง (mock_estimate)** ต้องตรวจกับร้านหรือแหล่งข้อมูลสาธารณะก่อนใช้จริง
 5. **ยังไม่ได้ขอความยินยอมจากร้าน** ห้ามขึ้นป้าย `Sponsored` บนชื่อร้านจริงจนได้ consent
 
@@ -97,6 +107,7 @@ bangkok-comfort-router/
 │   ├── vision_schema.json        schema ที่ Vision API ต้องคืน
 │   ├── vision_fixtures/          fallback 3 ไฟล์
 │   └── ATTRIBUTION.md            สิทธิ์การใช้งานข้อมูลและภาพ
+├── data/raw/                     ข้อมูลดิบ OSM / Open-Meteo / Commons (ดาวน์โหลดครั้งเดียว ที่มาใน PROVENANCE.md)
 ├── src/comfort_router/
 │   ├── data.py                   โหลด demo pack
 │   ├── graph.py                  สร้าง graph สำหรับเดิน + ตรวจสุขภาพกราฟ
@@ -109,7 +120,8 @@ bangkok-comfort-router/
 │   └── server.py                 HTTP API
 ├── web/index.html                หน้า demo ที่ใช้งานได้จริง
 └── tools/
-    ├── build_demo_pack.py        สร้างข้อมูลทั้งหมด
+    ├── build_demo_pack.py        สร้างฐาน schematic (mock) แล้วเรียก import_osm.py ต่อ
+    ├── import_osm.py             ข้อมูลจริงจาก OSM (data/raw) ทับฐาน คง ID ทีม รายงาน docs/osm_mapping.md
     └── verify_demo_gates.py      ตรวจ Definition of Done (gate ผ่าน 40 ข้อ)
 ```
 
@@ -184,5 +196,6 @@ OpenStreetMap ทั่วกรุงเทพฯ ไม่ต้องเด�
 
 ## Attribution
 
-ข้อมูลโครงข่ายถนนและ POI ตั้งต้นจาก OpenStreetMap — © OpenStreetMap contributors (ODbL 1.0)
+ข้อมูลโครงข่ายถนน อาคาร ต้นไม้ และ POI จาก OpenStreetMap — © OpenStreetMap contributors (ODbL 1.0)
+ข้อมูลอากาศจาก Open-Meteo (CC BY 4.0) ภาพจาก Wikimedia Commons ตาม license ของแต่ละภาพ
 รายละเอียดสิทธิ์ภาพและข้อมูลทั้งหมดอยู่ใน `data/demo_pack/ATTRIBUTION.md`

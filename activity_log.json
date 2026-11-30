@@ -1,0 +1,179 @@
+[
+  {
+    "ts": "2026-11-30T11:18:36+07:00",
+    "source": "agent",
+    "event": "Note",
+    "kind": "task",
+    "summary": "Set up .kiro: steering (product, tech, structure, activity-log), hooks for UserPromptSubmit / PostToolUse / Stop writing activity_log.json via scripts/log_activity.py (metadata only, secrets masked).",
+    "files": [
+      ".kiro/",
+      "scripts/log_activity.py",
+      "activity_log.json"
+    ]
+  },
+  {
+    "ts": "2026-11-30T11:22:13+07:00",
+    "source": "backfill",
+    "event": "Note",
+    "kind": "task",
+    "summary": "[history] Created private GitHub repo SakolpuckDataCube/Bangkok_Comfort (moved from spyza008 at user's request; old spyza008/Bangkok_Comfort still exists). Initial commit 73ab447: README.md, .gitignore.",
+    "files": [
+      "README.md",
+      ".gitignore"
+    ]
+  },
+  {
+    "ts": "2026-11-30T11:22:13+07:00",
+    "source": "backfill",
+    "event": "Note",
+    "kind": "decision",
+    "summary": "[history] User chose app for both mobile and web (option ค). Agent proposed web-first Next.js + MapLibre (responsive) instead of Expo; not yet confirmed by user."
+  },
+  {
+    "ts": "2026-11-30T11:22:13+07:00",
+    "source": "backfill",
+    "event": "Note",
+    "kind": "decision",
+    "summary": "[history] User asked to add accessibility for disabled, elderly and low-tech users. Added Inclusive Access (Step-free / Senior profiles, Vision detects steps) to Task-Preparation and Proposal. Route names unified to fastest / day_comfort / night_experience.",
+    "files": [
+      "docs/Task-Preparation.md",
+      "docs/Bangkok-Comfort-Router-Proposal.md"
+    ]
+  },
+  {
+    "ts": "2026-11-30T11:22:14+07:00",
+    "source": "backfill",
+    "event": "Note",
+    "kind": "task",
+    "summary": "[history] Committed and pushed docs (commit 2321aab).",
+    "files": [
+      "README.md",
+      "docs/"
+    ]
+  },
+  {
+    "ts": "2026-11-30T11:22:14+07:00",
+    "source": "backfill",
+    "event": "Note",
+    "kind": "data",
+    "summary": "[history] Downloaded OSM walkable ways (1101) and POIs (606) for bbox 13.7300,100.5040,13.7460,100.5160 via Overpass, osm_base 2026-11-30T03:58:13Z. build_demo_pack.py reduces them to 54 corridor segments with rule-based MOCK scores and 379 POIs.",
+    "files": [
+      "data/raw/osm_ways.json",
+      "data/raw/osm_pois.json",
+      "scripts/build_demo_pack.py",
+      "data/demo_pack/"
+    ]
+  },
+  {
+    "ts": "2026-11-30T11:22:14+07:00",
+    "source": "backfill",
+    "event": "Note",
+    "kind": "issue",
+    "summary": "[history] OSM maps MRT Wat Mangkon Exit 1 with highway=steps (way 1372975394), so no step-free route exists from Exit 1. Step-free profile starts at Exit 2 (node 12617978887). Needs on-site verification."
+  },
+  {
+    "ts": "2026-11-30T11:22:14+07:00",
+    "source": "backfill",
+    "event": "Note",
+    "kind": "issue",
+    "summary": "day_comfort and night_experience routes are nearly identical (1285 m vs 1283 m, both via Yaowarat). check_routes.py passes only because segment order differs. Mock scores need tuning so the two routes separate visibly.",
+    "files": [
+      "scripts/build_demo_pack.py",
+      "scripts/check_routes.py"
+    ]
+  },
+  {
+    "ts": "2026-11-30T11:22:14+07:00",
+    "source": "agent",
+    "event": "Note",
+    "kind": "decision",
+    "summary": "User approved: backfill history into activity_log.json (appended, not rewritten), keep user prompts in the log, and commit .kiro/, scripts/, data/ and activity_log.json.",
+    "files": [
+      "activity_log.json"
+    ]
+  },
+  {
+    "ts": "2026-11-30T11:28:49+07:00",
+    "source": "agent",
+    "event": "Note",
+    "kind": "task",
+    "summary": "Wrote requirements.md for comfort-router-poc spec (requirements-first): pilot corridor map, three routes, time slider with visible-difference rule, vision-to-reroute, walking profiles, sponsored stops, a11y, labels/attribution, privacy, tests.",
+    "files": [
+      ".kiro/specs/comfort-router-poc/requirements.md"
+    ]
+  },
+  {
+    "ts": "2026-11-30T13:01:33+07:00",
+    "source": "agent",
+    "event": "Note",
+    "kind": "data",
+    "summary": "Replaced mock edge scores with scores derived from OSM context (buildings, trees, covered ways, POIs, opening_hours at Sat 20:00); added fetch_context.py, photos.csv (119 open-licence Commons photos on 18 edges), weather.json (Open-Meteo 30-day means), docs/data-derivation.md; segments and edge_ids unchanged. check_routes now requires day vs night to share <= 70% of segments.",
+    "files": [
+      "scripts/fetch_context.py",
+      "scripts/build_demo_pack.py",
+      "scripts/check_routes.py",
+      "data/demo_pack/edge_scores.csv",
+      "data/demo_pack/photos.csv",
+      "data/demo_pack/weather.json",
+      "docs/data-derivation.md",
+      ".kiro/steering/structure.md",
+      "README.md"
+    ]
+  },
+  {
+    "ts": "2026-11-30T13:01:33+07:00",
+    "source": "agent",
+    "event": "Note",
+    "kind": "issue",
+    "summary": "With derived scores, fastest and day_comfort share 21 of 23 segments (91%, 2 m length difference); the check passes only because the routes are not identical. Day vs night share 21%. Shade is near 0 on wide roads and lighting/obstruction are weak proxies. Not tuned.",
+    "files": [
+      "scripts/check_routes.py"
+    ]
+  },
+  {
+    "ts": "2026-11-30T14:29:51+07:00",
+    "source": "agent",
+    "event": "Note",
+    "kind": "data",
+    "summary": "Replaced schematic mock data in the demo pack with OpenStreetMap-derived data via tools/import_osm.py (offline). 30 team nodes mapped to real OSM nodes (13 exact, 10 approx, 7 uncertain), 48 edges now follow real walking paths (7038 m schematic -> 12023 m real), scores recomputed from OSM, label osm_derived added. Team IDs kept. Not surveyed on site.",
+    "files": [
+      "tools/import_osm.py",
+      "data/raw",
+      "data/demo_pack",
+      "docs/osm_mapping.md",
+      "docs/data-derivation.md"
+    ]
+  },
+  {
+    "ts": "2026-11-30T14:29:51+07:00",
+    "source": "agent",
+    "event": "Note",
+    "kind": "issue",
+    "summary": "Step-free profiles are blocked from N01: OSM maps MRT Wat Mangkon Exit 1 with highway=steps (way 1372975394) so every route from N01 starts with steps. Gates G0e and G10a and 7 tests in tools/test_api.py fail because of this. Exit 2 (OSM node 12617978887) is not a node in the team pack. Left failing on purpose, not tuned.",
+    "files": [
+      "docs/osm_mapping.md",
+      "tools/verify_demo_gates.py"
+    ]
+  },
+  {
+    "ts": "2026-11-30T14:29:51+07:00",
+    "source": "agent",
+    "event": "Note",
+    "kind": "issue",
+    "summary": "Gate G3 night_dark_alley fails on real data: E-TNA-01 is not on the night route, so the vision fixture does not trigger a reroute (Comfort 39 -> 39). Also: live /api/routes at 08:00 and 14:00 gives Day Comfort identical to Fastest (computed shade). Scores and weights not changed.",
+    "files": [
+      "tools/verify_demo_gates.py"
+    ]
+  },
+  {
+    "ts": "2026-11-30T14:29:51+07:00",
+    "source": "agent",
+    "event": "Note",
+    "kind": "issue",
+    "summary": "Unverified by a person: 7 uncertain node mappings (N10 N14 N24 N25 N28 N29 N30), N30 is a proxy for Hua Lamphong MRT (not in OSM cache), 8 Commons photos are candidate_needs_review (PH06 and PH10 are probably not street scenes), awning_cover and most accessibility fields are still team mock values.",
+    "files": [
+      "docs/osm_mapping.md",
+      "data/demo_pack/photo_manifest.csv"
+    ]
+  }
+]

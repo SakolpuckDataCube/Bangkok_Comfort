@@ -5,6 +5,7 @@ All bodies are UTF-8 JSON. Errors: `{"error": "<Thai message>"}` with HTTP 400 (
 
 ## Existing
 - `GET /api/pack` → `{nodes, edges, pois:[{id,name_th,category,node,label}], fixtures}`
+  - `edges[].geometry` = `[[lat, lon], ...]` เส้นทางจริงจาก OSM ตามทิศ `from` → `to` (`[]` ถ้าเป็นฐาน schematic ให้วาดเส้นตรงระหว่าง node)
 - `GET /api/routes?hour=14&start=N01&goal=N21` → routes payload (see below)
 - `POST /api/vision {"fixture":"x.json"}` or `{"payload":{...}}`
 - `POST /api/reset`
@@ -64,6 +65,8 @@ Response 200 = same shape as `POST /api/vision` (`edge_id, photo_id, period, hou
 
 ## `routes` payload (unchanged)
 `{hour, date, recommended_profile, sun, shade, start:{node,name}, goal:{node,name}, routes:[...4], sponsored, vision_log, flagged_edges, data_labels, attribution}`.
+Each ok route also has `path` = `[[lat, lon], ...]` (geometry of every edge joined in walking direction, `[]` if the pack has no geometry).
+`data_labels` = `{mock_edges, osm_derived_edges, vision_edges, total_edges, computed_shade_edges}` (`osm_derived` = computed from OpenStreetMap, not surveyed).
 `routes[0]` is the recommended ("auto") route; it carries `assistant:{source,explanation,highlights,caveats}`.
 
 ---

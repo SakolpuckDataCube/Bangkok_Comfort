@@ -405,7 +405,9 @@ class TourTests(unittest.TestCase):
         self.assertEqual(by["P02"]["status"], "open")
         self.assertEqual(by["P04"]["status"], "closed")
         self.assertEqual(by["P04"]["next_change"]["time"], "17:00")
-        self.assertTrue(all(p["hours_label"] == "mock" for p in out["places"]))
+        # เวลาเปิดที่มาจาก OSM จริง (opening_hours_source=osm) ติดป้าย osm_derived ที่เหลือยังเป็น mock
+        self.assertTrue(all(p["hours_label"] == ("osm_derived" if p["poi_id"] == "P10" else "mock")
+                            for p in out["places"]))
         self.assertEqual(s.get("/api/places?hour=19&weekday=1")["places"][3]["status"], "open")
         # วันอาทิตย์ P03 ปิด
         sun = dict((p["poi_id"], p) for p in s.get("/api/places?hour=10&weekday=6")["places"])

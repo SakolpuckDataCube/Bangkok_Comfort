@@ -1,6 +1,8 @@
 # Data Dictionary
 
 ทุกไฟล์อยู่ใน `data/demo_pack/` สร้างใหม่ได้ด้วย `python3 tools/build_demo_pack.py`
+(ฐาน schematic) ตามด้วย `python3 tools/import_osm.py` (ข้อมูลจริงจาก OSM ใน `data/raw/`) build_demo_pack เรียกให้เองเมื่อมี data/raw
+ที่มาของข้อมูลดิบ: `data/raw/PROVENANCE.md` สูตรคะแนน: `docs/data-derivation.md` การจับคู่ node: `docs/osm_mapping.md`
 
 **คำเตือน** การรัน `build_demo_pack.py` ใหม่จะ**เขียนทับ**ข้อมูลที่กรอกมือไว้
 หลังลงสำรวจจริงแล้ว ให้สำรองไฟล์ก่อน หรือแก้ค่าตั้งต้นในสคริปต์แทน
@@ -14,10 +16,14 @@
 | ค่า | ความหมาย | UI แสดงอะไร |
 | --- | --- | --- |
 | `mock` | ทีมเดาหรือสร้างขึ้น ยังไม่ได้ยืนยัน | ป้ายส้ม **Mock data** |
+| `osm_derived` | **คำนวณจาก OpenStreetMap ไม่ได้สำรวจจริง** พิกัด เส้นทาง และคะแนนมาจากข้อมูลเปิดด้วยสูตรใน `docs/data-derivation.md` | ป้ายน้ำเงิน **OSM-derived** |
 | `pilot_assessed` | ทีมลงพื้นที่สำรวจเองแล้ว | ป้ายเขียว **Pilot-assessed** |
 | `vision_derived` | AI อ่านจากภาพถนน | ป้ายแดง **Vision** + confidence |
 
-ตอนนี้ **ทุกแถวเป็น `mock`** เปลี่ยนเป็น `pilot_assessed` ได้เฉพาะเมื่อมีคนไปเดินจริงแล้ว
+หลัง `import_osm.py`: nodes (ยกเว้น N30), edges และ edge_scores ทุกแถวเป็น `osm_derived`
+POI ที่พิกัดมาจาก OSM เป็น `osm_derived` (เวลาเปิดบอกที่มาแยกใน `opening_hours_source`)
+ที่ยังเป็น `mock`: N30 (ไม่มี MRT หัวลำโพงใน cache), POI ตัวอย่าง (P08 P13 P14 P15), ค่า accessibility ทั้งหมด (`acc_data_label=mock`) ยกเว้น `has_steps`, sponsor, เวลาเปิดที่ OSM ไม่มี
+`osm_derived` **ไม่ใช่** `pilot_assessed` เปลี่ยนเป็น `pilot_assessed` ได้เฉพาะเมื่อมีคนไปเดินจริงแล้ว
 
 ---
 
@@ -30,14 +36,15 @@
 | `lat` / `lon` | ทศนิยม 6 ตำแหน่ง | พิกัด WGS84 |
 | `local_x_m` / `local_y_m` | เมตร | พิกัดท้องถิ่นจากจุดอ้างอิง (MRT วัดมังกร ทางออก 1) x = ตะวันออก y = เหนือ |
 | `is_transit_entrance` | `0` / `1` | เป็นทางเข้าสถานีรถไฟฟ้า ใช้คำนวณ Transit Access |
-| `coord_source` | `synthetic_schematic` / `osm` / `gps_survey` | พิกัดมาจากไหน |
+| `coord_source` | `synthetic_schematic` / `osm` / `osm_proxy` / `gps_survey` | พิกัดมาจากไหน `osm_proxy` = node จริงของ OSM แต่ไม่ใช่ตำแหน่งของสิ่งที่ชื่อบอก (N30) |
+| `osm_node_id` | เลข OSM node | node จริงที่จับคู่ (ว่างในฐาน schematic) ไม่ถูกอ่านโดย loader |
+| `osm_match` | `exact` / `approx` / `uncertain` | คุณภาพการจับคู่ ดู `docs/osm_mapping.md` ไม่ถูกอ่านโดย loader |
 | `last_verified_at` | ISO8601 หรือว่าง | ตรวจพิกัดครั้งล่าสุดเมื่อไหร่ |
 | `data_label` | ดูด้านบน | |
 
-**ต้องทำก่อนแข่ง** ทุกแถวมี `coord_source = synthetic_schematic`
-ต้องเปิด OpenStreetMap หาแยกจริง แทนค่า `lat`/`lon` แล้วเปลี่ยนเป็น `osm`
-
-จุดอ้างอิงที่ใช้ตอนนี้: `13.7418, 100.5105` (MRT วัดมังกร ทางออก 1) **ยังไม่ยืนยัน**
+ทำแล้ว: `import_osm.py` แทนพิกัดด้วย node จริงของ OSM (`coord_source = osm`) จับคู่ exact / approx / uncertain ดูรายงานใน `docs/osm_mapping.md`
+node ที่ `osm_match = uncertain` ต้องให้คนตรวจ ฐาน schematic (ก่อน import) ยังมี `coord_source = synthetic_schematic`
+N01 = OSM node 12712575273 (ทางออก 1 ซึ่งใน OSM มี `highway=steps`) ยังไม่มี node ของทางออก 2 (12617978887)
 
 ---
 
@@ -50,11 +57,16 @@
 | `street_name_th` / `street_name_en` | ข้อความ | ชื่อถนน แสดงบน route card |
 | `kind` | ดูตารางล่าง | ประเภททาง กำหนดค่า H/W และ awning ตั้งต้น |
 | `from_node` / `to_node` | `node_id` | ปลายทั้งสองข้าง |
-| `length_m` | เมตร | **ระยะเดินจริง** = ระยะเส้นตรง × ตัวคูณความคดเคี้ยว |
+| `length_m` | เมตร | **ระยะเดินจริง** หลัง import = ความยาว geometry จาก OSM (ฐาน schematic = ระยะเส้นตรง × ตัวคูณความคดเคี้ยว) |
 | `oneway_walk` | `0` / `1` | `0` = เดินได้สองทาง ปัจจุบันทุกแถวเป็น `0` |
 | `h_over_w` | ทศนิยม | ความสูงอาคาร ÷ ความกว้างถนน ใช้คำนวณร่มเงา |
 | `awning_cover` | 0.00-1.00 | สัดส่วนที่มีกันสาด ผ้าใบ หรือหลังคาคลุมถาวร |
-| `geometry_source` | ข้อความ | ที่มาของรูปร่าง |
+| `geometry_source` | `synthetic_schematic` / `osm` | ที่มาของรูปร่าง |
+| `geometry` | `lon lat;lon lat;...` | เส้นทางเดินจริงจาก OSM ตามทิศ `from_node` → `to_node` ใช้วาดแผนที่ (`/api/pack` ส่งเป็น `[[lat, lon], ...]`) ว่างในฐาน schematic |
+| `osm_way_ids` | รายการคั่น `,` | OSM way ที่เส้นทางผ่าน (ไม่ถูกอ่านโดย loader) |
+| `osm_match` | `named_full` / `named_partial` / `named_low` / `no_named_street` | เส้นทางอยู่บนถนนที่ชื่อตรงกับ `street_name_en` แค่ไหน ดู `named_street_pct` |
+| `h_over_w_source` / `awning_source` | `osm_buildings` `osm_covered` / `team_mock_kept` | ค่า `h_over_w` `awning_cover` มาจาก OSM หรือยังเป็นค่าของทีม |
+| `bearing_deg` | 0-180 | ทิศของเส้นทางที่ใช้คิดเงา (ถ่วงด้วยความยาว) `sunshade.py` ใช้ถ้ามี |
 | `data_label` | ดูด้านบน | |
 
 ### ประเภททาง `kind`
@@ -69,7 +81,7 @@
 | `alley` | ซอยเชื่อมต่าง ๆ | 2.5 | 0.30 |
 | `footway` | ทางเดินเข้าวัด ทางไปสถานี | 1.3 | 0.20 |
 
-### ตัวคูณความคดเคี้ยว (sinuosity)
+### ตัวคูณความคดเคี้ยว (sinuosity) — ใช้เฉพาะฐาน schematic ก่อน import_osm
 
 `length_m` ไม่ใช่ระยะเส้นตรงระหว่าง node เพราะทางเดินจริงคดเคี้ยว
 ตัวคูณที่ใช้: ถนนใหญ่ 1.03 · ถนนรองและซอย 1.05-1.10 · ตรอกตลาด 1.12 · ตรอกตลาดน้อย 1.12-1.30
@@ -91,7 +103,7 @@
 | `obstruction_score` | 0.00-1.00 | **สูง = กีดขวางมาก** (กลับทางกับตัวอื่น) |
 | `walkability_score` | 0.00-1.00 | สูง = ทางเดินดี รถรบกวนน้อย |
 | `confidence` | 0.00-1.00 | มั่นใจแค่ไหน มีผลต่อการหดค่าปรับใน `cost.py` |
-| `source` | ข้อความ | `team_estimate` / `field_survey` / `vision:<โมเดล>` |
+| `source` | ข้อความ | `team_estimate` / `field_survey` / `vision:<โมเดล>` / ข้อความ "OSM derived: ..." พร้อมเวลา OSM base |
 | `last_verified_at` | ISO8601 | |
 | `data_label` | | |
 
@@ -170,9 +182,10 @@
 | `category` | `transit` `temple` `shrine` `market` `street_food` `cafe` `drinks` `heritage` `photo_spot` |
 | `corridor` | `food` / `song_wat` / `talat_noi` / `all` ตาม candidate corridor |
 | `nearest_node` | ผูกกับ node ในกราฟ ใช้เป็น waypoint ได้ |
-| `lat` / `lon` | พิกัด ปัจจุบันใช้พิกัดของ node |
-| `opening_hours` | **ยังว่าง 13 จุด** ต้องตรวจจากแหล่งสาธารณะ |
-| `opening_hours_source` | ต้องระบุว่าเอามาจากไหน |
+| `lat` / `lon` | พิกัด หลัง import = พิกัด feature ใน OSM (`location_source=osm_feature`) หรือ node ถนนที่จับคู่ (`osm_street_node`) หรือ node ตัวแทนของ POI ตัวอย่าง (`node_proxy`) |
+| `location_source` | `osm_feature` / `osm_street_node` / `node_proxy` | ที่มาของพิกัด (ไม่ถูกอ่านโดย loader) |
+| `opening_hours` | หลัง import มี 1 จุดที่มาจาก OSM (P10 ฮงเซียงกง) ที่เหลือยังเป็นค่าจำลอง ต้องตรวจจากแหล่งสาธารณะ |
+| `opening_hours_source` | `osm` (ป้าย `osm_derived`) / `mock_estimate` (ป้าย `mock`) |
 | `data_label` | |
 
 **ห้ามเดาเวลาเปิดร้าน** ถ้าหาไม่ได้ให้ปล่อยว่างและ UI แสดงว่า "ไม่ทราบเวลาเปิด"
@@ -213,7 +226,7 @@
 | `attribution_text` | ข้อความที่ต้องแสดงใต้ภาพ |
 | `source_url` | ที่มา ถ้าไม่ใช่ภาพที่ทีมถ่าย |
 | `captured_at` | ISO8601 |
-| `status` | `pending` / `ready` — **ภาพที่ยัง `pending` ห้ามแสดงบนเวที** |
+| `status` | `pending` / `candidate_needs_review` / `ready` — **ภาพที่ยังไม่ `ready` ห้ามแสดงบนเวที** `candidate_needs_review` = `import_osm.py` เจอภาพ Commons ที่ license เปิดและอยู่ห่าง geometry ไม่เกิน 30 m แต่ยังไม่มีคนดูภาพ (ชื่อไฟล์ว่าง) |
 | `notes` | คำอธิบายว่าต้องการภาพแบบไหน |
 
 ครอบคลุม 6 สภาพตามที่ Task Preparation กำหนด: ร่มเงา · แดดจัด · สิ่งกีดขวาง · สว่าง · มืด · กิจกรรมหนาแน่น

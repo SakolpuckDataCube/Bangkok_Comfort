@@ -100,17 +100,20 @@ def main():
          routes["night_experience"].signature() != routes["day_comfort"].signature(),
          "Night %d segment" % len(routes["night_experience"].edge_ids))
 
-    sf = route(pack, g, START, GOAL, "step_free_gentle")
-
+    try:
+        sf = route(pack, g, START, GOAL, "step_free_gentle")
+        sf_err = ""
+    except ValueError as exc:     # NoStepFreeRoute: ทุกเส้นจาก START ต้องผ่านขั้นบันได
+        sf, sf_err = None, str(exc)
     def _pen(r):
         return sum(e["length_m"] * (e["obstruction_score"] + 1 - e["walkability_score"])
                    for e in r.edges) / r.length_m
     gate("G10a", "โปรไฟล์ ทางเรียบ เดินสบาย ต่างจาก Fastest และมีคะแนนอุปสรรค+ความน่าเดินดีกว่า (คำนวณจริง)",
-         sf.signature() != routes["fastest"].signature()
+         sf is not None and sf.signature() != routes["fastest"].signature()
          and _pen(sf) < _pen(routes["fastest"])
          and bool(pack.profile("step_free_gentle").get("warning_th")),
-         "penalty %.3f vs %.3f" % (_pen(sf), _pen(routes["fastest"])))
-
+         ("penalty %.3f vs %.3f" % (_pen(sf), _pen(routes["fastest"]))) if sf is not None
+         else "หาเส้นทางไม่ได้: %s" % sf_err)
     gate("G1c", "ทั้ง 3 เส้นทางมีเวลา ระยะทาง และ Comfort Score ครบ",
          all(r.comfort_score is not None and r.length_m > 0 and r.duration_min > 0
              for r in routes.values()),
@@ -344,7 +347,7 @@ def main():
          not broken_hours, "ช่วงที่ผิด: %s" % (broken_hours or "ไม่มี"))
 
     # ---- G4 ป้ายกำกับ mock ------------------------------------------------
-    allowed = {"mock", "pilot_assessed", "vision_derived"}
+    allowed = {"mock", "osm_derived", "pilot_assessed", "vision_derived"}
     bad_labels = []
     for name, key in (("nodes.csv", "data_label"), ("edges.csv", "data_label"),
                       ("edge_scores.csv", "data_label"), ("demo_pois.csv", "data_label"),
@@ -356,13 +359,36 @@ def main():
     gate("G4a", "ทุกแถวของข้อมูลมี data_label ที่ถูกต้อง",
          not bad_labels, "ผิด %d แถว %s" % (len(bad_labels), sorted(set(bad_labels))[:5]))
 
-    n_mock = pack.mock_edge_count()
-    gate("G4b", "edge ที่ยังเป็น mock ถูกนับและพร้อมโชว์ป้าย",
-         True, "mock %d / %d segment - UI ต้องขึ้นป้าย Mock data บนช่วงเหล่านี้"
-         % (n_mock, n_edges))
-    if n_mock == n_edges:
-        gate("G4c", "มี segment ที่สำรวจจริงแล้วอย่างน้อย 1 ช่วง",
-             False, "ยังไม่ได้ลงสำรวจเลย ทุก segment เป็น mock - กรอก survey_template.csv",
+    n_mock = sum(1 for e in pack.edges.values() if e.get("score_data_label") == "mock")
+    n_osm = pack.osm_derived_edge_count()
+    n_pilot = sum(1 for e in pack.edges.values() if e.get("score_data_label") == "pilot_assessed")
+    # G4b เดิมเช็กแค่ว่า "นับ mock ได้" ตอนนี้เช็กว่าป้ายตรงกับที่มาจริงของข้อมูลแต่ละแถว
+    node_rows = dict((r["node_id"], r) for r in read_rows("nodes.csv"))
+    edge_rows = dict((r["edge_id"], r) for r in read_rows("edges.csv"))
+    score_rows = dict((r["edge_id"], r) for r in read_rows("edge_scores.csv"))
+    untruthful = []
+    for nid, r in node_rows.items():
+        real = r.get("coord_source") == "osm"
+        if r["data_label"] == "osm_derived" and not (real and r.get("osm_node_id")):
+            untruthful.append("%s ป้าย osm_derived แต่ไม่มี osm_node_id/coord_source=osm" % nid)
+        if r["data_label"] == "mock" and real:
+            untruthful.append("%s พิกัดจาก OSM แต่ติดป้าย mock" % nid)
+    for eid, r in edge_rows.items():
+        sr = score_rows[eid]
+        if r["data_label"] == "osm_derived" and not (r.get("geometry_source") == "osm"
+                                                     and (r.get("geometry") or "").count(";") >= 1):
+            untruthful.append("%s ป้าย osm_derived แต่ไม่มี geometry จาก OSM" % eid)
+        if sr["data_label"] == "osm_derived" and "OSM" not in (sr.get("source") or ""):
+            untruthful.append("%s คะแนนป้าย osm_derived แต่ source ไม่ระบุ OSM" % eid)
+        if r["data_label"] == "mock" and r.get("geometry_source") == "osm":
+            untruthful.append("%s geometry จาก OSM แต่ติดป้าย mock" % eid)
+    gate("G4b", "ป้าย mock / osm_derived ตรงกับที่มาจริงของข้อมูล และ UI นับแยกได้",
+         not untruthful and n_mock + n_osm + n_pilot <= n_edges,
+         "คะแนน mock %d / osm_derived %d / pilot_assessed %d จาก %d segment %s"
+         % (n_mock, n_osm, n_pilot, n_edges, untruthful[:3] or ""))
+    if n_pilot == 0:
+        gate("G4c", "มี segment ที่สำรวจจริง (pilot_assessed) อย่างน้อย 1 ช่วง",
+             False, "ยังไม่ได้ลงสำรวจเลย osm_derived ไม่นับเป็นการสำรวจ - กรอก survey_template.csv",
              level="WARN")
 
     pois_no_hours = [p["poi_id"] for p in pack.pois.values()
@@ -385,16 +411,22 @@ def main():
             HR.parse_hours(r["opening_hours"])
         except HR.HoursError:
             bad_h.append("%s อ่านไม่ได้" % r["poi_id"])
-        if r.get("opening_hours_source") != "mock_estimate" or r.get("data_label") != "mock":
-            bad_h.append("%s ไม่ติดป้าย mock" % r["poi_id"])
-    gate("G11a", "ฟิลด์เวลาเปิดของทุก POI อ่านได้และติดป้าย mock (mock_estimate + data_label=mock)",
+        # เวลาเปิดจาก OSM (source=osm) ติดป้าย osm_derived ได้ ที่เหลือต้องเป็น mock_estimate
+        # แถวที่พิกัดมาจาก OSM แต่เวลาเปิดยังเป็นค่าจำลองใช้ label osm_derived ได้ โดย source ยังบอกว่า mock_estimate
+        src, lab = r.get("opening_hours_source"), r.get("data_label")
+        if not ((src == "mock_estimate" and lab in ("mock", "osm_derived"))
+                or (src == "osm" and lab == "osm_derived")):
+            bad_h.append("%s source/label ของเวลาเปิดไม่ตรงกัน (%s/%s)" % (r["poi_id"], src, lab))
+    gate("G11a", "ฟิลด์เวลาเปิดของทุก POI อ่านได้และติดป้ายตรงที่มา (mock_estimate หรือ osm)",
          not bad_h, "ผิด: %s" % (bad_h or "ไม่มี"))
 
     ds = DemoState(PACK, os.path.join(ROOT, "web"))
     places = ds.places({"hour": "14", "weekday": "1"})["places"]
-    gate("G11b", "/api/places คืนทุก POI พร้อมสถานะและป้าย mock",
+    def _want_label(p):
+        return "osm_derived" if pack.pois[p["poi_id"]]["opening_hours_source"] == "osm" else "mock"
+    gate("G11b", "/api/places คืนทุก POI พร้อมสถานะและป้ายที่มาของเวลาเปิด (mock หรือ osm_derived)",
          len(places) == len(pack.pois)
-         and all(p["hours_label"] == "mock" and p["status"] in
+         and all(p["hours_label"] == _want_label(p) and p["status"] in
                  ("open", "closing_soon", "closed", "unknown") for p in places),
          "%d จุด" % len(places))
 
@@ -415,12 +447,19 @@ def main():
          "คำต้องห้าม %s ปิดแต่อยู่ในแผน %s" % (tour_bad[:3] or "ไม่มี", closed_leak[:3] or "ไม่มี"))
 
     acc_rows = read_rows("edge_scores.csv")
-    acc_bad = [r["edge_id"] for r in acc_rows
-               if r.get("acc_data_label") != "mock" or r.get("acc_source") != "mock_estimate"
-               or r.get("has_steps") not in ("0", "1")]
-    gate("G4e", "ค่า accessibility ทุกแถวติดป้าย mock (mock_estimate) ไม่อ้างว่าสำรวจจริง",
+    # accessibility: kerb/กว้าง/พื้นผิว ยังเป็น mock ทุกแถว (acc_data_label=mock)
+    # has_steps มาจาก OSM (highway=steps) ถ้า acc_source ระบุ osm_has_steps ต้องสอดคล้องกับค่าจริง
+    acc_bad = []
+    for r in acc_rows:
+        src = r.get("acc_source") or ""
+        steps_in_src = "highway=steps" in src
+        if r.get("acc_data_label") != "mock" or not src.startswith("mock_estimate") \
+                or r.get("has_steps") not in ("0", "1"):
+            acc_bad.append(r["edge_id"])
+        elif "osm_has_steps" in src and steps_in_src != (r["has_steps"] == "1"):
+            acc_bad.append(r["edge_id"])
+    gate("G4e", "ค่า accessibility ติดป้าย mock (mock_estimate) ไม่อ้างว่าสำรวจจริง และ has_steps ตรงกับ OSM ที่ระบุ",
          not acc_bad and bool(acc_rows), "แถวที่ผิด %s" % (acc_bad[:5] or "ไม่มี"))
-
     # ---- G5 attribution ---------------------------------------------------
     attr_path = os.path.join(PACK, "ATTRIBUTION.md")
     attr_text = ""
