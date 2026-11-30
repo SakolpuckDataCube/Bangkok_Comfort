@@ -1,0 +1,26 @@
+{
+ "source": "Open-Meteo (CC BY 4.0)",
+ "location": {
+  "lat": 13.737,
+  "lon": 100.512
+ },
+ "timezone": "Asia/Bangkok",
+ "start_date": "2026-10-31",
+ "end_date": "2026-11-29",
+ "mean_30d": {
+  "14:00": {
+   "apparent_temperature": 36.69,
+   "temperature_2m": 33.17,
+   "uv_index": null,
+   "shortwave_radiation": 630.1
+  },
+  "20:00": {
+   "apparent_temperature": 34.22,
+   "temperature_2m": 30.16,
+   "uv_index": null,
+   "shortwave_radiation": 0.0
+  }
+ },
+ "note": "ค่าเฉลี่ย 30 วันล่าสุดที่เวลาท้องถิ่นนั้น ๆ ยังไม่ถูกนำไปคิดคะแนนในโค้ดของทีม (sunshade.py คิดจากตำแหน่งดวงอาทิตย์) uv_index เป็น null เมื่อ archive ไม่มีให้ ใช้ shortwave_radiation (W/m2) เป็นตัวแทนความแรงของแดด",
+ "data_label": "open_data_weather"
+}

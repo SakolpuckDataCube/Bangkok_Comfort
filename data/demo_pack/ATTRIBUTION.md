@@ -9,10 +9,19 @@
 สัญญาอนุญาต Open Database License (ODbL) 1.0
 https://www.openstreetmap.org/copyright
 
-## สถานะพิกัดในเวอร์ชันนี้
-พิกัด node ในโฟลเดอร์นี้ยังเป็น synthetic_schematic ไม่ได้ดึงจาก OSM จริง
-ยังไม่ต้องอ้าง OSM เป็นแหล่งพิกัด จนกว่าจะแทนด้วยพิกัดจาก OSM แล้ว
-เมื่อแทนแล้วให้แก้ coord_source เป็น osm และกรอก last_verified_at
+## สถานะข้อมูลในเวอร์ชันนี้ (import จาก OpenStreetMap)
+พิกัด node, เส้นทาง (geometry) ของ edge และคะแนน 5 ตัว มาจาก OpenStreetMap ที่ cache ไว้ใน data/raw
+(OSM base: ways 2026-11-30T03:58:13Z, context 2026-07-28T02:16:18Z) ผ่าน tools/import_osm.py
+ป้าย `osm_derived` = คำนวณจาก OSM ไม่ได้สำรวจจริง ไม่ใช่ pilot_assessed
+ค่าที่ยังเป็น mock: kerb_type, sidewalk_width_m, surface_condition, permanent_obstruction, no_sidewalk,
+rest_point, เวลาเปิดของ POI ที่ OSM ไม่มี, และ node N30 (ไม่มี MRT หัวลำโพงใน cache)
+
+## แหล่งข้อมูลและสัญญาอนุญาต
+  - OpenStreetMap contributors, Open Database License (ODbL) 1.0
+    https://www.openstreetmap.org/copyright  (ถนน อาคาร ต้นไม้ POI เวลาเปิด ทางมีหลังคา)
+    ข้อมูลที่ได้ต่อยอดต้องแจกจ่ายภายใต้ ODbL เช่นกัน (share-alike)
+  - Open-Meteo, CC BY 4.0, https://open-meteo.com/  (ค่าเฉลี่ยอากาศ 30 วัน ใน data/demo_pack/weather.json)
+  - ภาพจาก Wikimedia Commons ตามตารางด้านล่าง (แต่ละภาพมี license ของตัวเอง)
 
 ## ภาพถนน
 ทุกภาพต้องกรอก license, attribution_text และ source_url ใน photo_manifest.csv
@@ -28,17 +37,12 @@ https://www.openstreetmap.org/copyright
   - ภาพจากโซเชียลมีเดียที่ไม่ได้ระบุสัญญาอนุญาตชัดเจน
   - ภาพที่เห็นใบหน้าบุคคลชัดเจนโดยไม่ได้รับความยินยอม ให้เบลอใบหน้าและป้ายทะเบียน
 
-## ข้อมูลเปิดภายนอก: มอเตอร์ไซค์บนทางเท้า (external/bma_sidewalk_cctv_2568.csv)
-- ชุดข้อมูล: การกวดขันรถจักรยานยนต์จอดหรือขับขี่บนทางเท้าผ่านระบบ CCTV ด้วยเทคโนโลยี AI ปี 2568 (dataset ced0065)
-- ผู้เผยแพร่: สำนักเทศกิจ กรุงเทพมหานคร (BMA Open Data) https://data.bangkok.go.th/dataset/ced0065
-- สัญญาอนุญาต: not specified (ไม่ได้ระบุ) ใช้เป็นหลักฐานประกอบสไลด์พร้อมอ้างที่มาเท่านั้น
-- ไฟล์ต้นฉบับเป็น TIS-620/cp874 แปลงเป็น UTF-8 โดยไม่แก้ค่า 50 แถว (District, Installation point, Offenders)
-- ข้อควรระวัง: ตัวเลขคือจำนวนครั้งที่ตรวจพบที่กล้อง 50 จุด ไม่ใช่จำนวนคนที่ไม่ซ้ำกัน และไม่ใช่ข้อมูลทั้งกรุงเทพฯ
-- ไม่มีพิกัด จึงไม่ใช้เป็นคะแนน edge ใด ๆ  data_label = open_data (ไม่ใช่ mock)
-
-## ข้อมูลเปิดภายนอก: สะพานคนเดินข้าม (external/bma_footbridges.csv)
-- ชุดข้อมูล: ข้อมูลสะพานคนเดินข้าม (dataset dpw008) 691 แห่งทั่วกรุงเทพฯ
-- ผู้เผยแพร่: สำนักงานโยธา กรุงเทพมหานคร (BMA Open Data) https://data.bangkok.go.th/dataset/dpw008
-- สัญญาอนุญาต: not specified (ไม่ได้ระบุ) ไฟล์คัดลอกมาโดยไม่แก้ไข (UTF-8)
-- ข้อควรระวัง: ไม่มีข้อมูลบันได ทางลาด หรือลิฟต์ ค่า OCR (2-5) ไม่มีคำอธิบายในชุดข้อมูล ใช้แสดงตำแหน่งสะพานเท่านั้น ไม่ใช้คำนวณคะแนนเส้นทาง
-- data_label = open_data (ไม่ใช่ mock)
+### ภาพที่ผูกไว้ใน photo_manifest.csv (status = candidate_needs_review ยังไม่ผ่านการตรวจ ห้ามขึ้นเวที)
+  - PH03 -> E-YW-01: 2016 Bangkok, Dystrykt Samphanthawong, Ulica Yaowarat (15).jpg by Marcin Konsek, CC BY-SA 4.0, via Wikimedia Commons <https://commons.wikimedia.org/wiki/File:2016_Bangkok,_Dystrykt_Samphanthawong,_Ulica_Yaowarat_(15).jpg>
+  - PH04 -> E-YW-02: Thanon Yaowarat.jpg by Christophe95, CC BY-SA 4.0, via Wikimedia Commons <https://commons.wikimedia.org/wiki/File:Thanon_Yaowarat.jpg>
+  - PH05 -> E-YW-03: Shark Fin Soup Sign in Bangkok Chinatown.jpg by Immanuelle, CC BY 4.0, via Wikimedia Commons <https://commons.wikimedia.org/wiki/File:Shark_Fin_Soup_Sign_in_Bangkok_Chinatown.jpg>
+  - PH06 -> E-CK-02: MRT Wat Mangkon train station (Entrance 3).jpg by Rachasak Ragkamnerd, CC BY-SA 4.0, via Wikimedia Commons <https://commons.wikimedia.org/wiki/File:MRT_Wat_Mangkon_train_station_(Entrance_3).jpg>
+  - PH07 -> E-TI-01: Lascar Talat Kao, Chinatown (4510819808).jpg by Jorge Láscar from Australia, CC BY 2.0, via Wikimedia Commons <https://commons.wikimedia.org/wiki/File:Lascar_Talat_Kao,_Chinatown_(4510819808).jpg>
+  - PH08 -> E-TNA-01: Metal sorters in china town slum. - panoramio.jpg by Sergey Kutuzov, CC BY 3.0, via Wikimedia Commons <https://commons.wikimedia.org/wiki/File:Metal_sorters_in_china_town_slum._-_panoramio.jpg>
+  - PH09 -> E-TNB-02: Strassenszene im Taladnoi im Chinatown Bangkok.jpg by Sternenjaeger, CC BY-SA 4.0, via Wikimedia Commons <https://commons.wikimedia.org/wiki/File:Strassenszene_im_Taladnoi_im_Chinatown_Bangkok.jpg>
+  - PH10 -> E-SW-02: พระประธาน ณ วัดปทุมคงคา.jpg by Thanaporn Sorrawitsakul, CC BY-SA 4.0, via Wikimedia Commons <https://commons.wikimedia.org/wiki/File:%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99_%E0%B8%93_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9B%E0%B8%97%E0%B8%B8%E0%B8%A1%E0%B8%84%E0%B8%87%E0%B8%84%E0%B8%B2.jpg>

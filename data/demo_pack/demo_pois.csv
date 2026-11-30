@@ -1,16 +1,16 @@
-poi_id,name_th,name_en,category,corridor,nearest_node,lat,lon,opening_hours,opening_hours_source,data_label,rest_point
-P01,MRT วัดมังกร ทางออก 1,Wat Mangkon MRT Exit 1,transit,all,N01,13.7418,100.5105,daily 05:30-24:00,mock_estimate,mock,bench
-P02,วัดมังกรกมลาวาส (วัดเล่งเน่ยยี่),Wat Mangkon Kamalawat,temple,food,N22,13.742519,100.509853,daily 08:00-17:00,mock_estimate,mock,shade
-P03,ตรอกอิสรานุภาพ,Trok Issaranuphap market,market,food,N07,13.740228,100.51198,Mon-Sat 07:00-17:00;Sun closed,mock_estimate,mock,seating_shop
-P04,ถนนเยาวราช ช่วงร้านอาหารกลางคืน,Yaowarat night food strip,street_food,food,N08,13.739599,100.513644,daily 17:00-24:00,mock_estimate,mock,
-P05,ซอยผดุงด้าว,Soi Phadung Dao seafood,street_food,food,N08,13.739599,100.513644,Tue-Sun 17:00-24:00;Mon closed,mock_estimate,mock,
-P06,ตลาดสำเพ็ง,Sampeng Market,market,food,N12,13.738476,100.513968,daily 08:00-18:00,mock_estimate,mock,
-P07,ถนนทรงวาด ช่วงอาคารเก่า,Song Wat heritage shophouses,heritage,song_wat,N16,13.737443,100.514477,daily 00:00-24:00,mock_estimate,mock,
-P08,คาเฟ่ย่านทรงวาด (ตัวอย่าง),Song Wat cafe cluster,cafe,song_wat,N16,13.737443,100.514477,Tue-Sun 09:00-18:00;Mon closed,mock_estimate,mock,
-P09,บ้านโซวเฮงไถ่,So Heng Tai Mansion,heritage,talat_noi,N19,13.735781,100.517806,Mon-Sat 10:00-16:00;Sun closed,mock_estimate,mock,
-P10,ฮงเซียงกง,Hong Sieng Kong,cafe,talat_noi,N26,13.735512,100.518823,Tue-Sun 10:00-21:00;Mon closed,mock_estimate,mock,
-P11,Coffee Talad Noi,Coffee Talad Noi,cafe,talat_noi,N21,13.73623,100.518176,daily 08:00-17:00,mock_estimate,mock,
-P12,ศาลเจ้าโรงเกือก,Rong Kueak Shrine,shrine,talat_noi,N20,13.735242,100.518453,daily 08:00-17:00,mock_estimate,mock,
-P13,จุดถ่ายภาพริมน้ำตลาดน้อย,Talat Noi riverside photo spot,photo_spot,talat_noi,N26,13.735512,100.518823,daily 00:00-24:00,mock_estimate,mock,
-P14,MRT หัวลำโพง ทางออก 1,Hua Lamphong MRT Exit 1,transit,all,N30,13.735108,100.519748,daily 05:30-24:00,mock_estimate,mock,
-P15,ร้านเครื่องดื่มตรอกตลาดน้อย (ตัวอย่าง),Talat Noi drinks stop,drinks,talat_noi,N25,13.736051,100.516973,daily 16:00-24:00,mock_estimate,mock,
+poi_id,name_th,name_en,category,corridor,nearest_node,lat,lon,opening_hours,opening_hours_source,data_label,rest_point,location_source
+P01,MRT วัดมังกร ทางออก 1,Wat Mangkon MRT Exit 1,transit,all,N01,13.7418225,100.5102961,daily 05:30-24:00,mock_estimate,osm_derived,bench,osm_feature
+P02,วัดมังกรกมลาวาส (วัดเล่งเน่ยยี่),Wat Mangkon Kamalawat,temple,food,N22,13.7435258,100.5095773,daily 08:00-17:00,mock_estimate,osm_derived,shade,osm_feature
+P03,ตรอกอิสรานุภาพ,Trok Issaranuphap market,market,food,N07,13.7410345,100.5084676,Mon-Sat 07:00-17:00;Sun closed,mock_estimate,osm_derived,seating_shop,osm_street_node
+P04,ถนนเยาวราช ช่วงร้านอาหารกลางคืน,Yaowarat night food strip,street_food,food,N08,13.7400270,100.5104686,daily 17:00-24:00,mock_estimate,osm_derived,,osm_street_node
+P05,ซอยผดุงด้าว,Soi Phadung Dao seafood,street_food,food,N08,13.7400270,100.5104686,Tue-Sun 17:00-24:00;Mon closed,mock_estimate,osm_derived,,osm_street_node
+P06,ตลาดสำเพ็ง,Sampeng Market,market,food,N11,13.7412034,100.5060476,daily 08:00-18:00,mock_estimate,osm_derived,,osm_feature
+P07,ถนนทรงวาด ช่วงอาคารเก่า,Song Wat heritage shophouses,heritage,song_wat,N16,13.7370416,100.5098588,daily 00:00-24:00,mock_estimate,osm_derived,,osm_street_node
+P08,คาเฟ่ย่านทรงวาด (ตัวอย่าง),Song Wat cafe cluster,cafe,song_wat,N16,13.7370416,100.5098588,Tue-Sun 09:00-18:00;Mon closed,mock_estimate,mock,,node_proxy
+P09,บ้านโซวเฮงไถ่,So Heng Tai Mansion,heritage,talat_noi,N19,13.7336206,100.5121101,Mon-Sat 10:00-16:00;Sun closed,mock_estimate,osm_derived,,osm_feature
+P10,ฮงเซียงกง,Hong Sieng Kong,cafe,talat_noi,N26,13.7347427,100.5115917,Mon closed;Tue-Sun 10:00-18:00,osm,osm_derived,,osm_feature
+P11,Coffee Talad Noi,Coffee Talad Noi,cafe,talat_noi,N21,13.7338351,100.5137911,daily 08:00-17:00,mock_estimate,osm_derived,,osm_feature
+P12,ศาลเจ้าโรงเกือก,Rong Kueak Shrine,shrine,talat_noi,N20,13.7328072,100.5122077,daily 08:00-17:00,mock_estimate,osm_derived,,osm_feature
+P13,จุดถ่ายภาพริมน้ำตลาดน้อย,Talat Noi riverside photo spot,photo_spot,talat_noi,N26,13.7347906,100.5116390,daily 00:00-24:00,mock_estimate,mock,,node_proxy
+P14,MRT หัวลำโพง ทางออก 1,Hua Lamphong MRT Exit 1,transit,all,N30,13.7408660,100.5158005,daily 05:30-24:00,mock_estimate,mock,,node_proxy
+P15,ร้านเครื่องดื่มตรอกตลาดน้อย (ตัวอย่าง),Talat Noi drinks stop,drinks,talat_noi,N25,13.7351713,100.5121233,daily 16:00-24:00,mock_estimate,mock,,node_proxy

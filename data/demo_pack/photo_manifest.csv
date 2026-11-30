@@ -1,13 +1,13 @@
 photo_id,filename,edge_id,condition_tag,license,attribution_text,source_url,captured_at,status,notes
 PH01,,E-SP-01,shade_heavy,,,,,pending,ตรอกมีกันสาดคลุม กลางวัน
 PH02,,E-SP-02,shade_heavy,,,,,pending,ตรอกตลาด กลางวัน
-PH03,,E-YW-01,full_sun,,,,,pending,ถนนใหญ่เปิดโล่ง กลางวัน
-PH04,,E-YW-02,bright_night,,,,,pending,ถนนเยาวราช กลางคืน ไฟสว่าง
-PH05,,E-YW-03,high_activity,,,,,pending,ร้านอาหารริมถนน กลางคืน
-PH06,,E-CK-02,moderate_shade,,,,,pending,ทางเท้าถนนใหญ่ กลางวัน
-PH07,,E-TI-01,obstruction,,,,,pending,ของวางขายกีดขวางทางเดิน
-PH08,,E-TNA-01,dark_night,,,,,pending,ตรอกไฟน้อย กลางคืน
-PH09,,E-TNB-02,bright_night,,,,,pending,ตรอกมีไฟ กลางคืน
-PH10,,E-SW-02,moderate_shade,,,,,pending,ถนนทรงวาด กลางวัน
+PH03,,E-YW-01,full_sun,CC BY-SA 4.0,"2016 Bangkok, Dystrykt Samphanthawong, Ulica Yaowarat (15).jpg by Marcin Konsek, CC BY-SA 4.0, via Wikimedia Commons","https://commons.wikimedia.org/wiki/File:2016_Bangkok,_Dystrykt_Samphanthawong,_Ulica_Yaowarat_(15).jpg",2016-02-27 10:07,candidate_needs_review,ถนนใหญ่เปิดโล่ง กลางวัน
+PH04,,E-YW-02,bright_night,CC BY-SA 4.0,"Thanon Yaowarat.jpg by Christophe95, CC BY-SA 4.0, via Wikimedia Commons",https://commons.wikimedia.org/wiki/File:Thanon_Yaowarat.jpg,2018-05-10 19:13:21,candidate_needs_review,ถนนเยาวราช กลางคืน ไฟสว่าง
+PH05,,E-YW-03,high_activity,CC BY 4.0,"Shark Fin Soup Sign in Bangkok Chinatown.jpg by Immanuelle, CC BY 4.0, via Wikimedia Commons",https://commons.wikimedia.org/wiki/File:Shark_Fin_Soup_Sign_in_Bangkok_Chinatown.jpg,2024-09-30 18:57:27,candidate_needs_review,ร้านอาหารริมถนน กลางคืน
+PH06,,E-CK-02,moderate_shade,CC BY-SA 4.0,"MRT Wat Mangkon train station (Entrance 3).jpg by Rachasak Ragkamnerd, CC BY-SA 4.0, via Wikimedia Commons",https://commons.wikimedia.org/wiki/File:MRT_Wat_Mangkon_train_station_(Entrance_3).jpg,2019-07-29 12:50:31,candidate_needs_review,ทางเท้าถนนใหญ่ กลางวัน
+PH07,,E-TI-01,obstruction,CC BY 2.0,"Lascar Talat Kao, Chinatown (4510819808).jpg by Jorge Láscar from Australia, CC BY 2.0, via Wikimedia Commons","https://commons.wikimedia.org/wiki/File:Lascar_Talat_Kao,_Chinatown_(4510819808).jpg",2008-05-19 10:31,candidate_needs_review,ของวางขายกีดขวางทางเดิน
+PH08,,E-TNA-01,dark_night,CC BY 3.0,"Metal sorters in china town slum. - panoramio.jpg by Sergey Kutuzov, CC BY 3.0, via Wikimedia Commons",https://commons.wikimedia.org/wiki/File:Metal_sorters_in_china_town_slum._-_panoramio.jpg,Taken on 10 January 2011,candidate_needs_review,ตรอกไฟน้อย กลางคืน
+PH09,,E-TNB-02,bright_night,CC BY-SA 4.0,"Strassenszene im Taladnoi im Chinatown Bangkok.jpg by Sternenjaeger, CC BY-SA 4.0, via Wikimedia Commons",https://commons.wikimedia.org/wiki/File:Strassenszene_im_Taladnoi_im_Chinatown_Bangkok.jpg,2026-03-06 11:02:02,candidate_needs_review,ตรอกมีไฟ กลางคืน
+PH10,,E-SW-02,moderate_shade,CC BY-SA 4.0,"พระประธาน ณ วัดปทุมคงคา.jpg by Thanaporn Sorrawitsakul, CC BY-SA 4.0, via Wikimedia Commons",https://commons.wikimedia.org/wiki/File:%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99_%E0%B8%93_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9B%E0%B8%97%E0%B8%B8%E0%B8%A1%E0%B8%84%E0%B8%87%E0%B8%84%E0%B8%B2.jpg,2019-09-21 16:44:16,candidate_needs_review,ถนนทรงวาด กลางวัน
 PH11,,E-AR-02,shade_heavy,,,,,pending,ตรอกมีหลังคา กลางวัน
 PH12,,E-W2-02,obstruction,,,,,pending,มอเตอร์ไซค์จอดกีดขวาง
