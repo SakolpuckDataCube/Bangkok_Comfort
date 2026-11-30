@@ -540,7 +540,12 @@ const weatherNow = () => cached("wx|" + Math.floor(Date.now() / 600000), () => a
 async function renderWeather(){
   let w; try { w = await weatherNow(); } catch { w = null; }
   const el = $("#wx"); if (!el) return;
-  if (!w || !w.live){ el.hidden = false; el.innerHTML = `<p class="small muted" style="margin:0">${ic("warn")} ${esc((w && w.message_th) || "ดึงข้อมูลอากาศไม่ได้ตอนนี้")} · เส้นทางยังใช้งานได้ตามปกติ</p>`; return; }
+  if (!w || !w.live){
+    el.hidden = false;
+    el.innerHTML = `<p class="small muted wxoff" style="margin:0">${ic("warn")} ${esc((w && w.message_th) || "ดึงข้อมูลอากาศไม่ได้ตอนนี้")} · เส้นทางยังใช้งานได้ตามปกติ${w && w.error ? ` <span class="small muted">(${esc(w.error)})</span>` : ""} <button type="button" class="linkbtn" id="wxRetry">ลองอีกครั้ง</button></p>`;
+    $("#wxRetry").onclick = () => { for (const k of [...cache.keys()]) if (k.startsWith("wx|")) cache.delete(k); renderWeather(); };
+    return;
+  }
   const at = (w.observed_at || "").slice(11, 16), f1 = v => v == null ? "-" : Number(v).toFixed(0);
   const bits = [`${f1(w.temperature_c)}°C รู้สึกเหมือน ${f1(w.apparent_c)}°C`, w.summary_th, `UV ${f1(w.uv_index)}`,
     w.pm2_5 != null ? `PM2.5 ${f1(w.pm2_5)} µg/m³ (${w.pm2_5_level_th})` : ""].filter(Boolean);
