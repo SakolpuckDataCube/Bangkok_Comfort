@@ -1,9 +1,14 @@
 # Bangkok_Comfort
 
-โปรเจกต์แอป Bangkok_Comfort (อยู่ระหว่างเตรียมระบบ)
+**Bangkok Comfort Router** แพลตฟอร์มแนะนำเส้นทางเดินเที่ยวกรุงเทพฯ ที่ปรับตามช่วงเวลาของวันและโปรไฟล์ผู้ใช้
 
-## โครงสร้าง
-- จะเพิ่มเมื่อเริ่มพัฒนา
+> From Shade to Shine — one itinerary, all day, for everyone.
 
-## การติดตั้ง
-- จะเพิ่มเมื่อเลือก tech stack แล้ว
+## เอกสาร
+
+- [Proposal](docs/Bangkok-Comfort-Router-Proposal.md)
+- [Task Preparation สำหรับวันแข่ง](docs/Task-Preparation.md)
+
+## สถานะ
+
+อยู่ระหว่างเตรียม POC สำหรับ live demo ในพื้นที่นำร่อง MRT วัดมังกร → เยาวราช → ทรงวาด → ตลาดน้อย
