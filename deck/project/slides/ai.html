@@ -1,0 +1,37 @@
+<section id="ai" class="dark footed" data-transition="fade">
+<p class="eyebrow">4 · AI เป็นแกนหลัก</p>
+<h2>AI ก่อน ระหว่าง และหลังการคำนวณ</h2>
+<div style="height:30px"></div>
+<div class="row">
+<div class="card">
+<span class="tag alert" style="align-self:flex-start">Pre-processing</span>
+<h3 style="font-size:32px">คำขอไทย / ภาพ → ข้อมูลมีโครงสร้าง</h3>
+<p class="cap">LLM แปลงคำขอเป็น start/goal/เวลา โดยเลือกได้เฉพาะ POI ที่มีจริง · Tour Planner: ผู้เดิน + วัน/เวลา + ร้านที่เปิด (จากข้อมูลจำลอง) ส่งให้ AI เป็นรายการผู้สมัคร</p>
+<p class="cap">ภาพถนน → Vision → JSON ตาม schema → ตรวจทุกฟิลด์ → ประตู confidence 0.35</p>
+</div>
+<div class="card">
+<span class="tag" style="align-self:flex-start">Orchestration</span>
+<h3 style="font-size:32px">ผลของ AI ไปเปลี่ยนการคำนวณจริง</h3>
+<p class="cap">AI เสนอแผนทีละจุด → ระบบคำนวณตรวจเวลาเปิด เวลาเดิน เส้นสบาย แล้วแก้ที่ AI พลาด · ผู้ใช้กด “ไปแล้วปิด” → จัดแผนใหม่ด้วยการตรวจชุดเดิม</p>
+<p class="cap">ภาพที่ผ่านประตูทับคะแนน segment แล้วคำนวณเส้นใหม่ · ถ้า AI ล้ม ถอยไปโหมดสำรองและบอกผู้ใช้</p>
+</div>
+<div class="card">
+<span class="tag warn" style="align-self:flex-start">Post-processing</span>
+<h3 style="font-size:32px">ตรวจแผน แล้วอธิบายจากตัวเลข</h3>
+<p class="cap">ส่งข้อเท็จจริง 11 ฟิลด์ที่ router คำนวณแล้วให้โมเดล ตรวจผลก่อนแสดง ไม่ให้โมเดลคิดตัวเลขเอง</p>
+<p class="cap">แผนที่ไม่ผ่านการตรวจไม่ถูกแสดงเป็นของ AI</p>
+</div>
+</div>
+<div style="height:30px"></div>
+<h3 style="font-size:28px;color:#E9A979">ทำไมต้องใช้ AI (กฎเขียนแทนไม่ได้)</h3>
+<div style="height:12px"></div>
+<div class="row" style="gap:28px">
+<p class="cap" style="font-size:24px;flex:1">คำขอภาษาไทยพูดเป็นอิสระ ไม่ใช่ฟอร์ม ต้องเข้าใจความหมาย</p>
+<p class="cap" style="font-size:24px;flex:1">สภาพตรอกจริง (มืด มีของกีดขวาง) ไม่อยู่ใน OpenStreetMap มีแต่ในภาพ</p>
+<p class="cap" style="font-size:24px;flex:1">เราจงใจไม่ใช้ AI กับร่มเงาและ Dijkstra เพราะเรขาคณิตแม่นกว่าและตรวจสอบได้</p>
+</div>
+<div class="spacer"></div>
+<p style="font-size:24px;color:#E9A979">สถานะตามจริง: ทดสอบเส้นทาง AI จริงยังไม่ได้ (ยังไม่มี AWS credential) ทดสอบโหมดสำรองและ guardrail ผ่าน gate อัตโนมัติ</p>
+<div class="footer"><span>Claude Haiku 4.5 (ข้อความ) · Claude Sonnet 4.5 (ภาพ) ผ่าน Amazon Bedrock</span><span>4 / 8</span></div>
+<aside>สไลด์นี้ตอบเกณฑ์ AI Integration และ AI depth พูดสามขั้น pre / orchestration / post แล้วบอกว่าทำไมต้อง AI ก่อนจะบอกว่าเลือกไม่ใช้ AI ตรงไหน ก่อนขึ้นเวทีถ้ามี credential แล้ว ให้ทดสอบ source=api แล้วแก้บรรทัดสถานะด้านล่างให้ตรงความจริง</aside>
+</section>

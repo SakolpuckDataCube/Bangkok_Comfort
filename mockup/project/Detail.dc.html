@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Comfort Router — รายละเอียดเส้นทาง</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans Thai',Tahoma,sans-serif;color:#16211F;background:#F4F1E9;-webkit-font-smoothing:antialiased}
+a{color:#0E5C5F}a:hover{color:#0A4346}
+button,a,input,select{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0E5C5F;outline-offset:2px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:1800}to{stroke-dashoffset:0}}
+@keyframes ring{0%{r:8px;opacity:.6}100%{r:28px;opacity:0}}
+@keyframes shimmer{from{background-position:-500px 0}to{background-position:500px 0}}
+@keyframes scan{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(170px);opacity:0}}
+@keyframes shrink{from{width:var(--from)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.fade{animation:fade .8s ease both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}.d5{animation-delay:.4s}.d6{animation-delay:.48s}
+.route{stroke-dasharray:1800;animation:draw 1.6s cubic-bezier(.65,0,.25,1) .2s both}
+.ring{animation:ring 2s ease-out infinite}.flow{stroke-dasharray:6 10;animation:dash 1.2s linear infinite}
+.sk{background:linear-gradient(90deg,#ECE7DB 0,#F8F5EE 50%,#ECE7DB 100%);background-size:1000px 100%;animation:shimmer 1.4s linear infinite;border-radius:8px}
+.lift{transition:transform .2s ease,box-shadow .2s ease}.lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(22,33,31,.09)}
+.bar{transition:width .6s cubic-bezier(.2,.7,.2,1)}.shrink{animation:shrink 1.1s cubic-bezier(.6,0,.2,1) .6s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<header style="min-height:64px;box-sizing:border-box;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#FFFDF8;border-bottom:1px solid #E4DDCD;flex-wrap:wrap"><a href="Start.dc.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#16211F"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#16211F"/><circle cx="22" cy="11" r="4.2" fill="#E9A979"/><path d="M7 25 C12 22 13 16 18 17 S24 22 27 19" fill="none" stroke="#F4F1E9" stroke-width="2.4" stroke-linecap="round"/></svg><span style="display:flex;flex-direction:column"><span style="font-weight:700;font-size:17px;line-height:1.3">Comfort Router</span><span style="font-size:12px;color:#55656A;line-height:1.4">ช่วงสุดท้ายของการเดินทาง · วัดมังกร–ตลาดน้อย</span></span></a><nav aria-label="เมนูหลัก" style="display:flex;gap:4px;flex-wrap:wrap"><a href="Main.dc.html" style="font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:999px;color:#FFFDF8;background:#16211F">เส้นทาง</a><a href="Vision.dc.html" style="font-size:14px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:999px;color:#16211F;background:transparent">รายงานสภาพถนน</a><a href="Merchant.dc.html" style="font-size:14px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:999px;color:#16211F;background:transparent">ร้านค้า</a><a href="States.dc.html" style="font-size:14px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:999px;color:#16211F;background:transparent">สถานะระบบ</a></nav><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:#FBEED9;color:#7A4300">Mock data 48/48 segment</span><a href="Account.dc.html" aria-label="บัญชีของฉัน สมาชิกยืนยันเบอร์แล้ว" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#16211F;padding:4px 12px 4px 4px;border-radius:999px;border:1.5px solid #E4DDCD;min-height:44px;box-sizing:border-box"><span style="width:34px;height:34px;border-radius:50%;background:#5A3E8E;color:#FFFDF8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700" aria-hidden="true">ผ</span><span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px;font-weight:600">บัญชีของฉัน</span><span style="font-size:12px;color:#0E5C5F">ยืนยันเบอร์แล้ว</span></span></a></div></header>
+<div style="max-width:1440px;margin:0 auto;box-sizing:border-box;padding:32px 32px 48px">
+  <a href="Main.dc.html" class="rise" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;text-decoration:none;padding:8px 0;min-height:44px;box-sizing:border-box">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    กลับไปเปรียบเทียบเส้นทาง
+  </a>
+
+  <div class="rise d1" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin:16px 0 32px">
+    <div>
+      <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5A3E8E">ตามเวลาจริง · 14:00 · ดวงอาทิตย์มุมเงย 45.2°</div>
+      <h1 style="margin:8px 0 0;font-family:'Noto Serif Thai',Georgia,serif;font-size:44px;font-weight:700;line-height:1.25">วัดมังกร → ตลาดน้อย</h1>
+    </div>
+    <div style="display:flex;gap:32px;flex-wrap:wrap">
+      <div><div style="font-family:'Noto Serif Thai',Georgia,serif;font-size:44px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums">17.9</div><div style="font-size:13px;color:#55656A;margin-top:4px">นาที</div></div>
+      <div><div style="font-family:'Noto Serif Thai',Georgia,serif;font-size:44px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums">1,236</div><div style="font-size:13px;color:#55656A;margin-top:4px">เมตร</div></div>
+      <div><div style="font-family:'Noto Serif Thai',Georgia,serif;font-size:44px;font-weight:700;line-height:1;color:#5A3E8E;font-variant-numeric:tabular-nums">83</div><div style="font-size:13px;color:#55656A;margin-top:4px">Comfort / 100</div></div>
+      <div><div style="font-family:'Noto Serif Thai',Georgia,serif;font-size:44px;font-weight:700;line-height:1;color:#0E5C5F;font-variant-numeric:tabular-nums">4.4</div><div style="font-size:13px;color:#55656A;margin-top:4px">นาที ถึง MRT หัวลำโพง</div></div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+
+    <section aria-label="เส้นทางทีละช่วง" style="flex:1 1 480px;min-width:0;padding:24px;border-radius:20px;background:#FFFDF8;border:1px solid #E4DDCD">
+      <h2 style="margin:0 0 20px;font-size:20px;font-weight:700">เส้นทางทีละช่วง</h2>
+      <ol style="margin:0;padding:0">
+        <li class="rise" style="display:flex;gap:16px;list-style:none">
+          <div style="display:flex;flex-direction:column;align-items:center;width:16px" aria-hidden="true"><span style="width:16px;height:16px;border-radius:50%;border:3.5px solid #16211F;box-sizing:border-box;background:#FFFDF8"></span><span style="flex:1;width:3px;background:#DCD3EC;margin-top:4px"></span></div>
+          <div style="padding-bottom:20px"><div style="font-size:16px;font-weight:700">MRT วัดมังกร ทางออก 1</div><div style="font-size:13px;color:#55656A">ออกเดิน 14:00</div></div>
+        </li>
+      <li class="rise d1" style="display:flex;gap:16px;list-style:none">
+        <div style="display:flex;flex-direction:column;align-items:center;width:16px" aria-hidden="true">
+          <span style="width:12px;height:12px;border-radius:50%;background:#5A3E8E;margin-top:6px"></span>
+          <span style="flex:1;width:3px;background:#DCD3EC;margin-top:4px"></span>
+        </div>
+        <div style="flex:1;min-width:0;padding-bottom:20px">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
+            <span style="font-size:16px;font-weight:600">ถนนเจริญกรุง</span>
+            <span style="font-size:13px;color:#55656A;font-variant-numeric:tabular-nums;white-space:nowrap">121 ม. · 1.8 นาที</span>
+          </div>
+          <div style="font-size:13px;color:#55656A;margin-top:2px">ถนนใหญ่</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+            <span style="font-size:12px;color:#55656A;width:44px">ร่มเงา</span>
+            <div style="flex:1;max-width:240px;height:6px;border-radius:3px;background:#ECE6D8;overflow:hidden"><div class="shrink" style="--from:0%;height:100%;width:63%;background:#0E5C5F;border-radius:3px"></div></div>
+            <span style="font-size:12px;font-weight:600;font-variant-numeric:tabular-nums">63</span>
+          </div>
+        </div>
+      </li>
+      <li class="rise d2" style="display:flex;gap:16px;list-style:none">
+        <div style="display:flex;flex-direction:column;align-items:center;width:16px" aria-hidden="true">
+          <span style="width:12px;height:12px;border-radius:50%;background:#5A3E8E;margin-top:6px"></span>
+          <span style="flex:1;width:3px;background:#DCD3EC;margin-top:4px"></span>
+        </div>
+        <div style="flex:1;min-width:0;padding-bottom:20px">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
+            <span style="font-size:16px;font-weight:600">ตรอกอิสรานุภาพ</span>
+            <span style="font-size:13px;color:#55656A;font-variant-numeric:tabular-nums;white-space:nowrap">305 ม. · 4.4 นาที</span>
+          </div>
+          <div style="font-size:13px;color:#55656A;margin-top:2px">ตรอกตลาด มีผ้าใบคลุม</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+            <span style="font-size:12px;color:#55656A;width:44px">ร่มเงา</span>
+            <div style="flex:1;max-width:240px;height:6px;border-radius:3px;background:#ECE6D8;overflow:hidden"><div class="shrink" style="--from:0%;height:100%;width:100%;background:#0E5C5F;border-radius:3px"></div></div>
+            <span style="font-size:12px;font-weight:600;font-variant-numeric:tabular-nums">100</span>
+          </div>
+        </div>
+      </li>
+      <li class="rise d3" style="display:flex;gap:16px;list-style:none">
+        <div style="display:flex;flex-direction:column;align-items:center;width:16px" aria-hidden="true">
+          <span style="width:12px;height:12px;border-radius:50%;background:#5A3E8E;margin-top:6px"></span>
+          <span style="flex:1;width:3px;background:#DCD3EC;margin-top:4px"></span>
+        </div>
+        <div style="flex:1;min-width:0;padding-bottom:20px">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
+            <span style="font-size:16px;font-weight:600">ซอยเจริญพาณิชย์</span>
+            <span style="font-size:13px;color:#55656A;font-variant-numeric:tabular-nums;white-space:nowrap">128 ม. · 1.9 นาที</span>
+          </div>
+          <div style="font-size:13px;color:#55656A;margin-top:2px">ถนนรอง</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+            <span style="font-size:12px;color:#55656A;width:44px">ร่มเงา</span>
+            <div style="flex:1;max-width:240px;height:6px;border-radius:3px;background:#ECE6D8;overflow:hidden"><div class="shrink" style="--from:0%;height:100%;width:100%;background:#0E5C5F;border-radius:3px"></div></div>
+            <span style="font-size:12px;font-weight:600;font-variant-numeric:tabular-nums">100</span>
+          </div>
+        </div>
+      </li>
+      <li class="rise d4" style="display:flex;gap:16px;list-style:none">
+        <div style="display:flex;flex-direction:column;align-items:center;width:16px" aria-hidden="true">
+          <span style="width:12px;height:12px;border-radius:50%;background:#5A3E8E;margin-top:6px"></span>
+          <span style="flex:1;width:3px;background:#DCD3EC;margin-top:4px"></span>
+        </div>
+        <div style="flex:1;min-width:0;padding-bottom:20px">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
+            <span style="font-size:16px;font-weight:600">ถนนทรงวาด</span>
+            <span style="font-size:13px;color:#55656A;font-variant-numeric:tabular-nums;white-space:nowrap">554 ม. · 8.0 นาที</span>
+          </div>
+          <div style="font-size:13px;color:#55656A;margin-top:2px">ถนนรอง</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+            <span style="font-size:12px;color:#55656A;width:44px">ร่มเงา</span>
+            <div style="flex:1;max-width:240px;height:6px;border-radius:3px;background:#ECE6D8;overflow:hidden"><div class="shrink" style="--from:0%;height:100%;width:100%;background:#0E5C5F;border-radius:3px"></div></div>
+            <span style="font-size:12px;font-weight:600;font-variant-numeric:tabular-nums">100</span>
+          </div>
+        </div>
+      </li>
+      <li class="rise d5" style="display:flex;gap:16px;list-style:none">
+        <div style="display:flex;flex-direction:column;align-items:center;width:16px" aria-hidden="true">
+          <span style="width:12px;height:12px;border-radius:50%;background:#5A3E8E;margin-top:6px"></span>
+          <span style="flex:1;width:3px;background:#DCD3EC;margin-top:4px"></span>
+        </div>
+        <div style="flex:1;min-width:0;padding-bottom:20px">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
+            <span style="font-size:16px;font-weight:600">ตรอกตลาดน้อย สายตรง</span>
+            <span style="font-size:13px;color:#55656A;font-variant-numeric:tabular-nums;white-space:nowrap">128 ม. · 1.9 นาที</span>
+          </div>
+          <div style="font-size:13px;color:#55656A;margin-top:2px">ตรอกแคบ ไม่มีรถ</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+            <span style="font-size:12px;color:#55656A;width:44px">ร่มเงา</span>
+            <div style="flex:1;max-width:240px;height:6px;border-radius:3px;background:#ECE6D8;overflow:hidden"><div class="shrink" style="--from:0%;height:100%;width:100%;background:#0E5C5F;border-radius:3px"></div></div>
+            <span style="font-size:12px;font-weight:600;font-variant-numeric:tabular-nums">100</span>
+          </div>
+        </div>
+      </li>
+        <li class="rise d6" style="display:flex;gap:16px;list-style:none">
+          <div style="width:16px" aria-hidden="true"><span style="display:block;width:16px;height:16px;border-radius:50%;background:#16211F"></span></div>
+          <div><div style="font-size:16px;font-weight:700">Coffee Talad Noi</div><div style="font-size:13px;color:#55656A">ถึงราว 14:18 · เวลาเปิดร้าน: ยังไม่ได้ตรวจจากแหล่งสาธารณะ</div></div>
+        </li>
+      </ol>
+
+      <div class="rise d6" style="margin-top:24px;padding:16px 20px;border-radius:16px;background:#FBEED9">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <span style="font-size:15px;font-weight:700">ตัวเลือกแวะระหว่างทาง · คาเฟ่ทรงวาด (ตัวอย่าง)</span>
+          <span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#FFFDF8;color:#7A4300">ป้าย Sponsored ปิดอยู่ · ยังไม่มี consent</span>
+        </div>
+        <div style="font-size:14px;line-height:1.6;margin-top:8px">แวะร้านนี้แทบไม่เพิ่มเวลาเดิน และคะแนนความสบายใกล้เคียงเดิม</div>
+        <div style="font-size:13px;color:#7A4300;margin-top:4px">ผ่าน policy · Comfort 83 → 83</div>
+      </div>
+    </section>
+
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px">
+
+      <section aria-label="ผู้ช่วย AI" class="rise d2" style="padding:24px;border-radius:20px;background:#16211F;color:#F4F1E9">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9A979" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>
+            <h2 style="margin:0;font-size:16px;font-weight:700">ผู้ช่วยอธิบายเส้นทาง</h2>
+          </div>
+          <span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#3A2E1E;color:#F2C9A4">ยังไม่ต่อโมเดล · ข้อความจาก template</span>
+        </div>
+        <p style="margin:0;font-size:15px;line-height:1.8;color:#E4ECEA">ตอนนี้ดวงอาทิตย์อยู่ที่มุมเงย 45 องศา แดดยังแรง ระบบจึงให้น้ำหนักกับช่วงที่มีร่มเงามากที่สุด เส้นทางนี้ผ่าน ถนนเจริญกรุง ต่อด้วย ตรอกอิสรานุภาพ ต่อด้วย ซอยเจริญพาณิชย์ รวม 1236 เมตร ใช้เวลาราว 17.9 นาที เทียบกับเส้นที่เร็วที่สุด เพิ่มเวลาไม่ถึง 1 นาที แต่คะแนนร่มเงาขึ้นจาก 85 เป็น 96 จากปลายทางเดินต่อถึงรถไฟฟ้าอีกราว 4.4 นาที</p>
+        <div role="group" aria-label="ถามต่อ" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+          <button type="button" style="font-size:14px;padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid #3C5057;background:#22312F;color:#F4F1E9;cursor:pointer">ทำไมไม่ไปทางเยาวราช</button>
+          <button type="button" style="font-size:14px;padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid #3C5057;background:#22312F;color:#F4F1E9;cursor:pointer">มีจุดพักไหม</button>
+          <button type="button" style="font-size:14px;padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid #3C5057;background:#22312F;color:#F4F1E9;cursor:pointer">ขอเส้นที่สั้นกว่า</button>
+        </div>
+        <div style="font-size:12px;color:#A9BAB7;margin-top:16px;line-height:1.6">ผู้ช่วยได้รับข้อเท็จจริงที่ระบบคำนวณแล้ว 11 ฟิลด์ ไม่ต้องเดาตัวเลขเอง และทุกคำตอบผ่านตัวกันคำก่อนแสดง</div>
+      </section>
+
+      <section aria-label="เทียบเส้นทาง" class="rise d3" style="border-radius:20px;background:#FFFFFF;border:1px solid #E4DDCD;overflow:hidden">
+        <h2 style="margin:0;padding:20px 20px 12px;font-size:16px;font-weight:700">เทียบทุกเส้นที่ 14:00</h2>
+        <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:14px">
+          <thead><tr style="text-align:left;color:#55656A;font-size:12px"><th style="padding:8px 16px;font-weight:600">เส้นทาง</th><th style="padding:8px 16px;font-weight:600;text-align:right">นาที</th><th style="padding:8px 16px;font-weight:600;text-align:right">Comfort</th></tr></thead>
+          <tbody>
+          <tr style="background:#F6F2FB"><td style="padding:12px 16px;border-top:1px solid #EFE9DC"><span style="display:inline-block;width:18px;height:4px;border-radius:2px;background:#5A3E8E;vertical-align:middle;margin-right:8px" aria-hidden="true"></span><span style="font-weight:700">ตามเวลาจริง (เส้นนี้)</span></td>
+          <td style="padding:12px 16px;border-top:1px solid #EFE9DC;text-align:right;font-variant-numeric:tabular-nums">17.9</td>
+          <td style="padding:12px 16px;border-top:1px solid #EFE9DC;text-align:right;font-variant-numeric:tabular-nums;font-weight:700">83</td></tr>
+          <tr style="background:#FFFFFF"><td style="padding:12px 16px;border-top:1px solid #EFE9DC"><span style="display:inline-block;width:18px;height:4px;border-radius:2px;background:#7C8C90;vertical-align:middle;margin-right:8px" aria-hidden="true"></span><span style="font-weight:500">เร็วที่สุด</span></td>
+          <td style="padding:12px 16px;border-top:1px solid #EFE9DC;text-align:right;font-variant-numeric:tabular-nums">17.1</td>
+          <td style="padding:12px 16px;border-top:1px solid #EFE9DC;text-align:right;font-variant-numeric:tabular-nums;font-weight:500">75</td></tr>
+          <tr style="background:#FFFFFF"><td style="padding:12px 16px;border-top:1px solid #EFE9DC"><span style="display:inline-block;width:18px;height:4px;border-radius:2px;background:#0E5C5F;vertical-align:middle;margin-right:8px" aria-hidden="true"></span><span style="font-weight:500">สบายกลางวัน</span></td>
+          <td style="padding:12px 16px;border-top:1px solid #EFE9DC;text-align:right;font-variant-numeric:tabular-nums">17.9</td>
+          <td style="padding:12px 16px;border-top:1px solid #EFE9DC;text-align:right;font-variant-numeric:tabular-nums;font-weight:500">83</td></tr>
+          <tr style="background:#FFFFFF"><td style="padding:12px 16px;border-top:1px solid #EFE9DC"><span style="display:inline-block;width:18px;height:4px;border-radius:2px;background:#A94C17;vertical-align:middle;margin-right:8px" aria-hidden="true"></span><span style="font-weight:500">กลางคืนมีชีวิต</span></td>
+          <td style="padding:12px 16px;border-top:1px solid #EFE9DC;text-align:right;font-variant-numeric:tabular-nums">17.6</td>
+          <td style="padding:12px 16px;border-top:1px solid #EFE9DC;text-align:right;font-variant-numeric:tabular-nums;font-weight:500">68</td></tr></tbody>
+        </table>
+        </div>
+        <div style="padding:12px 20px 16px;font-size:12px;color:#55656A;line-height:1.6">ทุกเส้นให้คะแนนด้วยสูตรเดียวกันของเวลานั้น จึงเทียบกันได้ตรง ๆ</div>
+      </section>
+
+      <section aria-label="ที่มาของคะแนน" class="rise d4" style="padding:20px;border-radius:20px;background:#FFFDF8;border:1px solid #E4DDCD">
+        <h2 style="margin:0 0 12px;font-size:16px;font-weight:700">ที่มาของคะแนน</h2>
+        <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;line-height:1.6">
+          <dt style="color:#55656A">ร่มเงา</dt><dd style="margin:0">คำนวณจากเรขาคณิตดวงอาทิตย์ มุมเงย 45.2° ทิศ 218.9° และอัตราส่วนความสูงอาคารต่อความกว้างถนน</dd>
+          <dt style="color:#55656A">แสง กิจกรรม สิ่งกีดขวาง</dt><dd style="margin:0"><span style="font-weight:600;color:#7A4300">ค่าประมาณจากประเภททาง</span> ยังไม่ได้ลงสำรวจ</dd>
+          <dt style="color:#55656A">ภาพถนน</dt><dd style="margin:0">ยังไม่มีภาพจริงบนเส้นนี้</dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+
+  <p style="margin:32px 0 0;font-size:12px;color:#55656A;line-height:1.7">ระบบบอกได้ว่าเส้นไหนสว่างกว่า มีคนมากกว่า หรือเดินสะดวกกว่า แต่ไม่รับประกันความปลอดภัย · © OpenStreetMap contributors · พิกัดยังเป็นผังจำลอง</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

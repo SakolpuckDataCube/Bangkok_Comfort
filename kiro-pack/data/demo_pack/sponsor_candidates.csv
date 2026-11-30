@@ -1,0 +1,4 @@
+sponsor_id,poi_id,display_name,category,preferred_profile,detour_added_minutes,consent_status,data_label,notes
+S01,P08,คาเฟ่ทรงวาด (ตัวอย่าง),cafe,day_comfort,2,not_requested,mock,ต้องได้ความยินยอมเป็นลายลักษณ์อักษรก่อนแสดงป้าย Sponsored บนร้านจริง
+S02,P10,ฮงเซียงกง (ตัวอย่าง),cafe,night_experience,4,not_requested,mock,ต้องได้ความยินยอมเป็นลายลักษณ์อักษรก่อนแสดงป้าย Sponsored บนร้านจริง
+S03,P15,ร้านเครื่องดื่มตรอกตลาดน้อย (ตัวอย่าง),drinks,night_experience,3,not_requested,mock,ต้องได้ความยินยอมเป็นลายลักษณ์อักษรก่อนแสดงป้าย Sponsored บนร้านจริง

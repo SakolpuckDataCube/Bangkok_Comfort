@@ -1,0 +1,78 @@
+flowchart LR
+    subgraph laneUser ["Level 1 ผู้ใช้ - คนเดิน"]
+        uStart(["เปิดแอป"])
+        uChoose{"ล็อกอินหรือใช้แบบ guest?"}
+        uInput[/"ระบุต้นทาง ปลายทาง เวลา ความสนใจ"/]
+        uView["ดูเส้นทางและเหตุผล"]
+        uWalk(["เริ่มเดิน"])
+        uPhoto[/"ส่งภาพถนนที่พบปัญหา"/]
+    end
+    subgraph laneApp ["Level 2 แอป - Web และมือถือ"]
+        aOtp["ยืนยันเบอร์ด้วย OTP"]
+        aConsent["ขอความยินยอม PDPA"]
+        aCheck{"ต้นทางซ้ำปลายทาง?"}
+        aWarn["แจ้งให้เลือกใหม่"]
+        aCards["แสดง 4 เส้นทาง คะแนน 5 ด้าน และป้าย Mock data"]
+        aNeedLogin{"ล็อกอินแล้ว?"}
+    end
+    subgraph laneEngine ["Level 3 Routing Engine"]
+        eSun["คำนวณตำแหน่งดวงอาทิตย์"]
+        eDay{"ดวงอาทิตย์เหนือขอบฟ้า?"}
+        eShade["คำนวณร่มเงาจาก H ต่อ W"]
+        eLight["ใช้แสงสว่างและกิจกรรมแทน"]
+        eCost["comfort_cost และ Dijkstra 4 เส้น"]
+        eScore["ให้คะแนนสูตรเดียวกันทุกเส้น และวัดระยะถึงรถไฟฟ้า"]
+    end
+    subgraph laneAi ["Level 4 AI"]
+        iVision["Vision อ่านสภาพถนนจากภาพ"]
+        iCheck{"ผ่าน schema และ confidence?"}
+        iFall["ใช้ fixture ที่ cache ไว้"]
+        iApply["ทับคะแนน edge"]
+        iAssist["Assistant อธิบายเป็นภาษาคน"]
+    end
+    subgraph laneBiz ["Level 5 ร้านค้า - Sponsored Stop"]
+        bVerified{"ร้านยืนยันตัวตนและให้ consent?"}
+        bPolicy{"ผ่านเพดานเวลาและ Comfort?"}
+        bShow["แนะนำพร้อมบอกเวลาที่เพิ่ม"]
+        bDrop["ไม่แสดง ส่งเหตุผลให้ร้าน"]
+    end
+    uStart --> uChoose
+    uChoose -->|"ล็อกอิน"| aOtp
+    uChoose -->|"guest"| uInput
+    aOtp --> aConsent --> uInput
+    uInput --> aCheck
+    aCheck -->|"ซ้ำ"| aWarn
+    aWarn -.-> uInput
+    aCheck -->|"ไม่ซ้ำ"| eSun
+    eSun --> eDay
+    eDay -->|"เหนือขอบฟ้า"| eShade
+    eDay -->|"ลับขอบฟ้า"| eLight
+    eShade --> eCost
+    eLight --> eCost
+    eCost --> eScore
+    eScore --> iAssist
+    eScore --> bVerified
+    bVerified -->|"ใช่"| bPolicy
+    bVerified -->|"ไม่"| bDrop
+    bPolicy -->|"ผ่าน"| bShow
+    bPolicy -->|"ไม่ผ่าน"| bDrop
+    bShow --> aCards
+    iAssist --> aCards
+    aCards --> uView --> uWalk --> uPhoto
+    uPhoto --> aNeedLogin
+    aNeedLogin -->|"ยัง"| aOtp
+    aNeedLogin -->|"แล้ว"| iVision
+    iVision --> iCheck
+    iCheck -->|"ผ่าน"| iApply
+    iCheck -->|"ไม่ผ่าน"| iFall
+    iFall --> iApply
+    iApply -.->|"คิดเส้นทางใหม่"| eCost
+    style laneUser fill:#C2E5FF,stroke:#3DADFF
+    style laneApp fill:#C6FAF6,stroke:#5AD8CC
+    style laneEngine fill:#FFECBD,stroke:#FFC943
+    style laneAi fill:#DCCCFF,stroke:#874FFF
+    style laneBiz fill:#FFE0C2,stroke:#FF9E42
+    style aWarn fill:#FFCDC2,stroke:#FF7556
+    style bDrop fill:#FFCDC2,stroke:#FF7556
+    style iFall fill:#FFCDC2,stroke:#FF7556
+    style uWalk fill:#CDF4D3,stroke:#66D575

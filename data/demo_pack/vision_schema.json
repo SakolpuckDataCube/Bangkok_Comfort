@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Comfort Router vision analysis result",
+  "type": "object",
+  "required": [
+    "edge_id",
+    "captured_period",
+    "scores",
+    "confidence",
+    "model"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "edge_id": {
+      "type": "string",
+      "pattern": "^E-[A-Z0-9]+-[0-9]{2}$"
+    },
+    "photo_id": {
+      "type": "string"
+    },
+    "captured_period": {
+      "enum": [
+        "day",
+        "night"
+      ]
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shade_score_day": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "lighting_score_night": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "activity_score_night": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "obstruction_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "walkability_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 6
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "model": {
+      "type": "string"
+    },
+    "analyzed_at": {
+      "type": "string"
+    },
+    "data_label": {
+      "enum": [
+        "vision_derived",
+        "mock"
+      ]
+    }
+  }
+}

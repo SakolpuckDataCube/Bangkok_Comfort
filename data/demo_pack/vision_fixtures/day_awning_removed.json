@@ -1,0 +1,18 @@
+{
+  "edge_id": "E-SP-02",
+  "photo_id": "PH02",
+  "captured_period": "day",
+  "scores": {
+    "shade_score_day": 0.3,
+    "obstruction_score": 0.95,
+    "walkability_score": 0.45
+  },
+  "observations": [
+    "กันสาดถูกรื้อ เปิดรับแดดเต็มช่วง",
+    "ของวางขายล้นออกมาเหลือทางเดินแคบ"
+  ],
+  "confidence": 0.81,
+  "model": "fixture/offline",
+  "analyzed_at": "2026-11-29T14:05:00+07:00",
+  "data_label": "mock"
+}

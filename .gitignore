@@ -1,29 +1,11 @@
-# OS / Editor
-.DS_Store
-.vscode/
-.idea/
-
-# Environment / secrets
-.env
-.env.*
-!.env.example
-
-# Node
-node_modules/
-dist/
-build/
-.next/
-npm-debug.log*
-yarn-error.log*
-
-# Python
 __pycache__/
 *.pyc
-.venv/
-venv/
-
-# Mobile
-.expo/
-ios/Pods/
-android/.gradle/
-*.keystore
+gate_report.json
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+.aws/
+credentials
+reports/

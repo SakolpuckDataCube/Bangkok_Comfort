@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Comfort Router — ยืนยันกิจการ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans Thai',Tahoma,sans-serif;color:#16211F;background:#F4F1E9;-webkit-font-smoothing:antialiased}
+a{color:#0E5C5F}a:hover{color:#0A4346}
+button,a,input,select{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0E5C5F;outline-offset:2px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:1800}to{stroke-dashoffset:0}}
+@keyframes ring{0%{r:8px;opacity:.6}100%{r:28px;opacity:0}}
+@keyframes shimmer{from{background-position:-500px 0}to{background-position:500px 0}}
+@keyframes scan{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(170px);opacity:0}}
+@keyframes shrink{from{width:var(--from)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.fade{animation:fade .8s ease both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}.d5{animation-delay:.4s}.d6{animation-delay:.48s}
+.route{stroke-dasharray:1800;animation:draw 1.6s cubic-bezier(.65,0,.25,1) .2s both}
+.ring{animation:ring 2s ease-out infinite}.flow{stroke-dasharray:6 10;animation:dash 1.2s linear infinite}
+.sk{background:linear-gradient(90deg,#ECE7DB 0,#F8F5EE 50%,#ECE7DB 100%);background-size:1000px 100%;animation:shimmer 1.4s linear infinite;border-radius:8px}
+.lift{transition:transform .2s ease,box-shadow .2s ease}.lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(22,33,31,.09)}
+.bar{transition:width .6s cubic-bezier(.2,.7,.2,1)}.shrink{animation:shrink 1.1s cubic-bezier(.6,0,.2,1) .6s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<header style="min-height:64px;box-sizing:border-box;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#FFFDF8;border-bottom:1px solid #E4DDCD;flex-wrap:wrap"><a href="Start.dc.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#16211F"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#16211F"/><circle cx="22" cy="11" r="4.2" fill="#E9A979"/><path d="M7 25 C12 22 13 16 18 17 S24 22 27 19" fill="none" stroke="#F4F1E9" stroke-width="2.4" stroke-linecap="round"/></svg><span style="display:flex;flex-direction:column"><span style="font-weight:700;font-size:17px;line-height:1.3">Comfort Router</span><span style="font-size:12px;color:#55656A;line-height:1.4">ช่วงสุดท้ายของการเดินทาง · วัดมังกร–ตลาดน้อย</span></span></a><nav aria-label="เมนูหลัก" style="display:flex;gap:4px;flex-wrap:wrap"><a href="Main.dc.html" style="font-size:14px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:999px;color:#16211F;background:transparent">เส้นทาง</a><a href="Vision.dc.html" style="font-size:14px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:999px;color:#16211F;background:transparent">รายงานสภาพถนน</a><a href="Merchant.dc.html" style="font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:999px;color:#FFFDF8;background:#16211F">ร้านค้า</a><a href="States.dc.html" style="font-size:14px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:999px;color:#16211F;background:transparent">สถานะระบบ</a></nav><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:#FBEED9;color:#7A4300">Mock data 48/48 segment</span><a href="Account.dc.html" aria-label="บัญชีของฉัน สมาชิกยืนยันเบอร์แล้ว" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#16211F;padding:4px 12px 4px 4px;border-radius:999px;border:1.5px solid #E4DDCD;min-height:44px;box-sizing:border-box"><span style="width:34px;height:34px;border-radius:50%;background:#5A3E8E;color:#FFFDF8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700" aria-hidden="true">ผ</span><span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:13px;font-weight:600">บัญชีของฉัน</span><span style="font-size:12px;color:#0E5C5F">ยืนยันเบอร์แล้ว</span></span></a></div></header>
+<div style="max-width:1080px;margin:0 auto;box-sizing:border-box;padding:32px 32px 48px;display:flex;flex-direction:column;gap:32px">
+  <div class="rise">
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A94C17">ร้านค้า · ยืนยันกิจการ</div>
+    <h1 style="margin:8px 0 0;font-family:'Noto Serif Thai',Georgia,serif;font-size:44px;font-weight:700;line-height:1.3">ก่อนร้านจะขึ้นป้าย Sponsored</h1>
+  </div>
+
+  <ol aria-label="ขั้นตอน" class="rise d1" style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+      <li aria-current="{{s.cur}}" style="display:flex;flex-direction:column;gap:8px">
+        <div style="height:6px;border-radius:3px;background:#E4DDCD;overflow:hidden"><div class="bar" style="height:100%;width:{{s.fill}}%;background:#16211F"></div></div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:{{s.w}};color:{{s.c}}"><span style="width:24px;height:24px;border-radius:50%;background:{{s.dotBg}};color:{{s.dotFg}};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none;transition:background .3s">{{s.n}}</span>{{s.label}}</div>
+      </li>
+    </sc-for>
+  </ol>
+
+  <section aria-label="เนื้อหาขั้นตอน" style="padding:32px;border-radius:20px;background:#FFFFFF;border:1px solid #E4DDCD;min-height:420px;box-sizing:border-box">
+    <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+      <div class="rise" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+        <div><label for="shop" style="display:block;font-size:13px;font-weight:600;color:#55656A;margin-bottom:8px">ชื่อร้าน</label><input id="shop" type="text" value="[ชื่อร้าน]" style="width:100%;box-sizing:border-box;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid #E4DDCD;background:#FFFFFF;color:#16211F;min-height:48px"></div>
+        <div><label for="cat" style="display:block;font-size:13px;font-weight:600;color:#55656A;margin-bottom:8px">ประเภทกิจการ</label><select id="cat" style="width:100%;box-sizing:border-box;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid #E4DDCD;background:#FFFFFF;color:#16211F;min-height:48px"><option>คาเฟ่</option><option>ร้านอาหาร</option><option>แกลเลอรี</option></select></div>
+        <div><label for="loc" style="display:block;font-size:13px;font-weight:600;color:#55656A;margin-bottom:8px">ตำแหน่งร้าน</label><select id="loc" style="width:100%;box-sizing:border-box;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid #E4DDCD;background:#FFFFFF;color:#16211F;min-height:48px"><option>ถนนทรงวาด ตัด ทรงสวัสดิ์</option><option>ตรอกตลาดน้อย</option></select></div>
+        <div><label for="hrs" style="display:block;font-size:13px;font-weight:600;color:#55656A;margin-bottom:8px">เวลาเปิด–ปิด</label><input id="hrs" type="text" value="[__:__ – __:__]" style="width:100%;box-sizing:border-box;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid #E4DDCD;background:#FFFFFF;color:#16211F;min-height:48px"></div>
+        <div style="grid-column:1/-1;font-size:13px;color:#55656A;line-height:1.7">เวลาเปิดที่ร้านยืนยันเองจะแทนค่า "ไม่ทราบเวลาเปิด" ที่ผู้ใช้เห็นอยู่ตอนนี้</div>
+      </div>
+    </sc-if>
+    <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+      <div class="rise" style="display:flex;flex-direction:column;gap:16px">
+        <div style="font-size:15px;line-height:1.7;color:#3E4D51">แนบเอกสารอย่างใดอย่างหนึ่ง เพื่อยืนยันว่ากิจการมีอยู่จริงที่ตำแหน่งนี้</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+          <label class="lift" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px;border-radius:16px;border:2px dashed #B9B0A0;background:#F7F4EC;cursor:pointer;text-align:center;min-height:160px">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16211F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+            <span style="font-size:15px;font-weight:700">ใบทะเบียนพาณิชย์</span><span style="font-size:13px;color:#55656A">PDF หรือภาพ ไม่เกิน 10 MB</span>
+            <input type="file" style="position:absolute;width:1px;height:1px;opacity:0">
+          </label>
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:8px;padding:24px;border-radius:16px;border:1.5px solid #0E5C5F;background:#E3EFED">
+            <div style="display:flex;gap:8px;align-items:center;font-size:15px;font-weight:700;color:#0E5C5F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>หนังสือรับรองบริษัท.pdf</div>
+            <div style="font-size:13px;color:#3E4D51">อัปโหลดแล้ว · ตัวอย่าง</div>
+            <div style="height:6px;border-radius:3px;background:#C9E2DE;overflow:hidden"><div class="shrink" style="--from:0%;height:100%;width:100%;background:#0E5C5F"></div></div>
+          </div>
+        </div>
+        <div style="font-size:13px;color:#55656A;line-height:1.7">ไม่ต้องแนบบัตรประชาชน เอกสารใช้ตรวจกิจการเท่านั้น และลบหลังอนุมัติ 30 วัน</div>
+      </div>
+    </sc-if>
+    <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+      <div class="rise" style="display:flex;flex-direction:column;gap:16px">
+        <div style="font-size:15px;line-height:1.7;color:#3E4D51">ร้านจะถูกแนะนำเฉพาะเมื่อผ่านทั้ง 4 ข้อ ทุกครั้งที่ระบบสร้างเส้นทาง แม้ร้านจะจ่ายแล้วก็ตาม</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+          <div style="padding:16px;border-radius:14px;background:#F7F4EC"><div style="font-family:'Noto Serif Thai',Georgia,serif;font-size:28px;font-weight:700">6 นาที</div><div style="font-size:13px;color:#3E4D51">เวลาเดินที่เพิ่มได้สูงสุด</div></div>
+          <div style="padding:16px;border-radius:14px;background:#F7F4EC"><div style="font-family:'Noto Serif Thai',Georgia,serif;font-size:28px;font-weight:700">8 แต้ม</div><div style="font-size:13px;color:#3E4D51">Comfort ที่ลดได้สูงสุด</div></div>
+          <div style="padding:16px;border-radius:14px;background:#F7F4EC"><div style="font-family:'Noto Serif Thai',Georgia,serif;font-size:28px;font-weight:700">3 ร้าน</div><div style="font-size:13px;color:#3E4D51">ต่อหนึ่งเส้นทาง</div></div>
+          <div style="padding:16px;border-radius:14px;background:#F7F4EC"><div style="font-family:'Noto Serif Thai',Georgia,serif;font-size:28px;font-weight:700">เสมอ</div><div style="font-size:13px;color:#3E4D51">ผู้ใช้เห็นเวลาที่เพิ่มและป้าย Sponsored</div></div>
+        </div>
+        <label style="display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.6;cursor:pointer;padding:12px 0">
+          <input type="checkbox" checked="{{agree}}" onChange="{{toggleAgree}}" style="width:22px;height:22px;accent-color:#16211F;flex:none;margin-top:2px">
+          ร้านยอมรับว่าระบบอาจไม่แสดงร้าน ถ้าทำให้การเดินของผู้ใช้แย่ลงเกินเพดาน และให้ความยินยอมแสดงป้าย Sponsored
+        </label>
+      </div>
+    </sc-if>
+    <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+      <div class="rise" style="display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;gap:12px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:#C98A2E;animation:fade 1s ease infinite alternate" aria-hidden="true"></span><span style="font-size:20px;font-weight:700">รอผู้ดูแลตรวจ</span></div>
+        <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:15px">
+          <li style="display:flex;gap:12px"><span style="color:#0E5C5F;font-weight:700;width:20px">✓</span>ส่งข้อมูลร้านแล้ว</li>
+          <li style="display:flex;gap:12px"><span style="color:#0E5C5F;font-weight:700;width:20px">✓</span>แนบเอกสารแล้ว</li>
+          <li style="display:flex;gap:12px"><span style="color:#0E5C5F;font-weight:700;width:20px">✓</span>ยอมรับ 4 เพดานแล้ว</li>
+          <li style="display:flex;gap:12px;color:#7A4300"><span style="font-weight:700;width:20px">…</span>ผู้ดูแลตรวจเอกสาร · ระยะเวลาตรวจ [__] วันทำการ</li>
+          <li style="display:flex;gap:12px;color:#55656A"><span style="width:20px">○</span>consent_status = granted · ป้าย Sponsored เปิดได้</li>
+        </ol>
+        <a href="Merchant.dc.html" style="align-self:flex-start;font-size:15px;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:12px;border:1.5px solid #16211F;color:#16211F;min-height:44px;box-sizing:border-box">ไปที่หน้าร้านค้า</a>
+      </div>
+    </sc-if>
+  </section>
+
+  <div style="display:flex;justify-content:space-between;gap:12px">
+    <button type="button" onClick="{{back}}" disabled="{{noBack}}" style="font-size:15px;font-weight:600;padding:12px 20px;min-height:48px;border-radius:12px;border:1.5px solid #E4DDCD;background:#FFFFFF;cursor:pointer;opacity:{{backOp}}">ย้อนกลับ</button>
+    <button type="button" onClick="{{next}}" disabled="{{noNext}}" style="font-size:15px;font-weight:700;padding:12px 24px;min-height:48px;border-radius:12px;border:none;background:#16211F;color:#FFFDF8;cursor:pointer;opacity:{{nextOp}};transition:opacity .2s">{{nextLabel}}</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const step = st.step || 1;
+    const agree = !!st.agree;
+    const labels = ['ข้อมูลร้าน', 'เอกสารยืนยัน', 'ยอมรับ 4 เพดาน', 'รอตรวจ'];
+    const steps = labels.map((label, i) => {
+      const n = i + 1, done = n < step, cur = n === step;
+      return { n: done ? '✓' : String(n), label, cur: cur ? 'step' : 'false', fill: done || cur ? 100 : 0,
+        w: cur ? '700' : '500', c: n <= step ? '#16211F' : '#55656A',
+        dotBg: n <= step ? '#16211F' : '#E4DDCD', dotFg: n <= step ? '#FFFDF8' : '#55656A' };
+    });
+    const blockNext = step === 3 && !agree;
+    return {
+      steps, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4,
+      agree: agree, toggleAgree: () => this.setState({ agree: !agree }),
+      back: () => this.setState({ step: Math.max(1, step - 1) }),
+      next: () => this.setState({ step: Math.min(4, step + 1) }),
+      noBack: step === 1 ? 'disabled' : null, backOp: step === 1 ? 0.4 : 1,
+      noNext: step === 4 || blockNext ? 'disabled' : null, nextOp: step === 4 || blockNext ? 0.4 : 1,
+      nextLabel: step === 3 ? 'ส่งตรวจ' : 'ต่อไป',
+    };
+  }
+}
+</script>
+</body>
+</html>

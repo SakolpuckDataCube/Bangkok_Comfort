@@ -1,0 +1,20 @@
+{
+  "edge_id": "E-TNA-01",
+  "photo_id": "PH08",
+  "captured_period": "night",
+  "scores": {
+    "lighting_score_night": 0.08,
+    "activity_score_night": 0.2,
+    "obstruction_score": 0.9,
+    "walkability_score": 0.55
+  },
+  "observations": [
+    "ไม่พบโคมไฟถนนในเฟรม",
+    "มีวัสดุก่อสร้างกองกีดขวางทางเดิน",
+    "ไม่มีหน้าร้านที่เปิดไฟ"
+  ],
+  "confidence": 0.74,
+  "model": "fixture/offline",
+  "analyzed_at": "2026-11-29T20:10:00+07:00",
+  "data_label": "mock"
+}

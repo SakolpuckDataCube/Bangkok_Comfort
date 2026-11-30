@@ -1,0 +1,16 @@
+poi_id,name_th,name_en,category,corridor,nearest_node,lat,lon,opening_hours,opening_hours_source,data_label
+P01,MRT วัดมังกร ทางออก 1,Wat Mangkon MRT Exit 1,transit,all,N01,13.7418,100.5105,,needs_verification,mock
+P02,วัดมังกรกมลาวาส (วัดเล่งเน่ยยี่),Wat Mangkon Kamalawat,temple,food,N22,13.742519,100.509853,,needs_verification,mock
+P03,ตรอกอิสรานุภาพ,Trok Issaranuphap market,market,food,N07,13.740228,100.51198,,needs_verification,mock
+P04,ถนนเยาวราช ช่วงร้านอาหารกลางคืน,Yaowarat night food strip,street_food,food,N08,13.739599,100.513644,,needs_verification,mock
+P05,ซอยผดุงด้าว,Soi Phadung Dao seafood,street_food,food,N08,13.739599,100.513644,,needs_verification,mock
+P06,ตลาดสำเพ็ง,Sampeng Market,market,food,N12,13.738476,100.513968,,needs_verification,mock
+P07,ถนนทรงวาด ช่วงอาคารเก่า,Song Wat heritage shophouses,heritage,song_wat,N16,13.737443,100.514477,,needs_verification,mock
+P08,คาเฟ่ย่านทรงวาด (ตัวอย่าง),Song Wat cafe cluster,cafe,song_wat,N16,13.737443,100.514477,,needs_verification,mock
+P09,บ้านโซวเฮงไถ่,So Heng Tai Mansion,heritage,talat_noi,N19,13.735781,100.517806,,needs_verification,mock
+P10,ฮงเซียงกง,Hong Sieng Kong,cafe,talat_noi,N26,13.735512,100.518823,,needs_verification,mock
+P11,Coffee Talad Noi,Coffee Talad Noi,cafe,talat_noi,N21,13.73623,100.518176,,needs_verification,mock
+P12,ศาลเจ้าโรงเกือก,Rong Kueak Shrine,shrine,talat_noi,N20,13.735242,100.518453,,needs_verification,mock
+P13,จุดถ่ายภาพริมน้ำตลาดน้อย,Talat Noi riverside photo spot,photo_spot,talat_noi,N26,13.735512,100.518823,,needs_verification,mock
+P14,MRT หัวลำโพง ทางออก 1,Hua Lamphong MRT Exit 1,transit,all,N30,13.735108,100.519748,,needs_verification,mock
+P15,ร้านเครื่องดื่มตรอกตลาดน้อย (ตัวอย่าง),Talat Noi drinks stop,drinks,talat_noi,N25,13.736051,100.516973,,needs_verification,mock

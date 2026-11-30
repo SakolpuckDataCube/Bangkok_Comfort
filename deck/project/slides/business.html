@@ -1,0 +1,36 @@
+<section id="business" class="footed" data-transition="fade">
+<p class="eyebrow">6 · Business use case</p>
+<h2>ร้านได้คนมาตอนเปิด ไม่ใช่ตอนปิด</h2>
+<div style="height:40px"></div>
+<div class="row">
+<div class="card" style="flex:1.1">
+<span class="tag warn" style="align-self:flex-start">ช่องทางหลัก</span>
+<h3 style="font-size:38px">Sponsored Stop</h3>
+<p class="cap">คาเฟ่ ร้านอาหาร แกลเลอรี ได้รับการแนะนำในจังหวะที่ร้านเปิดและผู้ใช้กำลังเดินผ่าน ไม่ใช่โฆษณาที่ยิงไปหาคนคนละเขต</p>
+<p class="cap">ผู้ใช้เห็นต้นทุนเสมอ: “แวะร้านนี้เพิ่มเวลาเดิน 5 นาที และคะแนนความสบายใกล้เคียงเดิม”</p>
+</div>
+<div class="card" style="flex:1.1">
+<span class="tag" style="align-self:flex-start">ผู้ใช้หลัก (persona)</span>
+<h3 style="font-size:34px">ไม่ใช่ “ทุกคน”</h3>
+<p class="cap"><b>1 · ผู้โดยสาร MRT สูงวัย</b> ต้องเดินต่อไปตลาดหรือวัด ต้องการทางที่ร่มและทางเท้าไม่ไกล</p>
+<p class="cap"><b>2 · คนทำงานย่านเก่า</b> เดินกลับรถไฟฟ้าตอนค่ำ ต้องการตรอกที่สว่างและมีร้านเปิด</p>
+<p class="cap"><b>3 · นักท่องเที่ยว</b> (รถเข็น ไม้เท้า รถเข็นเด็ก สูงวัย เด็ก สายตาเลือนราง ร้อนง่าย) ต้องการแผนที่ไปถึงตอนร้านเปิด</p>
+<p class="cap"><b>4 · ร้านเล็กในย่าน</b> ได้ถูกเห็นตอนที่เปิด และคนแวะตรงเวลา</p>
+<p class="cap" style="color:#8A4B00;font-weight:600">[ใส่ตัวเลขจริง + แหล่งที่มา: จำนวนคนต่อกลุ่ม]</p>
+</div>
+<div class="card" style="flex:1">
+<h3 style="font-size:34px;color:var(--teal)">สี่เพดานที่เขียนไว้ในโค้ด</h3>
+<ul style="padding-left:30px">
+<li style="font-size:25px;margin-bottom:10px">เพิ่มเวลาไม่เกิน 6 นาที</li>
+<li style="font-size:25px;margin-bottom:10px">Comfort ลดไม่เกิน 8 แต้ม</li>
+<li style="font-size:25px;margin-bottom:10px">ต้องมี consent จากร้าน</li>
+<li style="font-size:25px;margin-bottom:0">ไม่เกิน 3 ร้านต่อเส้นทาง</li>
+</ul>
+<p class="cap">ร้านที่ไม่ผ่านถูกปฏิเสธพร้อมเหตุผล แสดงบน dashboard ร้านได้ตรง ๆ</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="big" style="max-width:1620px">Policy engine ที่ปฏิเสธโฆษณาแย่ ๆ <span style="color:var(--teal)">คือสิ่งที่ทำให้อัตราการแวะสูง</span><br>ซึ่งคือสิ่งที่ทำให้ร้านยอมจ่าย จริยธรรมกับธุรกิจไม่ขัดกันในโมเดลนี้</p>
+<div class="footer"><span>วันนี้ consent ยัง not_requested ทั้ง 3 ร้าน ระบบจึงปิดป้าย Sponsored อัตโนมัติ</span><span>6 / 8</span></div>
+<aside>ประโยคปิดสไลด์นี้สำคัญ จริยธรรมกับธุรกิจไม่ขัดกัน ถ้ากรรมการถามตัวเลขว่าร้านจ่ายเท่าไหร่ ตอบว่าเรายังไม่ตั้งราคาจากการเดา จะวัดจาก pilot และถ้าได้คุยกับร้านมาแล้วให้ใส่ตัวเลขจริงแทนประโยคนี้</aside>
+</section>
