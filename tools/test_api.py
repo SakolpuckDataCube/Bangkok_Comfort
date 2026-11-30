@@ -98,7 +98,7 @@ class AskTests(unittest.TestCase):
         self.assertEqual(out["routes"]["start"]["node"], "N01")
         self.assertEqual(out["routes"]["goal"]["node"], "N07")
         self.assertTrue(out["explanation"])
-        self.assertEqual(len(out["routes"]["routes"]), 5)
+        self.assertEqual(len(out["routes"]["routes"]), 7)
 
     def test_llm_invented_poi_falls_back(self):
         bad = lambda prompt: {"start_poi_id": "P99", "goal_poi_id": "P03", "hour": 10}
@@ -197,7 +197,7 @@ class RobustnessTests(unittest.TestCase):
         self.assertEqual(out["parsed"]["start"]["poi_id"], "P01")
         self.assertEqual(out["parsed"]["goal"]["poi_id"], "P02")
         self.assertIn("ไม่ได้ระบุต้นทาง", out["notice"])
-        self.assertEqual(len(out["routes"]["routes"]), 5)
+        self.assertEqual(len(out["routes"]["routes"]), 7)
 
     def test_missing_goal_is_clear_400(self):
         s = Server()
@@ -606,6 +606,102 @@ class FootbridgeRefTests(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as cm:
             s.get("/api/reference/footbridges?bbox=1,2,3,4")
         self.assertEqual(cm.exception.code, 400)
+
+
+class InclusiveAccessTests(unittest.TestCase):
+    """step_free ห้ามผ่านขั้นบันได, blocked, senior, Vision เจอขั้นบันได (ข้อมูลจำลองทั้งหมด)"""
+
+    def setUp(self):
+        self.s = Server()
+        self.addCleanup(self.s.close)
+
+    def routes(self, q=""):
+        return {r["profile"]: r for r in self.s.get("/api/routes?hour=14" + q)["routes"]}
+
+    def test_step_free_has_no_step_edge_and_fastest_has(self):
+        rs = self.routes()
+        edges = self.s.state.pack.edges
+        for name in ("step_free", "step_free_gentle"):
+            self.assertEqual(rs[name]["status"], "ok")
+            self.assertFalse([e for e in rs[name]["edge_ids"] if edges[e]["has_steps"]])
+            self.assertEqual(rs[name]["step_edges_on_route"], [])
+        self.assertEqual(len(rs["fastest"]["step_edges_on_route"]), 2)
+        self.assertEqual(rs["step_free"]["steps_avoided"], 2)
+        self.assertIn("เลี่ยงขั้นบันได 2 จุด", rs["step_free"]["impact_th"])
+        self.assertIn("รายงานว่าไม่มีขั้นบันได (ข้อมูลจำลอง)", rs["step_free"]["impact_th"])
+        self.assertGreater(rs["step_free"]["extra_minutes_vs_fastest"], 0)
+        text = " ".join([rs[k].get("impact_th", "") + rs[k].get("warning", "")
+                         for k in ("step_free", "step_free_gentle", "senior")])
+        for bad in ("เข้าถึงได้ 100%", "ปลอดภัยที่สุด", "รับประกัน"):
+            self.assertNotIn(bad, text)
+
+    def test_segments_and_pack_expose_access(self):
+        rs = self.routes()
+        seg = {x["edge_id"]: x for x in rs["fastest"]["segments"]}
+        self.assertTrue(seg["E-SS-02"]["has_steps"] and seg["E-SS-02"]["rough"])
+        pack = self.s.get("/api/pack")
+        acc = pack["edges"][0]["access"]
+        self.assertEqual(acc["data_label"], "mock")
+        self.assertEqual(acc["source"], "mock_estimate")
+        self.assertIn("obstruction_score", pack["edges"][0])
+
+    def test_blocked_when_every_path_needs_steps(self):
+        # ใส่ขั้นให้ทุก edge ที่เข้า N21 ใน pack ของ test นี้ (ข้อมูลจำลอง)
+        edges = self.s.state.pack.edges
+        for e in edges.values():
+            if "N21" in (e["from_node"], e["to_node"]):
+                e["has_steps"] = True
+        rs = self.routes()
+        b = rs["step_free"]
+        self.assertEqual(b["status"], "blocked")
+        self.assertEqual(b["edge_ids"], [])
+        self.assertTrue(b["blocking_edges"])
+        self.assertTrue(all(edges[x["edge_id"]]["has_steps"] for x in b["blocking_edges"]))
+        self.assertIn("ช่วงที่ติด", b["message_th"])
+        self.assertEqual(rs["fastest"]["status"], "ok")
+
+    def test_senior_speed_rest_points_and_user_speed_override(self):
+        rs = self.routes()
+        sr = rs["senior"]
+        self.assertEqual(sr["walk_speed_mps"], 0.8)
+        self.assertAlmostEqual(sr["duration_min"], sr["length_m"] / 0.8 / 60, places=1)
+        self.assertIn("count", sr["rest_points"])
+        self.assertGreaterEqual(sr["rest_points"]["count"], rs["fastest"]["rest_points"]["count"])
+        self.assertNotIn("senior", self.s.get("/api/routes?hour=14")["recommended_profile"])
+        fast = self.routes("&speed=1.5")["senior"]
+        self.assertEqual(fast["walk_speed_mps"], 1.5)
+
+    def test_vision_steps_fixture_changes_edge_and_reroutes_step_free(self):
+        before = self.routes()["step_free"]
+        self.assertIn("E-CP-01", before["edge_ids"])
+        st, out = self.s.post("/api/vision", {"fixture": "day_steps_detected.json"})
+        self.assertEqual(st, 200)
+        self.assertEqual(out["source"], "fixture")
+        self.assertEqual(out["raw"]["data_label"], "mock")
+        fields = dict((c["field"], c["new"]) for c in out["access_changes"])
+        self.assertIs(fields["has_steps"], True)
+        self.assertEqual(fields["surface_condition"], "poor")
+        self.assertTrue(out["step_free_rerouted"])
+        rs = self.routes()
+        self.assertNotIn("E-CP-01", rs["step_free"]["edge_ids"])
+        self.assertNotEqual(rs["step_free"]["nodes"], before["nodes"])
+        self.assertTrue(self.s.state.working_edges(14)[0]["E-CP-01"]["has_steps"])
+        self.assertEqual(self.s.state.working_edges(14)[0]["E-CP-01"]["acc_data_label"], "mock")
+
+    def test_vision_rejects_bad_access_fields(self):
+        from comfort_router import vision as V
+        good = json.loads(open(os.path.join(PACK, "vision_fixtures", "day_steps_detected.json"),
+                                 encoding="utf-8").read())
+        for k, v in (("steps_detected", "yes"), ("surface_condition", "bumpy")):
+            bad = dict(good)
+            bad[k] = v
+            with self.assertRaises(V.VisionError):
+                V.validate_vision(bad)
+
+    def test_vision_prompt_asks_for_access_fields(self):
+        from comfort_router import llm
+        for k in ("steps_detected", "ramp_detected", "surface_condition", "sidewalk_blocked"):
+            self.assertIn(k, llm.VISION_PROMPT)
 
 
 if __name__ == "__main__":

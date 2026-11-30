@@ -6,7 +6,8 @@
     "            + activity*activity_night + obstruction*obstruction_score",
     "            + walkability*(1-walkability_score)",
     "น้ำหนักติดลบคือโบนัส เช่น activity -0.6 หมายถึงยิ่งมีกิจกรรมยิ่งถูกลง",
-    "ส่วนเบี่ยงจาก 1.0 จะถูกหดตามค่า confidence ของ edge"
+    "ส่วนเบี่ยงจาก 1.0 จะถูกหดตามค่า confidence ของ edge",
+    "hard_avoid_steps=true: ห้ามใช้ edge ที่ has_steps | weights.rest: โทษ edge ที่ไม่มี rest_point | walk_speed_mps ใน profile ใช้เมื่อผู้ใช้ไม่ระบุ speed"
   ],
   "walk_speed_mps": 1.15,
   "confidence_floor": 0.4,
@@ -46,7 +47,8 @@
         "activity": 0.0,
         "obstruction": 2.5,
         "walkability": 2.5
-      }
+      },
+      "hard_avoid_steps": true
     },
     "night_experience": {
       "label_th": "กลางคืนมีชีวิต",
@@ -58,6 +60,35 @@
         "activity": -0.6,
         "obstruction": 1.0,
         "walkability": 0.4
+      }
+    },
+    "step_free": {
+      "label_th": "ไม่มีขั้นบันได",
+      "label_en": "Step-free",
+      "active_hours": "any",
+      "hard_avoid_steps": true,
+      "warning_th": "รายงานว่าไม่มีขั้นบันได (ข้อมูลจำลอง) ยังไม่ได้สำรวจจริง ไม่ควรใช้แทนการตรวจทางจริง",
+      "weights": {
+        "shade": 0.0,
+        "lighting": 0.0,
+        "activity": 0.0,
+        "obstruction": 2.5,
+        "walkability": 2.5
+      }
+    },
+    "senior": {
+      "label_th": "ผู้สูงอายุ เดินช้า มีจุดพัก",
+      "label_en": "Senior",
+      "active_hours": "any",
+      "walk_speed_mps": 0.8,
+      "warning_th": "ข้อมูลร่มเงาและจุดพักเป็นข้อมูลจำลอง ไม่ควรใช้แทนการตรวจทางจริง",
+      "weights": {
+        "shade": 2.2,
+        "lighting": 0.0,
+        "activity": 0.0,
+        "obstruction": 1.2,
+        "walkability": 1.2,
+        "rest": 0.3
       }
     }
   },
@@ -81,6 +112,15 @@
       "shade_score_day": 0.55,
       "inv_obstruction_score": 0.25,
       "walkability_score": 0.2
+    },
+    "step_free": {
+      "inv_obstruction_score": 0.5,
+      "walkability_score": 0.5
+    },
+    "senior": {
+      "shade_score_day": 0.4,
+      "inv_obstruction_score": 0.3,
+      "walkability_score": 0.3
     }
   }
 }

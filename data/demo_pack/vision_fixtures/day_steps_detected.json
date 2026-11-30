@@ -1,0 +1,21 @@
+{
+  "edge_id": "E-CP-01",
+  "photo_id": "PH_FIXTURE_STEPS",
+  "captured_period": "day",
+  "scores": {
+    "walkability_score": 0.25,
+    "obstruction_score": 0.6
+  },
+  "steps_detected": true,
+  "ramp_detected": false,
+  "surface_condition": "poor",
+  "sidewalk_blocked": false,
+  "observations": [
+    "เห็นขั้นบันไดหน้าอาคารคาบเกี่ยวทางเดิน (ตัวอย่างจำลอง ไม่ใช่ผล AI)",
+    "พื้นผิวแตกเป็นช่วง"
+  ],
+  "confidence": 0.8,
+  "model": "fixture/offline",
+  "analyzed_at": "2026-11-29T14:10:00+07:00",
+  "data_label": "mock"
+}

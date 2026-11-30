@@ -6,6 +6,14 @@ import heapq
 from .cost import edge_cost, comfort_multiplier
 
 
+class NoStepFreeRoute(ValueError):
+    """ไม่มีเส้นทางที่ไม่ผ่าน edge มีขั้นบันได blocking = edge ที่ติดบนเส้นทางที่ถ้ายอมให้ใช้ขั้น"""
+
+    def __init__(self, message, blocking):
+        ValueError.__init__(self, message)
+        self.blocking = blocking          # list ของ edge_id
+
+
 class RouteResult(object):
     def __init__(self, profile_name, profile, nodes, edge_ids, edges,
                  total_cost, length_m, duration_s):
@@ -64,7 +72,8 @@ class RouteResult(object):
         }
 
 
-def _dijkstra(graph, edges, start, goal, profile, confidence_floor):
+def _dijkstra(graph, edges, start, goal, profile, confidence_floor,
+              avoid_steps=False):
     dist = {start: 0.0}
     prev = {}
     pq = [(0.0, start)]
@@ -81,6 +90,8 @@ def _dijkstra(graph, edges, start, goal, profile, confidence_floor):
             if nb in visited:
                 continue
             e = edges[eid]
+            if avoid_steps and e.get("has_steps"):
+                continue                  # ห้ามใช้เด็ดขาด ไม่ใช่แค่แพงขึ้น
             nd = d + edge_cost(e, profile, confidence_floor)
             if nd < dist.get(nb, float("inf")):
                 dist[nb] = nd
@@ -117,8 +128,15 @@ def route(pack, graph, start, goal, profile_name, edges=None):
         raise ValueError("node ปลายทาง %s ไม่อยู่ใน graph" % goal)
 
     profile = pack.profile(profile_name)
+    avoid = bool(profile.get("hard_avoid_steps"))
     nodes, edge_ids, cost = _dijkstra(
-        graph, edges, start, goal, profile, pack.confidence_floor)
+        graph, edges, start, goal, profile, pack.confidence_floor, avoid)
+    if nodes is None and avoid:
+        n2, e2, _ = _dijkstra(graph, edges, start, goal, profile,
+                              pack.confidence_floor, False)
+        blocking = [e for e in (e2 or []) if edges[e].get("has_steps")]
+        raise NoStepFreeRoute(
+            "ไม่มีเส้นทางที่ไม่ผ่านขั้นบันได ช่วงที่ติด: %s" % ", ".join(blocking), blocking)
     if nodes is None:
         raise ValueError("เดินจาก %s ไป %s ไม่ได้ กราฟอาจขาด" % (start, goal))
 
@@ -191,3 +209,36 @@ def route_cost_breakdown(pack, result, edges=None):
         })
     out.sort(key=lambda r: -r["cost"])
     return out
+
+
+def rest_summary(result):
+    """จุดพักตามเส้นทาง (ข้อมูลจำลอง) ตำแหน่งจุดพักนับที่กึ่งกลางของ edge
+
+    every_200_300 = มีจุดพักและช่วงห่างสุดไม่เกิน 300 ม. (นับจากต้นทางและถึงปลายทางด้วย)
+    """
+    pos, rest_ids, points, acc = 0.0, [], [], 0.0
+    for e in result.edges:
+        if e.get("rest_point"):
+            rest_ids.append(e["edge_id"])
+            points.append(acc + e["length_m"] / 2.0)
+        acc += e["length_m"]
+    marks = [0.0] + points + [acc]
+    max_gap = max(b - a for a, b in zip(marks, marks[1:])) if acc else 0.0
+    return {"count": len(rest_ids), "max_gap_m": round(max_gap, 1),
+            "every_200_300": bool(rest_ids) and max_gap <= 300.0,
+            "edge_ids": rest_ids}
+
+
+def segment_info(e):
+    """ค่ารายช่วงสำหรับแผนที่ rough = มีขั้น พื้นไม่ดี หรือถูกกีดขวางมาก"""
+    obs = float(e.get("obstruction_score", 0.5))
+    rough = bool(e.get("has_steps")) or e.get("surface_condition") == "poor" or obs >= 0.7
+    return {"edge_id": e["edge_id"], "street_th": e["street_name_th"],
+            "length_m": round(e["length_m"], 1),
+            "has_steps": bool(e.get("has_steps")),
+            "surface_condition": e.get("surface_condition", ""),
+            "kerb_type": e.get("kerb_type", ""),
+            "obstruction_score": round(obs, 2),
+            "walkability_score": round(float(e.get("walkability_score", 0.5)), 2),
+            "rest_point": e.get("rest_point", ""),
+            "rough": rough}

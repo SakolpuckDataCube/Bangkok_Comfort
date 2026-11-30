@@ -36,9 +36,10 @@ import tempfile
 import traceback
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
-from .data import load_demo_pack
+from .data import load_demo_pack, access_dict
 from .graph import Graph
-from .router import route, nearest_transit, route_cost_breakdown
+from .router import (route, nearest_transit, route_cost_breakdown, NoStepFreeRoute,
+                     rest_summary, segment_info)
 from .scoring import route_scores, route_reason, comfort_score
 from .sponsor import select_stops
 from .sunshade import apply_computed_shade, auto_profile
@@ -65,7 +66,10 @@ class TooLarge(Exception):
 MAX_ASK_BYTES = 16 * 1024
 MAX_JSON_BYTES = MAX_UPLOAD_BYTES * 4 // 3 + 4096
 GENERIC_500 = "ระบบขัดข้อง ลองใหม่อีกครั้ง"
-NAMED_PROFILES = ("fastest", "day_comfort", "night_experience", "step_free_gentle")
+NAMED_PROFILES = ("fastest", "day_comfort", "night_experience", "step_free_gentle",
+                  "step_free", "senior")
+IMPACT_PROFILES = ("step_free", "step_free_gentle", "senior")
+STEP_FREE_WORDING = "รายงานว่าไม่มีขั้นบันได (ข้อมูลจำลอง)"
 # ความเร็วเดินที่รับได้ (เมตร/วินาที) นอกช่วงนี้ตอบ 400
 SPEED_MIN, SPEED_MAX = 0.3, 2.0
 
@@ -147,7 +151,8 @@ class DemoState(object):
         auto_prof, sun = auto_profile(pack, y, m, d, hour, minute,
                                       self.tz_hours, start)
         recommended = "auto"
-        speed = parse_speed(speed) or pack.walk_speed_mps
+        user_speed = parse_speed(speed)
+        speed = user_speed or pack.walk_speed_mps
 
         # ทุกเส้นทางที่โชว์เคียงกันต้องถูกให้คะแนนด้วยสูตรเดียวกันของเวลานั้น
         # ไม่งั้นตัวเลข Comfort ของคนละเส้นเทียบกันไม่ได้
@@ -156,8 +161,22 @@ class DemoState(object):
         out = []
         base = None
         for name in NAMED_PROFILES:
-            r = route(pack, graph, start, goal, name, edges)
-            r.duration_s = r.length_m / speed
+            try:
+                if name == "senior":
+                    # ความร้อนมีน้ำหนักมากขึ้นตอนกลางวัน ตามมุมดวงอาทิตย์
+                    sp = dict(pack.profile("senior"))
+                    sp["weights"] = dict(sp["weights"])
+                    sp["weights"]["shade"] = round(
+                        sp["weights"]["shade"] * sun["daylight_blend"], 3)
+                    r = _route_with_profile(pack, graph, start, goal,
+                                            "senior", sp, edges)
+                else:
+                    r = route(pack, graph, start, goal, name, edges)
+            except NoStepFreeRoute as exc:
+                out.append(self._blocked_entry(name, exc.blocking, edges))
+                continue
+            r_speed = user_speed or pack.profile(name).get("walk_speed_mps") or speed
+            r.duration_s = r.length_m / r_speed
             route_scores(pack, r, mix_override=time_mix)
             _, mins = nearest_transit(pack, graph, goal, edges)
             r.transit_access_min = mins
@@ -170,6 +189,9 @@ class DemoState(object):
             dd["recommended"] = False
             if pack.profile(name).get("warning_th"):
                 dd["warning"] = pack.profile(name)["warning_th"]
+            self._add_access(dd, r, base, r_speed, name in IMPACT_PROFILES)
+            if name == "senior":
+                dd["walk_speed_mps"] = r_speed
             out.append(dd)
 
         # เส้นทาง "ตามเวลาจริง" น้ำหนักเลื่อนตามมุมดวงอาทิตย์
@@ -183,6 +205,7 @@ class DemoState(object):
         da["reason"] = route_reason(base, ra)
         da["expensive_segments"] = route_cost_breakdown(pack, ra, edges)[:3]
         da["recommended"] = True
+        self._add_access(da, ra, base, speed, False)
         da["label_th"] = auto_prof["label_th"]
         da["label_en"] = auto_prof["label_en"]
         out.insert(0, da)
@@ -228,6 +251,56 @@ class DemoState(object):
                 "computed_shade_edges": shade_info["edges_updated"],
             },
             "attribution": "© OpenStreetMap contributors",
+        }
+
+    @staticmethod
+    def _add_access(dd, r, base, speed, impact):
+        """ฟิลด์ accessibility ของ route (ข้อมูลจำลอง) ดู docs/API_CONTRACT.md"""
+        on = set(r.edge_ids)
+        step_ids = [e for e in r.edge_ids if r.edges[r.edge_ids.index(e)].get("has_steps")]
+        base_steps = [e for e, ed in zip(base.edge_ids, base.edges) if ed.get("has_steps")]
+        avoided = len([e for e in base_steps if e not in on])
+        extra = round((r.length_m - base.length_m) / speed / 60.0, 1)
+        dd["status"] = "ok"
+        dd["steps_avoided"] = avoided
+        dd["step_edges_on_route"] = step_ids
+        dd["extra_minutes_vs_fastest"] = extra
+        dd["rest_points"] = rest_summary(r)
+        dd["segments"] = [segment_info(e) for e in r.edges]
+        if impact:
+            bits = []
+            if avoided:
+                bits.append("เลี่ยงขั้นบันได %d จุด · %s ·" % (avoided, STEP_FREE_WORDING))
+            else:
+                bits.append("เส้นทางนี้ไม่มีช่วงที่เลี่ยงขั้นบันไดเพิ่มจากเส้นเร็วที่สุด")
+            if extra >= 0.5:
+                bits.append("เดินนานขึ้น %d นาที" % int(round(extra)))
+            elif extra <= -0.5:
+                bits.append("เดินสั้นลง %d นาที" % int(round(-extra)))
+            else:
+                bits.append("ใช้เวลาใกล้เคียงกัน")
+            dd["impact_th"] = " ".join(bits)
+
+    def _blocked_entry(self, name, blocking, edges):
+        pack = self.pack
+        prof = pack.profile(name)
+        be = []
+        for eid in blocking:
+            e = edges[eid]
+            be.append({"edge_id": eid, "street_th": e["street_name_th"],
+                       "from_node": e["from_node"], "to_node": e["to_node"],
+                       "from_name": pack.node_name(e["from_node"]),
+                       "to_name": pack.node_name(e["to_node"]),
+                       "has_steps": True})
+        where = ", ".join("%s (%s → %s)" % (b["street_th"], b["from_name"], b["to_name"])
+                          for b in be)
+        return {
+            "profile": name, "label_th": prof.get("label_th", name),
+            "label_en": prof.get("label_en", name), "status": "blocked",
+            "nodes": [], "edge_ids": [], "segments": [], "scores": {},
+            "streets": [], "notes": [], "recommended": False,
+            "blocking_edges": be,
+            "message_th": "ไม่พบเส้นทางที่%s ช่วงที่ติด: %s" % (STEP_FREE_WORDING, where),
         }
 
     def status_payload(self):
@@ -367,12 +440,16 @@ class DemoState(object):
                 {"id": e["edge_id"], "from": e["from_node"], "to": e["to_node"],
                  "street_th": e["street_name_th"], "kind": e["kind"],
                  "length_m": e["length_m"], "h_over_w": e["h_over_w"],
-                 "awning_cover": e["awning_cover"]}
+                 "awning_cover": e["awning_cover"],
+                 "obstruction_score": e["obstruction_score"],
+                 "walkability_score": e["walkability_score"],
+                 "access": access_dict(e)}
                 for e in pack.edges.values()
             ],
             "pois": [
                 {"id": p["poi_id"], "name_th": p["name_th"], "category": p["category"],
-                 "node": p["nearest_node"], "label": p["data_label"]}
+                 "node": p["nearest_node"], "label": p["data_label"],
+                 "rest_point": p.get("rest_point", "")}
                 for p in pack.pois.values()
             ],
             "fixtures": sorted(
@@ -424,6 +501,8 @@ class DemoState(object):
         diff = next((d for d in diffs if d["edge_id"] == result.edge_id),
                     {"applied": False, "changes": [], "edge_id": result.edge_id})
 
+        sf_before = self._step_free_sig(g_before, edges_before, start, goal)
+        sf_after = self._step_free_sig(g_after, edges_after, start, goal)
         entry = {
             "source": source,
             "edge_id": result.edge_id,
@@ -435,6 +514,8 @@ class DemoState(object):
             "observations": result.observations,
             "diff": diff,
             "rerouted": after.signature() != before.signature(),
+            "access_changes": diff.get("access_changes", []),
+            "step_free_rerouted": sf_before != sf_after,
             "comfort_before": before.comfort_score,
             "comfort_if_unchanged": stale,
             "comfort_after_reroute": after.comfort_score,
@@ -446,14 +527,27 @@ class DemoState(object):
         return entry
 
 
+def _step_free_sig(self, graph, edges, start, goal):
+    """เส้นทาง step_free เป็น tuple ของ node หรือ "blocked" ใช้เทียบก่อน/หลัง Vision"""
+    try:
+        return route(self.pack, graph, start, goal, "step_free", edges).signature()
+    except NoStepFreeRoute:
+        return "blocked"
+
+
+DemoState._step_free_sig = _step_free_sig
+
+
 def _route_with_profile(pack, graph, start, goal, name, profile, edges):
     """route() อ่าน profile จาก pack ไฟล์นี้ต้องใช้ profile ที่สร้างสด
 
     จึงยัด profile ชั่วคราวเข้า pack แล้วถอดออก ทำแบบนี้เพราะ demo เป็น
     single process ถ้าขึ้น production ควรเปลี่ยน route() ให้รับ profile ตรง ๆ
     """
-    pack.profiles["profiles"][name] = profile
+    had_p = pack.profiles["profiles"].get(name)
     pack.profiles.setdefault("comfort_score_mix", {})
+    had_m = pack.profiles["comfort_score_mix"].get(name)
+    pack.profiles["profiles"][name] = profile
     # สูตรคะแนนของ auto ไล่ตามดวงอาทิตย์เหมือนน้ำหนัก มาจาก auto_profile()
     pack.profiles["comfort_score_mix"][name] = profile.get("score_mix") or {
         "shade_score_day": 0.30, "lighting_score_night": 0.25,
@@ -463,7 +557,13 @@ def _route_with_profile(pack, graph, start, goal, name, profile, edges):
     try:
         return route(pack, graph, start, goal, name, edges)
     finally:
-        pack.profiles["profiles"].pop(name, None)
+        # คืนค่าเดิม (profile ชื่อจริงอย่าง senior ต้องไม่หายไป)
+        if had_p is None:
+            pack.profiles["profiles"].pop(name, None)
+        else:
+            pack.profiles["profiles"][name] = had_p
+        if had_m is not None:
+            pack.profiles["comfort_score_mix"][name] = had_m
 
 
 def make_handler(state):

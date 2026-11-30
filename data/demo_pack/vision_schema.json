@@ -78,6 +78,22 @@
         "vision_derived",
         "mock"
       ]
+    },
+    "steps_detected": {
+      "type": "boolean"
+    },
+    "ramp_detected": {
+      "type": "boolean"
+    },
+    "surface_condition": {
+      "enum": [
+        "good",
+        "fair",
+        "poor"
+      ]
+    },
+    "sidewalk_blocked": {
+      "type": "boolean"
     }
   }
 }
