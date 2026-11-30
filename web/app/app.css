@@ -210,6 +210,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .callout.warn{background:color-mix(in oklab,var(--warn) 10%,var(--panel));border-color:color-mix(in oklab,var(--warn) 30%,transparent)}
 .callout b{display:block;margin-bottom:2px}
 .callout svg,.eyebrow svg,.tag svg,.h2 svg{width:16px;height:16px;vertical-align:-3px;flex:none}
+/* ไอคอนในข้อความเล็กและการ์ดอากาศ (เดิมไม่มีขนาด SVG เลยขยายเต็มกล่อง) */
+#wx svg,.small svg,.muted svg{width:16px;height:16px;vertical-align:-3px;flex:none}
 .tag svg{width:12px;height:12px;vertical-align:-1px}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .list li{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;align-items:baseline}
@@ -319,6 +321,16 @@ details.more[open] summary::after{content:"–"}
 .maperr{position:fixed;z-index:3;top:50%;left:calc(50% + 230px);transform:translate(-50%,-50%);padding:18px 20px;border-radius:18px;max-width:340px;font-size:.88rem}
 
 /* ---------- responsive ---------- */
+/* ===== โหมดเดินดูเส้นทาง (มุมมองระดับสายตา) ===== */
+body.walking .sheet,body.walking .sunpill,body.walking .mapnote{display:none}
+#walkhud{position:fixed;z-index:12;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));border-radius:22px;padding:16px 18px}
+#walkhud .wtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#walkhud .wbar{height:6px;border-radius:3px;background:var(--sunk);margin-top:10px;overflow:hidden}
+#walkhud .wbar i{display:block;height:100%;width:0;background:var(--accent)}
+#walkhud .wctl{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+#walkhud .wctl label{display:flex;align-items:center;gap:6px;margin-left:auto}
+#walkhud select.input.sm{width:auto;padding:6px 10px}
+.walker{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 6px color-mix(in oklab,var(--accent) 30%,transparent),0 2px 6px rgba(0,0,0,.35)}
 @media (max-width:1180px){
   .navlinks a span{display:none}
   .aibadge span{display:none}

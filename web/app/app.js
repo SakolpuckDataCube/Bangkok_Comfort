@@ -390,7 +390,7 @@ function route(){
   $("#nav").hidden = isLogin; $("#veil").hidden = !isLogin;
   $("#mapwrap").style.visibility = noMap ? "hidden" : "visible";
   if (!isLogin){ renderNav(); $$("#navlinks a").forEach(a => a.dataset.nav === id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); }
-  MAP.fitKey = ""; MAP.stopSpin(); v.innerHTML = "";
+  stopWalk(false); MAP.fitKey = ""; MAP.stopSpin(); v.innerHTML = "";
   PAGES[id](v); applyLight();
   document.title = (isLogin ? "เข้าสู่ระบบ" : (NAV.find(n => n.id === id) || {th: "บัญชี"}).th) + " · Comfort Router";
   v.focus({preventScroll: true});
@@ -527,7 +527,7 @@ function pageRoute(v){
       <button class="btn lg" id="shareBtn" aria-label="คัดลอกเส้นทางเป็นข้อความ">${ic("share")}</button></div></div></aside>
   <div class="floater lift sunpill" id="sunpill" aria-live="polite"></div>
   <div class="floater lift mapnote mapmode">${mapModeText()}</div>`;
-  $("#goBtn").onclick = () => toast("ยังไม่มีโหมดนำทางทีละขั้น ใช้ปุ่มฟังหรือคัดลอกเส้นทางแทน");
+  $("#goBtn").onclick = async () => { try { startWalk(await curRoute()); } catch (e) { fail(e); } };
   $("#sayBtn").onclick = async () => { const r = await curRoute(); speak(`${headline(r, phaseOf(SUN[S.hour].mode))}. ใช้เวลา ${Math.round(r.duration_min)} นาที. ผ่าน ${r.streets.join(" แล้ว ")}`); };
   $("#shareBtn").onclick = async () => {
     const r = await curRoute(), t = `${pad2(S.hour)}:00 ${r.label_th}: ${r.streets.join(" → ")} (${Math.round(r.duration_min)} นาที, ${Math.round(r.length_m)} ม.)`;
@@ -549,6 +549,115 @@ async function renderWeather(){
     <p class="num" style="margin:0;color:var(--ink-2)">${bits.map(esc).join(" · ")}</p>
     ${(w.advice_th || []).length ? `<ul class="caveats" style="margin-top:8px">${w.advice_th.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
     <p class="small muted" style="margin:6px 0 0">${esc(w.attribution)} · PM2.5 จากแบบจำลอง ไม่ใช่สถานีวัด · ยังไม่ได้ใช้ปรับคะแนนเส้นทาง</p>`;
+}
+/* ===================== โหมดเดินดูเส้นทาง (มุมมองระดับสายตา 3 มิติ) =====================
+   กล้องเดินตามเส้นทางจริงใน OSM หันตามทิศถนนข้างหน้า อาคาร 3 มิติและเงามาจากแผนที่ฐาน
+   ไม่ใช่ภาพถ่ายถนนจริง (ไม่ใช้ Google Street View) */
+const WALK = {on: false, raf: 0, d: 0, playing: false, mult: 10, last: 0, seg: -1, segs: [], pts: [], cum: [], total: 0, r: null, bearing: null};
+const hav = (a, b) => { const R = 6371008.8, r = Math.PI / 180, dl = (b[1] - a[1]) * r, dn = (b[0] - a[0]) * r;
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+const bearingOf = (a, b) => { const r = Math.PI / 180, y = Math.sin((b[0] - a[0]) * r) * Math.cos(b[1] * r),
+  x = Math.cos(a[1] * r) * Math.sin(b[1] * r) - Math.sin(a[1] * r) * Math.cos(b[1] * r) * Math.cos((b[0] - a[0]) * r); return (Math.atan2(y, x) / r + 360) % 360; };
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function walkAt(d){
+  const {pts, cum} = WALK; d = clamp(d, 0, WALK.total);
+  let i = 1; while (i < cum.length - 1 && cum[i] < d) i++;
+  const t = cum[i] === cum[i - 1] ? 0 : (d - cum[i - 1]) / (cum[i] - cum[i - 1]), a = pts[i - 1], b = pts[i];
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+function startWalk(r){
+  if (!r || r.status === "blocked" || !r.edge_ids.length) return toast("เส้นนี้เดินไม่ได้ เลือกเส้นอื่นก่อน");
+  if (!MAP.ready) return toast("แผนที่ยังโหลดไม่เสร็จ");
+  stopWalk(false);
+  const rough = new Set(r.rough), rest = new Set(r.rest_points.edge_ids), pts = [], segs = [];
+  r.edge_ids.forEach((id, i) => { const g = edgeCoords(id, r.nodes[i]); segs.push({id, from: pts.length ? pts.length - 1 : 0, street: EDGE[id].street_th,
+    rough: rough.has(id), steps: !!(EDGE[id].access || {}).has_steps, rest: rest.has(id), to: r.nodes[i + 1]}); pts.push(...(pts.length ? g.slice(1) : g)); });
+  const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + hav(pts[i - 1], pts[i]));
+  segs.forEach(s => { s.d0 = cum[s.from]; }); segs.forEach((s, i) => { s.d1 = i + 1 < segs.length ? segs[i + 1].d0 : cum.at(-1); });
+  Object.assign(WALK, {on: true, r, pts, cum, segs, total: cum.at(-1), d: 0, seg: -1, bearing: null, playing: !reduceMotion(), last: 0,
+    speed: r.length_m / Math.max(r.duration_min * 60, 1)});   // ความเร็วเดินจริงของเส้นนี้ (ม./วินาที) ตามโปรไฟล์ผู้ใช้
+  document.body.classList.add("walking"); MAP.stopSpin(); MAP.m.setMaxPitch(85); MAP.m.setPadding({left: 0, right: 0, top: 0, bottom: 0});
+  const hud = document.createElement("div"); hud.id = "walkhud"; hud.className = "lift-2"; hud.setAttribute("role", "region"); hud.setAttribute("aria-label", "เดินดูเส้นทาง");
+  hud.innerHTML = `<div class="wtop"><div><p class="eyebrow" style="margin:0">กำลังเดินบน</p><h2 class="h2" id="wStreet" aria-live="polite"></h2></div>
+      <button class="iconbtn" id="wExit" aria-label="ออกจากโหมดเดิน (Esc)">✕</button></div>
+    <div class="wbar" aria-hidden="true"><i id="wFill"></i></div>
+    <p class="num small" id="wMeta" style="margin:6px 0 0"></p><div id="wNote" aria-live="polite"></div>
+    <div class="wctl">
+      <button class="btn sm" id="wPrev" aria-label="ช่วงก่อนหน้า">⏮</button>
+      <button class="btn primary sm" id="wPlay"></button>
+      <button class="btn sm" id="wNext" aria-label="ช่วงถัดไป">⏭</button>
+      <label class="small muted">ความเร็ว <select class="input sm" id="wMult">${[1, 5, 10, 30].map(m => `<option value="${m}" ${m === WALK.mult ? "selected" : ""}>×${m}</option>`).join("")}</select></label>
+    </div>
+    <p class="small muted" style="margin:8px 0 0">มุมมอง 3 มิติจากแผนที่ OpenStreetMap ไม่ใช่ภาพถ่ายถนนจริง · คะแนนแต่ละช่วงเป็นข้อมูลจำลอง</p>`;
+  document.body.appendChild(hud);
+  MAP.set("net", []); MAP.set("alt", []); MAP.set("hl", r.rough.map(edgeLine)); MAP.set("route", [line(pts)]);
+  MAP.markers.forEach(mk => mk.remove()); MAP.markers = [];
+  const el = document.createElement("div"); el.className = "walker"; el.setAttribute("aria-hidden", "true");
+  WALK.mk = new maplibregl.Marker({element: el}).setLngLat(pts[0]).addTo(MAP.m);
+  MAP.marker(pts.at(-1), `<div class="puck">${ic(NODE[r.nodes.at(-1)].transit ? "train" : "cup")}</div><div class="lab">${esc(shortName(nodeName(r.nodes.at(-1)))[0])}</div>`, "goal");
+  $("#wExit").onclick = () => stopWalk(true);
+  $("#wPlay").onclick = () => { if (WALK.d >= WALK.total) WALK.d = 0; WALK.playing = !WALK.playing; WALK.last = 0; walkFrame(); loopWalk(); };
+  $("#wPrev").onclick = () => jumpSeg(-1); $("#wNext").onclick = () => jumpSeg(1);
+  $("#wMult").onchange = e => { WALK.mult = +e.target.value; };
+  addEventListener("keydown", walkKeys);
+  walkFrame(); loopWalk(); $("#wPlay").focus();
+}
+function walkKeys(e){
+  if (!WALK.on || /input|select|textarea/i.test(e.target.tagName)) return;
+  if (e.key === "Escape") stopWalk(true);
+  else if (e.key === " ") { e.preventDefault(); $("#wPlay").click(); }
+  else if (e.key === "ArrowRight") jumpSeg(1); else if (e.key === "ArrowLeft") jumpSeg(-1);
+}
+function jumpSeg(dir){
+  const i = Math.max(0, WALK.segs.findIndex(s => WALK.d < s.d1 - 0.5));
+  const j = clamp((WALK.d - WALK.segs[i].d0 > 5 && dir < 0) ? i : i + dir, 0, WALK.segs.length - 1);
+  WALK.d = WALK.segs[j].d0 + 0.01; WALK.bearing = null; WALK.playing = false; walkFrame();
+}
+function loopWalk(){
+  cancelAnimationFrame(WALK.raf);
+  if (!WALK.on || !WALK.playing) return;
+  const step = ts => {
+    if (!WALK.on || !WALK.playing) return;
+    const dt = WALK.last ? Math.min((ts - WALK.last) / 1000, .1) : 0; WALK.last = ts;
+    WALK.d += dt * WALK.speed * WALK.mult;
+    if (WALK.d >= WALK.total){ WALK.d = WALK.total; WALK.playing = false; }
+    walkFrame(); if (WALK.playing) WALK.raf = requestAnimationFrame(step);
+  };
+  WALK.raf = requestAnimationFrame(step);
+}
+function walkFrame(){
+  const here = walkAt(WALK.d), ahead = walkAt(WALK.d + 25), back = walkAt(Math.max(WALK.d - 5, 0));
+  const target = hav(here, ahead) > 1 ? bearingOf(here, ahead) : bearingOf(back, here);
+  // หันกล้องนุ่ม ๆ ไม่สะบัดตามทุกหักมุมของเส้น
+  if (WALK.bearing == null) WALK.bearing = target;
+  else { const diff = ((target - WALK.bearing + 540) % 360) - 180; WALK.bearing = (WALK.bearing + diff * (WALK.playing ? .12 : 1) + 360) % 360; }
+  MAP.m.jumpTo({center: here, bearing: WALK.bearing, pitch: 80, zoom: 19.2});
+  WALK.mk.setLngLat(here);
+  const i = Math.max(0, WALK.segs.findIndex(s => WALK.d < s.d1 - 0.01)), sg = WALK.segs[WALK.d >= WALK.total ? WALK.segs.length - 1 : i];
+  const left = WALK.total - WALK.d, done = WALK.d >= WALK.total;
+  $("#wFill").style.width = (100 * WALK.d / WALK.total).toFixed(1) + "%";
+  $("#wMeta").textContent = done ? `ถึงแล้ว · ${nodeName(WALK.r.nodes.at(-1))}` :
+    `เหลือ ${Math.round(left)} ม. · ประมาณ ${Math.max(1, Math.round(left / WALK.speed / 60))} นาที · ช่วง ${i + 1}/${WALK.segs.length}`;
+  $("#wPlay").textContent = WALK.playing ? "⏸ หยุด" : done ? "↺ เดินใหม่" : "▶ เดิน";
+  if (sg && WALK.seg !== WALK.segs.indexOf(sg)){
+    WALK.seg = WALK.segs.indexOf(sg);
+    $("#wStreet").textContent = sg.street;
+    const notes = [sg.steps ? "มีขั้นบันได" : "", sg.rough && !sg.steps ? "ทางขรุขระหรือมีของกีดขวาง" : "", sg.rest ? "มีจุดพัก" : ""].filter(Boolean);
+    $("#wNote").innerHTML = notes.length ? `<div class="callout ${sg.rough ? "warn" : ""}" style="margin-top:8px"><b>${ic(sg.rough ? "warn" : "walk")} ${esc(notes.join(" · "))}</b></div>` : "";
+    if (S.prefs.voice) speak(sg.street + (notes.length ? " " + notes.join(" ") : ""));
+  }
+  if (done && S.prefs.voice && !WALK.said){ WALK.said = true; speak("ถึงแล้ว"); }
+  if (!done) WALK.said = false;
+}
+function stopWalk(rerender){
+  if (!WALK.on) return;
+  WALK.on = false; WALK.playing = false; cancelAnimationFrame(WALK.raf);
+  removeEventListener("keydown", walkKeys);
+  if (WALK.mk) WALK.mk.remove();
+  const hud = $("#walkhud"); if (hud) hud.remove();
+  document.body.classList.remove("walking");
+  if (MAP.m){ MAP.m.setPitch(56); MAP.m.setMaxPitch(70); }
+  if (rerender && S.page === "route"){ MAP.fitKey = ""; renderRoute(); const b = $("#goBtn"); if (b) b.focus(); }
 }
 async function curRoute(){ const rr = await routesFor(S.hour); return rr.routes.find(r => r.profile === S.profile) || rr.routes[0]; }
 async function renderRoute(){
