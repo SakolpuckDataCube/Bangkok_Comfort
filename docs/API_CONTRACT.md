@@ -236,3 +236,65 @@ BMA สำนักงานโยธา dataset dpw008 "ข้อมูลส�
  "source": {"dataset": "dpw008", "publisher": "สำนักงานโยธา กรุงเทพมหานคร", "license": "not specified", "url": "..."}}
 ```
 Numbers: 691 footbridges in the dataset, 10 inside the pilot bbox (BR097, BR003, BR004, BR564, BR565, BR700, BR701, BR127, BR209, BR579). The UI must show `note_th` with them and must not describe OCR.
+
+
+---
+
+# Inclusive Access (item P) — step-free, senior, vision steps
+
+**All accessibility values are MOCK** (`acc_data_label = "mock"`, `acc_source = "mock_estimate"`). They are team estimates, not a survey. Never present them as verified.
+Allowed wording: "รายงานว่าไม่มีขั้นบันได (ข้อมูลจำลอง)". Banned: "เข้าถึงได้ 100%", "ปลอดภัยที่สุด", "รับประกัน", "เรียลไทม์".
+
+## Per-edge accessibility object `access`
+Returned in `GET /api/pack` → `edges[].access` (also `obstruction_score`, `walkability_score` on the edge, base values):
+```json
+{"has_steps": false, "kerb_type": "flush|low|high|none",
+ "sidewalk_width_m": 1.4, "surface_condition": "good|fair|poor",
+ "permanent_obstruction": false, "no_sidewalk": false, "rest_point": "" ,
+ "confidence": 0.5, "source": "mock_estimate", "last_verified_at": "",
+ "data_label": "mock"}
+```
+`rest_point` is `""` (none) or one of `bench|shade|toilet|seating_shop`. `last_verified_at` is `""` while nothing was verified.
+POIs in `/api/pack` `pois[]` also carry `rest_point` (same values).
+
+## `GET /api/routes` changes
+`routes[]` now may contain these `profile` values: `auto` (= "default", recommended), `fastest`, `day_comfort`, `step_free_gentle`, `night_experience`, **`step_free`**, **`senior`**.
+- `step_free` and `step_free_gentle` HARD-AVOID every edge with `has_steps = true`.
+- `senior`: speed 0.8 m/s unless the request gives `speed`; shade weight scales with daylight; prefers edges with a `rest_point`.
+
+New fields on every route entry with `status: "ok"`:
+```json
+{"status": "ok",
+ "steps_avoided": 2,              // step edges on the fastest route that this route does not use
+ "step_edges_on_route": [],       // edge_ids with has_steps on this route (non-empty only for non step-free profiles)
+ "extra_minutes_vs_fastest": 3.2, // may be negative or 0
+ "rest_points": {"count": 3, "max_gap_m": 280.0, "every_200_300": true, "edge_ids": ["E-.."]},
+ "impact_th": "เลี่ยงขั้นบันได 2 จุด (รายงานว่าไม่มีขั้นบันได ข้อมูลจำลอง) เดินนานขึ้น 3 นาที",
+ "segments": [ {"edge_id":"E-..","street_th":"..","length_m":120.6,
+                "has_steps":false,"surface_condition":"good","kerb_type":"flush",
+                "obstruction_score":0.3,"walkability_score":0.4,
+                "rest_point":"","rough":false} ]}
+```
+`rough` = `has_steps` or `surface_condition == "poor"` or `obstruction_score >= 0.7`. The UI marks rough segments with icon + text, not colour alone.
+`impact_th` exists for `step_free`, `step_free_gentle` and `senior`.
+
+### Blocked case (no step-free route exists)
+The entry is returned in place of a route, never a route that uses steps:
+```json
+{"profile": "step_free", "label_th": "...", "label_en": "...", "status": "blocked",
+ "nodes": [], "edge_ids": [], "segments": [],
+ "blocking_edges": [{"edge_id":"E-..","street_th":"..","from_node":"N..","to_node":"N..",
+                     "from_name":"..","to_name":"..","has_steps":true}],
+ "message_th": "ไม่พบเส้นทางที่รายงานว่าไม่มีขั้นบันได (ข้อมูลจำลอง) ช่วงที่ติด: ..."}
+```
+`blocking_edges` = step edges on the cheapest path if steps were allowed. UI must render this instead of a map line.
+
+## Vision schema additions (all optional, backward compatible)
+Top-level in the vision JSON: `steps_detected` (bool), `ramp_detected` (bool), `surface_condition` (`good|fair|poor`), `sidewalk_blocked` (bool).
+Effect on the edge when confidence ≥ 0.35: `steps_detected` → `has_steps`; `surface_condition` → edge `surface_condition`; `sidewalk_blocked: true` → `obstruction_score = max(old, 0.9)`; `ramp_detected` → `ramp_detected` flag on the edge (informational).
+Edge `access.source` becomes `vision:<model>`; `access.data_label` becomes the payload `data_label`.
+`POST /api/vision` and `/api/vision/upload` response gains `access_changes: [{"field","old","new"}]`. Fixture `day_steps_detected.json` is a labelled fixture (`model: fixture/offline`, `data_label: mock`), NOT an AI result. Show "ตัวอย่างจำลอง".
+
+Vision response also has `step_free_rerouted` (bool: the `step_free` route changed, or became/stopped being blocked, after this image). `day_steps_detected.json` targets edge `E-CP-01`, which the default `step_free` route uses, so applying it reroutes `step_free`.
+Demo data: `E-CK-03` and `E-SS-02` have mock steps and sit on the `fastest` route; `step_free` avoids both (steps_avoided = 2).
+Gates: G0e (steps exist + step-free alternative), G4e (every accessibility row is mock).

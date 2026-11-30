@@ -5,6 +5,8 @@
 ทุกการเดินทางด้วยรถไฟฟ้าเริ่มและจบด้วยการเดิน ถ้าช่วง 500 เมตรนั้นเดินไม่ไหว
 คนก็เรียกรถแทน ซึ่งย้อนกลับไปเพิ่มรถบนถนน
 
+ลิงก์โค้ด: https://github.com/SakolpuckDataCube/Bangkok_Comfort · วิธี deploy ดู `docs/09_DEPLOY.md` (GitHub Pages ใช้ไม่ได้ ต้องมี server Python)
+
 ระบบนี้แนะนำเส้นทางเดินที่เปลี่ยนตามมุมดวงอาทิตย์จริงและตามสภาพถนนที่ AI อ่านจากภาพ
 พร้อมบอกว่าเดินต่อถึงสถานีรถไฟฟ้าอีกกี่นาที
 
@@ -41,7 +43,12 @@ python3 tools/verify_demo_gates.py    # ตรวจ Definition of Done ก่�
 
 | ความสามารถ | สถานะ | หลักฐาน |
 | --- | --- | --- |
-| 4 เส้นทาง: ตามเวลาจริง / Fastest / Day Comfort / Night Experience | ทำได้ | `demo.py` ข้อ 2 |
+| 7 เส้นทาง: ตามเวลาจริง / Fastest / Day Comfort / Night Experience / ทางเรียบ เดินสบาย / ไม่มีขั้นบันได (step_free) / ผู้สูงอายุ (senior) | ทำได้ | `GET /api/routes` · `docs/API_CONTRACT.md` หัวข้อ Inclusive Access |
+| หลีกเลี่ยงช่วงที่ข้อมูลระบุว่ามีขั้นบันได; ถ้าไม่มีทางจะบอกว่าช่วงไหนติด (**ข้อมูลขั้นบันไดเป็นข้อมูลจำลอง** ถ้อยคำ "รายงานว่าไม่มีขั้นบันได (ข้อมูลจำลอง)") | ทำได้ (ยังไม่ได้สำรวจจริง) | `reports/P_done.md` · gate G0e, G4e |
+| โปรไฟล์ผู้สูงอายุ (0.8 ม./วินาที, จุดพัก) และปุ่มโปรไฟล์ที่หน้าแรก | ทำได้ (ข้อมูลจุดพักเป็นข้อมูลจำลอง) | `reports/Q_done.md` |
+| Vision อ่านขั้นบันได ทางลาด สภาพผิว ทางเท้าถูกกีด แล้วคำนวณเส้นใหม่ | ทำได้ด้วยไฟล์สำรอง (fixture ติดป้ายจำลอง) ยังไม่ได้ทดสอบกับภาพจริงและโมเดลจริง | `data/demo_pack/vision_fixtures/day_steps_detected.json` |
+| การ์ดเส้นทางพร้อมข้อแลกเปลี่ยน ผู้ใช้เลือกเอง | ทำได้ | `reports/K_done.md` |
+| ข้อมูลเปิด กทม.: สะพานลอย dpw008 (`GET /api/reference/footbridges`) และหลักฐานทางเท้าถูกกีด ced0065 (`GET /api/reference/sidewalk`: 271,332 ครั้ง 50 จุดกล้อง 39 เขต ไม่ใช่จำนวนคน ไม่ใช่ทั้งเมือง ไม่ใช่ข้อมูลความร้อน ไม่ระบุสัญญาอนุญาต) | ทำได้ (ป้าย open_data ไม่ป้อนเข้าการคำนวณเส้นทาง) | `reports/H_done.md` |
 | Time Slider เปลี่ยนเส้นทางต่อเนื่องตลอดวัน | ทำได้ | 5 เส้นทางต่างกันจาก 6 ช่วงเวลา (gate G1f) |
 | ร่มเงาคำนวณจากตำแหน่งดวงอาทิตย์จริง ไม่ใช่เลขที่กรอกมือ | ทำได้ | `src/comfort_router/sunshade.py` (gate G1d) |
 | Vision-to-Reroute พร้อม schema validation | ทำได้ | `demo.py` ข้อ 4 (gate G2, G3) |
@@ -103,7 +110,7 @@ bangkok-comfort-router/
 ├── web/index.html                หน้า demo ที่ใช้งานได้จริง
 └── tools/
     ├── build_demo_pack.py        สร้างข้อมูลทั้งหมด
-    └── verify_demo_gates.py      ตรวจ Definition of Done 24 ข้อ
+    └── verify_demo_gates.py      ตรวจ Definition of Done (gate ผ่าน 40 ข้อ)
 ```
 
 ---
@@ -179,8 +186,3 @@ OpenStreetMap ทั่วกรุงเทพฯ ไม่ต้องเด�
 
 ข้อมูลโครงข่ายถนนและ POI ตั้งต้นจาก OpenStreetMap — © OpenStreetMap contributors (ODbL 1.0)
 รายละเอียดสิทธิ์ภาพและข้อมูลทั้งหมดอยู่ใน `data/demo_pack/ATTRIBUTION.md`
-
-## เอกสารจากทีม
-
-เอกสารต้นฉบับของทีมบน main (README, .gitignore) เก็บไว้ที่ [docs/team_main/](docs/team_main/). ไฟล์ [Proposal](docs/Bangkok-Comfort-Router-Proposal.md) และ [Task Preparation](docs/Task-Preparation.md) ยังอยู่ที่เดิม.
-Team docs from main are preserved in [docs/team_main/](docs/team_main/).
