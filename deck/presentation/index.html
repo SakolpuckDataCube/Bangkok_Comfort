@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bangkok Comfort Router — Pitch</title>
+<style>
+@font-face{font-family:"Kanit";font-weight:300;font-style:normal;font-display:swap;src:url(assets/fonts/Kanit-Light.ttf) format("truetype")}
+@font-face{font-family:"Kanit";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/Kanit-Regular.ttf) format("truetype")}
+@font-face{font-family:"Kanit";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/Kanit-Medium.ttf) format("truetype")}
+@font-face{font-family:"Kanit";font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/Kanit-SemiBold.ttf) format("truetype")}
+@font-face{font-family:"Kanit";font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/Kanit-Bold.ttf) format("truetype")}
+@page{size:1920px 1080px;margin:0}
+:root{--teal:#0E5F6B;--teal2:#0A4650;--org:#B8501A;--cream:#FBF4E8;--ink:#1B2B30;--muted:#47585C;--panel:#FFFDF8;--amber:#FFE8A8;--amberink:#5C3B00}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1B2B30;overflow:hidden;font-family:"Kanit","Tahoma",sans-serif;line-height:1.5;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--cream);overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s}
+.slide.on{opacity:1;visibility:visible}
+.slide>.bg{position:absolute;inset:0;background:radial-gradient(1200px 700px at 80% 10%,#FFF8EA,transparent),linear-gradient(#FBF4E8,#F6EBD8)}
+.d{position:absolute;translate:calc(var(--px,0)*var(--k,10)*1px) calc(var(--py,0)*var(--k,10)*1px);transition:translate .15s linear;filter:drop-shadow(0 18px 22px rgba(14,60,70,.22));pointer-events:none}
+.d.flat{filter:none}
+.fade{-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 14%);mask-composite:intersect}
+.kicker{position:absolute;left:90px;top:56px;font-size:28px;font-weight:700;color:var(--org);letter-spacing:.5px}
+h1,h2{font-weight:700;color:var(--teal2);line-height:1.25}
+h2.t{position:absolute;left:90px;top:100px;width:1500px;font-size:62px}
+.panel{position:absolute;background:var(--panel);border-radius:28px;box-shadow:0 22px 40px rgba(14,70,80,.16),0 2px 0 #fff inset;padding:28px 34px;font-size:26px;line-height:1.45;transform-style:preserve-3d;transition:transform .2s,box-shadow .2s}
+.tilt:hover{transform:perspective(1100px) rotateX(calc(var(--ry,0)*1deg)) rotateY(calc(var(--rx,0)*1deg)) translateZ(10px)}
+.panel h3{font-size:32px;color:var(--teal);margin-bottom:8px;line-height:1.25}
+.panel.teal{background:var(--teal);color:#fff}.panel.teal h3{color:#FFE2B8}
+.big{font-size:84px;font-weight:700;color:var(--org);line-height:1}
+.num{font-size:64px;font-weight:700;color:var(--teal);line-height:1}
+.small{font-size:24px;color:var(--muted)}
+.ph{position:absolute;background:var(--amber);color:var(--amberink);border:3px dashed #C98A00;border-radius:16px;padding:12px 22px;font-size:26px;font-weight:700;line-height:1.35}
+.badge{display:inline-block;background:var(--amber);color:var(--amberink);border:2px solid #C98A00;border-radius:999px;padding:4px 18px;font-size:24px;font-weight:700}
+.pill{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:4px 18px;font-size:24px;font-weight:700}
+.phone{position:absolute;background:#12232A;border-radius:56px;padding:20px;box-shadow:0 36px 60px rgba(10,50,60,.35),0 0 0 3px #3b535b inset;transform:perspective(1600px) rotateY(-8deg) rotateX(2deg)}
+.phone img{display:block;width:100%;border-radius:38px;background:#fff}
+.phone:after{content:"";position:absolute;left:50%;top:8px;width:120px;height:10px;margin-left:-60px;background:#3b535b;border-radius:6px}
+ul{padding-left:30px}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:26px}
+td,th{padding:6px 12px;text-align:left;border-bottom:2px solid #E7DAC2;vertical-align:top}
+th{color:var(--teal);font-size:24px}
+.pimg{display:block;height:200px;margin:0 auto 10px;filter:drop-shadow(0 10px 12px rgba(14,60,70,.25))}
+.foot{position:absolute;left:90px;bottom:34px;font-size:24px;color:var(--muted);width:1500px}
+.cnt{position:absolute;right:50px;bottom:28px;font-size:24px;font-weight:700;color:var(--teal)}
+.step{position:absolute;width:290px;height:420px;text-align:center;padding:22px 16px;font-size:25px;line-height:1.35}
+.step h3{font-size:28px}
+.step .ic{height:150px;display:block;margin:0 auto 6px;object-fit:contain}
+.arrow{position:absolute;width:70px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#0E2A30;color:#fff;font-size:22px;line-height:1.5;padding:18px 28px;display:none;z-index:9;border-top:4px solid var(--org)}
+#notes.show{display:block}
+#hud{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);color:#fff;font-size:15px;opacity:.7;z-index:8}
+.zone{position:fixed;top:0;bottom:0;width:12%;z-index:5;cursor:pointer}.zone.l{left:0}.zone.r{right:0}
+.hide-ui #hud,.hide-ui .zone{display:none}
+@media (prefers-reduced-motion:reduce){.slide,.d,.panel{transition:none!important}.d{translate:none!important}.tilt:hover{transform:none!important}}
+/* print */
+body.print{overflow:visible;background:#fff;height:auto}
+body.print #stage{position:static;transform:none!important;height:auto;overflow:visible;width:1920px}
+body.print .slide{position:relative;width:1920px;height:1080px;opacity:1;visibility:visible;overflow:hidden;break-after:page;page-break-after:always}
+body.print #hud,body.print .zone,body.print #notes{display:none!important}
+body.print .d{translate:none}
+@media print{html,body{overflow:visible;height:auto;background:#fff}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 0 COVER -->
+<section class="slide" data-n="0">
+ <div class="bg"></div>
+ <img class="d flat" style="left:0;bottom:0;width:1920px;--k:4" src="assets/s129.jpg" alt="" hidden>
+ <img class="d fade" style="left:640px;top:660px;width:1300px;--k:6" src="assets/i3.png" alt="">
+ <img class="d fade" style="right:-40px;bottom:-30px;width:700px;--k:16" src="assets/i6.png" alt="">
+ <img class="d fade" style="left:-80px;bottom:-40px;width:520px;--k:14" src="assets/i7.png" alt="">
+ <img class="d flat" style="right:230px;top:60px;width:260px;--k:8" src="assets/i140.png" alt="">
+ <img class="d flat fade" style="right:60px;top:200px;width:420px;--k:12;opacity:.9" src="assets/i141.png" alt="">
+ <img class="d" style="right:340px;top:430px;width:760px;--k:22" src="assets/i4.png" alt="รถไฟฟ้า">
+ <img class="d" style="right:130px;top:560px;width:260px;--k:30" src="assets/i11.png" alt="คนเดิน">
+ <div class="panel" style="left:90px;top:150px;width:1000px;height:600px;padding:44px 52px">
+  <div class="pill" style="margin-bottom:22px">Smart Mobility + Urban Living</div> <div class="pill" style="margin-bottom:22px;margin-left:8px">ทีม พะโล้ PARO</div>
+  <h1 style="font-size:96px;margin-bottom:16px">Bangkok Comfort Router</h1>
+  <div style="font-size:44px;font-weight:700;color:var(--org);margin-bottom:20px">From Shade to Shine</div>
+  <p style="font-size:32px;line-height:1.5">ทำให้ช่วงสุดท้ายของการเดินทางด้วยขนส่งสาธารณะ เดินได้จริง ด้วยเส้นทางที่เปลี่ยนตามมุมดวงอาทิตย์จริง ไม่ใช่ตามนาฬิกา</p>
+  <p class="small" style="margin-top:18px">พื้นที่ทดลอง: MRT วัดมังกร → เยาวราช → สำเพ็ง → ตลาดน้อย</p>
+ </div>
+ <div class="panel" style="left:90px;top:790px;width:1000px;padding:20px 34px;font-size:26px"><span class="badge">ข้อมูลจำลอง (mock) 48 จาก 48 segment</span> &nbsp;48 segment · 30 node · 15 POI (เวลาเปิดร้านจำลอง)</div>
+</section>
+
+<!-- 1 PROBLEM -->
+<section class="slide" data-n="1">
+ <div class="bg"></div>
+ <img class="d" style="right:20px;top:20px;width:300px;--k:10" src="assets/i140.png" alt="" hidden>
+ <div class="kicker">1 · ปัญหา · Smart Mobility + Urban Living</div>
+ <h2 class="t">กรุงเทพฯ มีรถไฟฟ้า แต่คนไม่เดินไปขึ้น</h2>
+ <div class="panel tilt" style="left:90px;top:200px;width:1000px;height:430px">
+  <h3>ข้อมูลเปิดจริง · ทางเท้าถูกกีด (สำนักเทศกิจ กทม.)</h3>
+  <div style="display:flex;gap:36px;align-items:flex-end;margin:6px 0 10px">
+   <div><div class="big">271,332</div><div>ครั้งที่ตรวจจับ มอเตอร์ไซค์บนทางเท้า ปี 2568</div></div>
+  </div>
+  <div style="display:flex;gap:40px;margin-top:6px">
+   <div><span class="num">50</span> จุดกล้อง</div><div><span class="num">39</span> เขต</div><div><span class="num" style="color:var(--org)">685</span> ครั้ง เขตสัมพันธวงศ์ (เยาวราช) 1 จุด หน้า 7-11 ถ.ข้าวหลาม</div>
+  </div>
+ </div>
+ <div class="panel" style="left:90px;top:650px;width:1000px;height:240px;font-size:24px;background:#F4EBDB;box-shadow:none">
+  ที่มา: สำนักเทศกิจ กทม. data.bangkok.go.th/dataset/ced0065<br>
+  <b>เป็นจำนวนครั้งที่ตรวจจับ ไม่ใช่จำนวนคน</b> · เฉพาะ 50 จุดกล้อง ไม่ใช่ทั้งเมือง · <b>ไม่ได้วัดความร้อนหรือร่มเงา</b> · ไม่ระบุสัญญาอนุญาต
+ </div>
+ <div class="panel tilt" style="left:1140px;top:200px;width:690px;height:290px">
+  <h3>1.2 กม. · เส้นเดียวสำหรับทุกเวลา</h3>
+  <div><span class="num">17</span> นาที จาก MRT วัดมังกร ไปตลาดน้อย <span class="badge">จำลอง</span></div>
+  <p style="margin-top:8px">แอปนำทางให้เส้นที่สั้นที่สุด โดยไม่รู้ว่าตอนนั้นแดดแรงแค่ไหน</p>
+ </div>
+ <div class="panel tilt" style="left:1140px;top:510px;width:690px;height:260px">
+  <h3>เส้นเร็วสุดตอน 20:00</h3>
+  <div><span class="num" style="color:var(--org)">57</span> Comfort → เส้นของเรา <span class="num">69</span></div>
+  <p style="margin-top:8px">ใช้เวลาเพิ่มไม่ถึง 1 นาที (ข้อมูลจำลอง)</p>
+ </div>
+ <div class="panel teal" style="left:1140px;top:790px;width:690px;height:200px;padding:20px 30px;font-size:27px">คนจึงเรียกรถแทน ซึ่งเพิ่มรถบนถนน การทำให้ช่วงสุดท้ายเดินได้จริง คือมาตรการด้านการขนส่ง</div>
+ <img class="d" style="left:560px;top:880px;width:150px;--k:25;display:none" src="assets/i11.png" alt="">
+ <div class="cnt">1 / 8</div>
+</section>
+
+<!-- 2 SOLUTION -->
+<section class="slide" data-n="2">
+ <div class="bg"></div>
+ <img class="d" style="left:1280px;top:80px;width:420px;--k:12;opacity:.85" src="assets/i12.png" alt="">
+ <div class="kicker">2 · ทางแก้ · บทบาทของ AI</div>
+ <h2 class="t">เส้นทางเดียวกัน ไม่ควรดีที่สุดตลอดวัน</h2>
+ <div class="panel tilt" style="left:90px;top:210px;width:1000px;height:290px;font-size:30px">
+  <h3>ร่มเงาคำนวณจากดวงอาทิตย์ ไม่ใช่กรอกมือ</h3>
+  มุมดวงอาทิตย์ · ทิศของถนน · อัตราส่วนความสูงอาคารต่อความกว้างถนน อยู่ใน OpenStreetMap ทั่วกรุงเทพฯ จึงขยายได้โดยไม่ต้องเดินสำรวจทุกซอย
+ </div>
+ <div class="panel tilt" style="left:90px;top:530px;width:1000px;height:230px;font-size:30px">
+  <h3>AI Tour Planner วางแผนเที่ยวทีละจุด</h3>
+  จากร้านที่เปิดอยู่ ตามว่าใครเดิน แล้วระบบตรวจเวลาเปิดและเวลาเดินซ้ำ
+ </div>
+ <div class="panel tilt" style="left:90px;top:790px;width:1000px;height:200px;font-size:30px">
+  <h3>ผู้ใช้เลือกเส้นเอง</h3>
+  การ์ดข้อแลกเปลี่ยน: เวลา ร่มเงา หลังคา ขั้นบันได จุดพัก · โปรไฟล์ ทั่วไป / ทางเรียบ / ผู้สูงอายุ
+ </div>
+ <img style="position:absolute;left:1110px;top:150px;width:720px;border-radius:14px;box-shadow:0 22px 40px rgba(14,70,80,.3)" src="assets/shots/app_route_d.jpg" alt="หน้าจอจริงจาก /app บน main บนเดสก์ท็อป: การ์ดเส้นทางและแผนที่ มีป้ายข้อมูลจำลอง">
+ <div class="phone" style="left:1590px;top:380px;width:270px;padding:10px;border-radius:40px;--k:0"><img src="assets/shots/app_route_m.jpg" alt="หน้าจอจริงจาก /app บน main บนมือถือ 390px: ผลเส้นทาง" style="border-radius:28px"></div>
+ <img class="d" style="left:1130px;top:760px;width:220px;--k:28" src="assets/i60.png" alt="">
+ <div class="badge" style="position:absolute;left:1270px;top:760px;transform:translateY(120px);display:none">ข้อมูลจำลอง</div>
+ <div class="foot" style="left:1150px;width:720px;bottom:40px;font-size:24px"><span class="badge">ข้อมูลจำลอง</span> ภาพจากแอปจริงที่รันบนข้อมูลจำลอง</div>
+ <div class="cnt">2 / 8</div>
+</section>
+
+<!-- 3 ARCHITECTURE -->
+<section class="slide" data-n="3">
+ <div class="bg"></div>
+ <div class="kicker">3 · สถาปัตยกรรม</div>
+ <h2 class="t">AI คุมสองปลาย ตรรกะที่ตรวจได้อยู่ตรงกลาง</h2>
+ <div class="panel step tilt" style="left:60px;top:230px"><img class="ic" src="assets/i54.png" alt=""><h3>1 · Input</h3>คำขอภาษาไทย หรือภาพถนน (jpg/png/webp ≤ 5 MB)</div>
+ <div class="panel step teal tilt" style="left:370px;top:230px"><img class="ic" src="assets/i62.png" alt=""><h3>2 · AI ขาเข้า</h3>Claude Haiku 4.5 แปลงคำขอ · Sonnet 4.5 อ่านภาพ เป็น JSON</div>
+ <div class="panel step tilt" style="left:680px;top:230px"><img class="ic" src="assets/i58.png" alt=""><h3>3 · ตรวจ</h3>schema + ประตู confidence · ตรวจเวลาเปิด เวลาเดิน</div>
+ <div class="panel step tilt" style="left:990px;top:230px"><img class="ic" src="assets/i60.png" alt=""><h3>4 · คำนวณ</h3>มุมดวงอาทิตย์ → ร่มเงา แสง กิจกรรม → Dijkstra</div>
+ <div class="panel step teal tilt" style="left:1300px;top:230px"><img class="ic" src="assets/i56.png" alt=""><h3>5 · AI ขาออก</h3>Haiku 4.5 อธิบายจากตัวเลขที่ router คำนวณแล้ว</div>
+ <div class="panel step tilt" style="left:1610px;top:230px;width:250px"><img class="ic" src="assets/i30.png" alt=""><h3>6 · Output</h3>แผนที่ เส้นทาง คะแนน คำอธิบายไทย ป้ายแหล่งที่มา</div>
+ <div class="panel" style="left:60px;top:690px;width:1800px;height:150px;font-size:27px;padding:22px 34px">
+  <b>Amazon Bedrock</b> (Claude Haiku 4.5 ข้อความ · Claude Sonnet 4.5 ภาพ ตั้งค่าได้ด้วย COMFORT_TEXT_MODEL / COMFORT_VISION_MODEL) · โค้ด: llm.py · vision.py · tour.py · sunshade.py · scoring.py · router.py · assistant.py<br>
+  เราจงใจ<b>ไม่ใช้ AI</b>กับร่มเงาและ Dijkstra เพราะเรขาคณิตแม่นกว่าและตรวจสอบได้
+ </div>
+ <div class="panel" style="left:60px;top:860px;width:1800px;height:130px;background:#FFF1CC;font-size:26px;padding:20px 34px">ถ้าไม่มี credential ระบบถอยไปใช้ template และ fixture แล้วบอกบนจอตามจริง (<b>โหมดสำรอง ไม่ได้เรียก AI</b>) ข้อมูลทุกหน้าจอเป็น <span class="badge">ข้อมูลจำลอง</span></div>
+ <div class="cnt">3 / 8</div>
+</section>
+
+<!-- 4 AI -->
+<section class="slide" data-n="4">
+ <div class="bg"></div>
+ <div class="kicker">4 · AI เป็นแกนหลัก</div>
+ <h2 class="t">AI ก่อน ระหว่าง และหลังการคำนวณ</h2>
+ <div class="panel tilt" style="left:60px;top:200px;width:590px;height:470px;font-size:29px">
+  <h3>ก่อน · Pre-processing</h3>
+  <b>คำขอไทย / ภาพ → ข้อมูลมีโครงสร้าง</b>
+  <ul><li>LLM แปลงคำขอเป็น ต้นทาง ปลายทาง เวลา โดยเลือกได้เฉพาะ POI ที่มีจริง</li><li>ภาพถนน → Vision → JSON (แสง สิ่งกีดขวาง ขั้นบันได) ผ่านประตู confidence 0.35</li></ul>
+ </div>
+ <div class="panel tilt" style="left:665px;top:200px;width:590px;height:470px;font-size:29px">
+  <h3>ระหว่าง · Orchestration</h3>
+  <b>ผลของ AI เปลี่ยนการคำนวณจริง</b>
+  <ul><li>AI เสนอแผนทีละจุด ระบบตรวจเวลาเปิด เวลาเดิน แล้วแก้ที่ AI พลาด</li><li>ภาพที่ผ่านประตูทับคะแนน segment แล้วคำนวณเส้นใหม่ รวมเส้นทางเรียบ</li><li>ผู้ใช้กด “ไปแล้วปิด” → จัดแผนใหม่</li></ul>
+ </div>
+ <div class="panel tilt" style="left:1270px;top:200px;width:590px;height:470px;font-size:29px">
+  <h3>หลัง · Post-processing</h3>
+  <b>อธิบายจากตัวเลข ไม่ให้โมเดลคิดเลขเอง</b>
+  <ul><li>ส่งข้อเท็จจริง 11 ฟิลด์ที่ router คำนวณแล้วให้โมเดล</li><li>ตรวจผลก่อนแสดง</li><li>ไม่ผ่านการตรวจ ไม่แสดงเป็นของ AI</li></ul>
+ </div>
+ <img class="d" style="left:1690px;top:20px;width:170px;--k:22" src="assets/i62.png" alt="">
+ <div class="panel teal" style="left:60px;top:700px;width:640px;height:290px;font-size:26px">
+  <h3>ทำไมต้องใช้ AI · กฎเขียนแทนไม่ได้</h3>
+  <ul><li>คำขอไทยพูดเป็นอิสระ ไม่ใช่ฟอร์ม ต้องเข้าใจความหมาย</li><li>สภาพตรอกจริง (มืด มีของกีดขวาง) ไม่อยู่ใน OpenStreetMap มีแต่ในภาพ</li></ul>
+ </div>
+ <img style="position:absolute;left:720px;top:710px;width:420px;border-radius:12px;box-shadow:0 14px 28px rgba(14,70,80,.3)" src="assets/shots/app_tour_d.jpg" alt="หน้าจอจริงจาก /app บน main: โหมดท่องเที่ยว ร้านเปิด-ปิด ป้ายข้อมูลจำลอง">
+ <div class="panel" style="left:1160px;top:700px;width:700px;height:290px;background:#FFF1CC;font-size:27px">
+  <h3 style="color:var(--amberink)">สถานะตามจริง</h3>
+  ยังไม่ได้ทดสอบ AI จริงกับภาพถ่ายจริง (ยังไม่มี AWS credential) ตัวอย่างขั้นบันไดในเดโมเป็นไฟล์สำรอง ติดป้ายจำลอง ไม่ใช่ผลของ AI
+ </div>
+ <div class="cnt">4 / 8</div>
+</section>
+
+<!-- 5 INCLUSIVE -->
+<section class="slide" data-n="5">
+ <div class="bg"></div>
+ <div class="kicker">5 · Inclusive design</div>
+ <h2 class="t">ออกแบบเพื่อทุกคน ไม่ใช่แค่คนที่เดินคล่อง</h2>
+ <div class="panel tilt" style="left:60px;top:200px;width:590px;height:300px;font-size:28px;padding-right:210px"><img class="d flat" style="right:10px;top:50px;width:190px;--k:10" src="assets/i84.png" alt=""><h3>สายตาเลือนราง · สูงวัย</h3>ตัวอักษรขยายถึง 200% · โหมดคอนทราสต์สูง</div>
+ <div class="panel tilt" style="left:665px;top:200px;width:590px;height:300px;font-size:28px;padding-right:190px"><img class="d flat" style="right:10px;top:50px;width:170px;--k:10" src="assets/i86.png" alt=""><h3>ตาบอด · ใช้ screen reader</h3>เส้นทางเป็นข้อความทีละขั้น · ใช้คีย์บอร์ดได้ · อ่านออกเสียงไทย</div>
+ <div class="panel tilt" style="left:1270px;top:200px;width:590px;height:300px;font-size:28px"><h3>ตาบอดสี</h3>แยกเส้นด้วยสีอย่างเดียวไม่ได้ จึงให้แต่ละเส้นมีลายและป้ายชื่อ ไม่พึ่งสี</div>
+ <div class="panel tilt" style="left:60px;top:520px;width:590px;height:300px;font-size:28px;padding-right:210px"><img class="d flat" style="right:6px;top:40px;width:190px;--k:10" src="assets/i94.png" alt=""><h3>รถเข็น · ไม้เท้า · รถเข็นเด็ก</h3>โปรไฟล์ทางเรียบ หลีกเลี่ยงช่วงที่ข้อมูลระบุว่ามีขั้นบันได ถ้าไม่มีทางเลือก บอกว่าช่วงไหนติด</div>
+ <div class="panel tilt" style="left:665px;top:520px;width:590px;height:300px;font-size:28px"><h3>ผู้สูงอายุ · ร้อนง่าย</h3>ความเร็ว 0.8 ม./วินาที ให้น้ำหนักร่มเงามากขึ้น แสดงจุดพัก</div>
+ <div class="panel tilt" style="left:1270px;top:520px;width:590px;height:300px;font-size:28px"><h3>เด็ก · ใช้เทคโนโลยีน้อย</h3>โหมดง่าย · พูดสั่งงานได้ · ประโยคสั้น</div>
+ <div class="panel" style="left:60px;top:845px;width:900px;height:150px;font-size:24px;padding:16px 28px"><b>ทำไมเลือกกลุ่มนี้:</b> คนเดินช้าหรืออ่านแผนที่ไม่ได้ ได้รับผลจากความร้อน ตรอกมืด ทางเท้าไม่เรียบมากที่สุด</div>
+ <div class="panel" style="left:980px;top:845px;width:880px;height:150px;font-size:23px;padding:14px 26px;background:#FFF1CC"><b>เรายังไม่ได้ทำ:</b> ยังไม่ได้ทดสอบกับผู้ใช้จริงและโปรแกรมอ่านจอจริง ข้อมูลขั้นบันได ผิวทาง จุดพักเป็น <b>ข้อมูลจำลอง</b> จึงไม่อ้างว่าเส้นไหนเหมาะกับรถเข็น</div>
+ <div class="cnt">5 / 8</div>
+</section>
+
+<!-- 6 BUSINESS -->
+<section class="slide" data-n="6">
+ <div class="bg"></div>
+ <div class="kicker">6 · Business use case · ผู้ใช้หลัก (persona)</div>
+ <h2 class="t">ไม่ใช่ “ทุกคน” แต่คือ 4 กลุ่มนี้</h2>
+ <div class="panel tilt" style="left:60px;top:200px;width:440px;height:440px;font-size:27px"><img class="pimg" src="assets/i84.png" alt=""><h3>1 · ผู้โดยสาร MRT สูงวัย</h3><div>ต้องเดินต่อไปตลาดหรือวัด ต้องการทางที่ร่มและทางเท้าไม่ไกล</div></div>
+ <div class="panel tilt" style="left:515px;top:200px;width:440px;height:440px;font-size:27px"><img class="pimg" src="assets/i120.png" alt=""><h3>2 · คนทำงานย่านเก่า</h3><div>เดินกลับรถไฟฟ้าตอนค่ำ ต้องการตรอกที่สว่างและมีร้านเปิด</div></div>
+ <div class="panel tilt" style="left:970px;top:200px;width:440px;height:440px;font-size:27px"><img class="pimg" src="assets/i118.png" alt=""><h3>3 · นักท่องเที่ยว</h3><div>รวมผู้ใช้รถเข็น ไม้เท้า รถเข็นเด็ก เด็ก ต้องการแผนที่ไปถึงตอนร้านเปิด</div></div>
+ <div class="panel tilt" style="left:1425px;top:200px;width:435px;height:440px;font-size:27px"><img class="pimg" src="assets/i119.png" alt=""><h3>4 · ร้านเล็กในย่าน</h3><div>ได้ถูกเห็นตอนที่เปิด และคนแวะตรงเวลา</div></div>
+ <div style="position:absolute;left:60px;top:660px;width:1100px;font-size:24px;font-weight:700">กลุ่มเป้าหมายนี้ทีมเสนอเอง รอทีมยืนยัน</div>
+ <div class="panel teal" style="left:60px;top:740px;width:1100px;height:250px;font-size:25px">
+  <h3>ช่องทางหลัก · Sponsored Stop</h3>
+  คาเฟ่ ร้านอาหาร แกลเลอรีได้รับการแนะนำตอนร้านเปิดและผู้ใช้เดินผ่าน ผู้ใช้เห็นต้นทุนเสมอ: “แวะร้านนี้เพิ่มเวลาเดิน 5 นาที และคะแนนความสบายใกล้เคียงเดิม”
+ </div>
+ <div class="panel tilt" style="left:1190px;top:660px;width:670px;height:330px;font-size:25px;padding:20px 30px">
+  <h3>สี่เพดานที่เขียนไว้ในโค้ด</h3>
+  <ul><li>เพิ่มเวลาไม่เกิน 6 นาที</li><li>Comfort ลดไม่เกิน 8 แต้ม</li><li>ต้องมี consent จากร้าน</li><li>ไม่เกิน 3 ร้านต่อเส้นทาง</li></ul>
+  <div class="small" style="font-size:22px">วันนี้ consent ยังไม่ได้ขอ ระบบจึงปิดป้าย Sponsored</div>
+ </div>
+ <div class="cnt">6 / 8</div>
+</section>
+
+<!-- 7 ROADMAP -->
+<section class="slide" data-n="7">
+ <div class="bg"></div>
+ <img class="d" style="right:60px;top:60px;width:240px;--k:14" src="assets/i77.png" alt="" hidden>
+ <div class="kicker">7 · ขั้นต่อไป</div>
+ <h2 class="t">จาก pilot 4 ย่าน สู่ความร่วมมือที่ขยายได้</h2>
+ <div class="panel tilt" style="left:60px;top:220px;width:590px;height:560px;font-size:25px"><span class="pill">ขั้น 1</span><h3 style="margin-top:10px">แปลงข้อมูลจำลองเป็นจริง</h3><ul><li>พิกัดจริงจาก OSM</li><li>สำรอง 48 segment · ถ่ายภาพที่ขาด 12 จุด</li><li>ขอ consent ร้าน</li><li>เวลาเปิดร้านจริง</li><li>ทดสอบกับผู้ใช้ 5 คน</li><li>ทดสอบ Tour Planner กับ AI จริง</li></ul></div>
+ <div class="panel tilt" style="left:665px;top:220px;width:590px;height:560px;font-size:25px"><span class="pill">ขั้น 2</span><h3 style="margin-top:10px">พันธมิตร</h3><ul><li>ร้านค้าและสมาคมในย่านเยาวราช–ตลาดน้อย</li><li>ผู้ให้บริการรถไฟฟ้า เพื่อใช้เป็นเส้นทางช่วงสุดท้าย</li></ul></div>
+ <div class="panel tilt" style="left:1270px;top:220px;width:590px;height:560px;font-size:25px"><span class="pill">ขั้น 3</span><h3 style="margin-top:10px">ขยายไปย่านถัดไป</h3>ร่มเงาคำนวณจาก OSM ได้ทั่วกรุงเทพฯ ส่วนที่ต้องเก็บเพิ่มคือแสงสว่างและกิจกรรมกลางคืน ผ่านภาพและ checkpoint ของคนที่เดินอยู่แล้ว<p class="small" style="margin-top:12px">Event Engine และ SME Location Intelligence ยังไม่ได้ทำ</p></div>
+ <div class="panel teal" style="left:60px;top:810px;width:1800px;height:150px;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center">กลางวันพาไปทางร่ม กลางคืนพาไปทางที่มีชีวิต · ไม่ระบุตัวเลขรายได้หรือจำนวนผู้ใช้ เพราะยังไม่มีข้อมูลจริง</div>
+ <div class="cnt">7 / 8</div>
+</section>
+
+<!-- 8 DEMO -->
+<section class="slide" data-n="8">
+ <div class="bg"></div>
+ <div class="kicker">8 · Demo flow และความซื่อสัตย์ของข้อมูล</div>
+ <h2 class="t" style="font-size:56px">เลื่อนเวลา เส้นทางเปลี่ยนเอง</h2>
+ <div class="panel" style="left:60px;top:190px;width:1100px;height:290px;font-size:25px;padding:10px 28px">
+  <table><tr><th>เวลา</th><th>ดวงอาทิตย์</th><th>เส้นที่ระบบเลือก</th><th>นาที</th></tr>
+  <tr><td>08:00</td><td>20° ตะวันออก</td><td>อิสรานุภาพ → สำเพ็ง</td><td>18.6</td></tr>
+  <tr><td>14:00</td><td>45° ตะวันตกเฉียงใต้</td><td>เจริญพาณิชย์ → ทรงวาด</td><td>17.9</td></tr>
+  <tr><td>16:00</td><td>23° อาคารบังทั้งย่าน</td><td>ทรงสวัสดิ์ → ทรงวาด</td><td>17.1</td></tr>
+  <tr><td>19:00</td><td>ลับขอบฟ้า</td><td>ผดุงด้าว → เยาวราช</td><td>17.6</td></tr></table>
+ </div>
+ <div class="panel" style="left:60px;top:495px;width:1100px;height:160px;font-size:25px;padding:12px 28px"><b>Flow 2:50 นาที</b><br>เลื่อนเวลา → การ์ดเส้นทาง เลือกเอง → ทางเรียบ → ภาพตัวอย่างพบขั้นบันได เส้นเปลี่ยน → AI Tour Planner (ร้านปิดถูกตัด) → ภาพ 20:00 reroute (65 → 71)</div>
+ <div class="panel" style="left:60px;top:670px;width:1100px;height:330px;font-size:24px;padding:8px 26px">
+  <table style="font-size:24px"><tr><th style="width:190px">ป้าย</th><th>ความหมาย</th></tr>
+  <tr><td><b>จริง</b> (คำนวณ)</td><td>สูตรดวงอาทิตย์ · Dijkstra · schema gate</td></tr>
+  <tr><td><b>open_data</b></td><td>ข้อมูลเปิด กทม. เป็นหลักฐาน ยังไม่ป้อนเข้า router</td></tr>
+  <tr><td><b>AI จริง</b></td><td>เฉพาะเมื่อป้ายบนจอเขียน ยังไม่ได้ทดสอบกับภาพจริง</td></tr>
+  <tr><td><b>โหมดสำรอง</b></td><td>fixture หรือ template ไม่ได้เรียก AI</td></tr>
+  <tr><td><b>mock</b></td><td>คะแนน 48/48 segment · ขั้นบันได · เวลาเปิดร้าน · พิกัด</td></tr></table>
+ </div>
+ <div class="phone" style="left:1180px;top:200px;width:340px;padding:12px;border-radius:40px;--k:0"><img src="assets/shots/app_report_m.jpg" alt="หน้าจอจริงจาก /app บน main: ผลอ่านภาพ ป้าย ไฟล์สำรอง (fixture) ไม่ได้อ่านจากภาพของคุณ และ ตัวอย่างจำลอง" style="border-radius:28px"></div>
+ <div class="phone" style="left:1540px;top:200px;width:340px;padding:12px;border-radius:40px;--k:0"><img src="assets/shots/app_tour_m.jpg" alt="หน้าจอจริงจาก /app บน main: โหมดท่องเที่ยว เลือกผู้เดิน (วีลแชร์ ผู้สูงอายุ)" style="border-radius:28px"></div>
+ <div class="foot" style="left:1250px;width:620px;bottom:26px;font-size:23px"><span class="badge">โหมดสำรอง · ข้อมูลจำลอง</span> ตัวเลขมาจากการรันจริงบนข้อมูลจำลอง</div>
+ <div class="cnt" style="display:none">8 / 8</div>
+</section>
+
+<!-- 9 THANKS -->
+<section class="slide" data-n="9">
+ <div class="bg"></div>
+ <img class="d" style="left:90px;bottom:90px;width:800px;border-radius:30px;--k:8" src="assets/s131.jpg" alt="ย่านเมืองเก่าตอนกลางวัน">
+ <img class="d" style="right:90px;bottom:90px;width:800px;border-radius:30px;--k:8" src="assets/s133.jpg" alt="ย่านเมืองเก่าตอนค่ำ">
+ <img class="d" style="left:830px;bottom:300px;width:260px;--k:20" src="assets/i25.png" alt="" hidden>
+ <div class="panel" style="left:360px;top:70px;width:1200px;height:420px;text-align:center;padding:30px">
+  <h1 style="font-size:100px">ขอบคุณครับ</h1>
+  <div style="font-size:44px;font-weight:700;color:var(--org);margin:6px 0 14px">Bangkok Comfort Router · From Shade to Shine</div>
+  <div style="font-weight:700">ทีม พะโล้ PARO</div>
+  <div>GitHub: github.com/SakolpuckDataCube/Bangkok_Comfort</div>
+  <div class="small" style="margin-top:8px">ข้อมูลทั้งหมดเป็นข้อมูลจำลอง · ตรวจด้วย python3 tools/verify_demo_gates.py</div>
+ </div>
+</section>
+
+</div>
+<div class="zone l" id="zl"></div><div class="zone r" id="zr"></div>
+<div id="notes"></div>
+<div id="hud">← → / Space เปลี่ยนสไลด์ · F เต็มจอ · N โน้ตผู้พูด · <span id="ctr"></span></div>
+<script>
+var NOTES=[
+"เปิดด้วยประโยค From Shade to Shine แล้วเข้าปัญหาทันที ไม่ต้องแนะนำตัวยาว ชี้ป้าย ข้อมูลจำลอง ว่าตั้งใจใส่ไว้ให้เห็นก่อนถูกถาม (ประมาณ 20 วินาที)",
+"เริ่มที่การเดินทาง แล้วเติมมุมท่องเที่ยว พูดข้อมูลเปิด กทม. ตรงตามที่มา: 271,332 ครั้งเป็นจำนวนที่ตรวจจับ ไม่ใช่จำนวนคน ไม่ใช่ทั้งเมือง ไม่ได้วัดความร้อน ชี้การ์ดสุดท้าย: คนไม่เดินแล้วเรียกรถ ซึ่งเพิ่มรถบนถนน ถ้ายังไม่มีตัวเลขความร้อนจริง ห้ามเดาตัวเลข (ประมาณ 50 วินาที)",
+"ประโยคสำคัญ: เราไม่ได้ให้คนกรอกคะแนนร่มเงา เราคำนวณจากมุมดวงอาทิตย์ จึงขยายทั้งกรุงเทพฯ ได้ด้วยข้อมูลที่มีอยู่ แล้วบอกว่า AI Tour Planner ตรวจซ้ำด้วยระบบ ผู้ใช้เลือกเส้นเอง (ประมาณ 50 วินาที)",
+"ชี้ว่า AI อยู่ปลายสองด้าน ตรงกลางเป็นตรรกะที่ตรวจสอบได้ ชื่อโมเดลต้องตรงกับที่ deploy จริง บอกตรง ๆ ว่าไม่มี credential จึงถอยไปโหมดสำรองและบอกบนจอ (ประมาณ 50 วินาที)",
+"พูดสามขั้น ก่อน ระหว่าง หลัง แล้วบอกว่าทำไมต้อง AI ก่อนบอกว่าเราเลือกไม่ใช้ AI ตรงไหน ย้ำสถานะตามจริง: ยังไม่ได้ทดสอบ AI จริงกับภาพจริง (ประมาณ 60 วินาที)",
+"พูดว่าออกแบบเพื่อใคร ชี้ทางเรียบและผู้สูงอายุ พูดเฉพาะ รายงานว่าไม่มีขั้นบันได (ข้อมูลจำลอง) ห้ามพูดว่าเข้าถึงได้ทั้งหมดหรือเหมาะกับรถเข็น บอกว่ายังไม่ได้ทดสอบกับผู้ใช้จริง (ประมาณ 50 วินาที)",
+"พูด 4 กลุ่ม ไม่ใช่ทุกคน ประโยคปิด: จริยธรรมกับธุรกิจไม่ขัดกัน เพราะ policy engine ปฏิเสธโฆษณาแย่ ๆ ถ้าถูกถามราคา ตอบว่ายังไม่ตั้งราคาจากการเดา จะวัดจาก pilot (ประมาณ 50 วินาที)",
+"พูดให้ชัดว่าขั้น 2 และ 3 ยังไม่ได้ทำ ใส่ชื่อพันธมิตรจริงเท่านั้น ไม่ระบุตัวเลขรายได้ (ประมาณ 30 วินาที)",
+"สไลด์นี้อยู่บนจอตอนลากสไลเดอร์ ชี้แถว 16:00 ว่าระบบพบเองว่าตอนเย็นร่มเงาเลิกเป็นตัวแยก แล้วบอกตรง ๆ ว่าป้ายบนจอบอกว่าส่วนไหนเรียก AI จริงหรือโหมดสำรอง สลับไปเดโมสด (ประมาณ 2:50 รวมเดโม)",
+"ขอบคุณ ใส่ลิงก์เดโมและชื่อทีมก่อนส่ง สไลด์ปิดไม่นับเป็นสไลด์เนื้อหา"];
+var S=[].slice.call(document.querySelectorAll('.slide')),cur=0,st=document.getElementById('stage'),notes=document.getElementById('notes');
+var PRINT=/[?&]print/.test(location.search);
+function fit(){if(PRINT)return;var s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+s+')';st.style.marginLeft=(-960*s)+'px';st.style.marginTop=(-540*s)+'px';st.style.left='50%';st.style.top='50%'}
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach(function(e,i){e.classList.toggle('on',i===cur)});notes.textContent='โน้ต '+(cur+1)+'/'+S.length+': '+NOTES[cur];document.getElementById('ctr').textContent=(cur+1)+' / '+S.length;if(!PRINT)history.replaceState(null,'','#'+(cur+1))}
+addEventListener('resize',fit);
+addEventListener('keydown',function(e){var k=e.key;
+ if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();go(cur+1)}
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(cur-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
+ else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+ else if(k==='n'||k==='N')notes.classList.toggle('show');});
+document.getElementById('zl').onclick=function(){go(cur-1)};document.getElementById('zr').onclick=function(){go(cur+1)};
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm&&!PRINT){addEventListener('mousemove',function(e){st.style.setProperty('--px',((e.clientX/innerWidth)-.5).toFixed(3));st.style.setProperty('--py',((e.clientY/innerHeight)-.5).toFixed(3))});
+ document.querySelectorAll('.tilt').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--rx',(((e.clientX-r.left)/r.width-.5)*6).toFixed(2));c.style.setProperty('--ry',(-((e.clientY-r.top)/r.height-.5)*6).toFixed(2))});c.addEventListener('mouseleave',function(){c.style.setProperty('--rx',0);c.style.setProperty('--ry',0)})})}
+if(PRINT){document.body.classList.add('print');S.forEach(function(e){e.classList.add('on')})}else{fit();go((parseInt(location.hash.slice(1))||1)-1)}
+if(/[?&]hide/.test(location.search))document.body.classList.add('hide-ui');
+if(/[?&]notes/.test(location.search))notes.classList.add('show');
+</script>
+</body>
+</html>
