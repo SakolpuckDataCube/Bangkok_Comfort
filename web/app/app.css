@@ -325,8 +325,9 @@ details.more[open] summary::after{content:"–"}
 body.walking .sheet,body.walking .sunpill,body.walking .mapnote{display:none}
 #walkhud{position:fixed;z-index:12;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));border-radius:22px;padding:16px 18px}
 #walkhud .wtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-#walkhud .wbar{height:6px;border-radius:3px;background:var(--sunk);margin-top:10px;overflow:hidden}
+#walkhud .wbar{position:relative;height:6px;border-radius:3px;background:var(--sunk);margin-top:10px;overflow:hidden}
 #walkhud .wbar i{display:block;height:100%;width:0;background:var(--accent)}
+#walkhud .wbar b{position:absolute;top:0;width:3px;height:100%;margin-left:-1.5px;background:var(--ink);opacity:.55}
 #walkhud .wctl{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 #walkhud .wctl label{display:flex;align-items:center;gap:6px;margin-left:auto}
 #walkhud select.input.sm{width:auto;padding:6px 10px}

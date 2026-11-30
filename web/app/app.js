@@ -52,7 +52,7 @@ function routesFor(h, start = S.start, goal = S.goal){
   const q = `hour=${h}&start=${encodeURIComponent(start)}&goal=${encodeURIComponent(goal)}` + (sp ? `&speed=${sp}` : "");
   return cached(`r|${q}`, async () => slimRoutes(await api.get("/api/routes?" + q)));
 }
-const placesFor = h => cached(`p|${h}`, async () => (await api.get(`/api/places?hour=${h}`)).places);
+const placesFor = (h, wd = null) => cached(`p|${h}|${wd}`, async () => (await api.get(`/api/places?hour=${h}` + (wd == null ? "" : `&weekday=${wd}`))).places);
 function slimTour(t){
   const it = t.itinerary || {};
   return Object.assign({}, t, {start: it.start, stops: it.stops || [], end_time: it.end_time, total_min: it.total_min,
@@ -120,7 +120,7 @@ const ROLES = {
 const S = {
   user: store.get("user", null),
   hour: 14, start: "N01", goal: "N21", startPoi: null, goalPoi: null, profile: "auto", ask: null,
-  tour: {hour: 14, start: "P01", duration: 120, need: "none", interest: "all", replan: null},
+  tour: {hour: 14, start: "P01", duration: 120, needs: [], ints: [], weekday: null, replan: null},
   report: {last: null, file: null, edge: "E-TNA-01", period: "night"},
   prefs: Object.assign({fs: 16, hc: false, speed: "normal", voice: false}, store.get("prefs", {})),
   consent: store.get("consent", "not_requested"),
@@ -565,22 +565,52 @@ function walkAt(d){
   const t = cum[i] === cum[i - 1] ? 0 : (d - cum[i - 1]) / (cum[i] - cum[i - 1]), a = pts[i - 1], b = pts[i];
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 }
+/* plan = {legs: [{nodes, edge_ids, stop?: {order, name, arrive, depart, lngLat}}], speed (ม./วินาที),
+           rough/rest: Set ของ edge_id, goal: {lngLat, icon, label}, back: ฟังก์ชันตอนออก}
+   หน้าเส้นทาง = 1 ช่วง ไม่มีจุดแวะ · หน้าทริป = 1 ช่วงต่อจุดแวะ หยุดเองเมื่อถึงแต่ละจุด */
+const edgeRough = id => { const a = (EDGE[id] || {}).access || {}; return !!(a.has_steps || a.permanent_obstruction || a.no_sidewalk || a.surface_condition === "poor"); };
+const edgeRest = id => !!((EDGE[id] || {}).access || {}).rest_point;
 function startWalk(r){
   if (!r || r.status === "blocked" || !r.edge_ids.length) return toast("เส้นนี้เดินไม่ได้ เลือกเส้นอื่นก่อน");
+  const end = r.nodes.at(-1);
+  walkPlan({legs: [{nodes: r.nodes, edge_ids: r.edge_ids}], speed: r.length_m / Math.max(r.duration_min * 60, 1),
+    rough: new Set(r.rough), rest: new Set(r.rest_points.edge_ids),
+    goal: {lngLat: ll(end), icon: NODE[end].transit ? "train" : "cup", label: shortName(nodeName(end))[0]},
+    back: () => { if (S.page === "route"){ MAP.fitKey = ""; renderRoute(); const b = $("#goBtn"); if (b) b.focus(); } }});
+}
+async function startTourWalk(){
+  const {t} = await tourNow();
+  const legs = t.stops.filter(s => s.leg && (s.leg.edge_ids || []).length).map(s => ({nodes: s.leg.nodes, edge_ids: s.leg.edge_ids,
+    stop: {order: s.order, name: s.name_th, arrive: s.arrive, depart: s.depart, lngLat: [s.lon, s.lat]}}));
+  if (!legs.length) return toast("ทริปนี้ยังไม่มีช่วงที่ต้องเดิน เลือกเวลาหรือจุดเริ่มใหม่");
+  const ids = legs.flatMap(l => l.edge_ids), last = t.stops.at(-1);
+  walkPlan({legs, speed: (t.constraints && t.constraints.speed_mps) || 1.15,
+    rough: new Set(ids.filter(edgeRough)), rest: new Set(ids.filter(edgeRest)),
+    goal: {lngLat: [last.lon, last.lat], icon: CAT_IC[(POI[last.poi_id] || {}).category] || "pin", label: last.name_th},
+    back: () => { if (S.page === "tour"){ MAP.fitKey = ""; renderTour(); const b = $("#startTour"); if (b) b.focus(); } }});
+}
+function walkPlan(plan){
   if (!MAP.ready) return toast("แผนที่ยังโหลดไม่เสร็จ");
   stopWalk(false);
-  const rough = new Set(r.rough), rest = new Set(r.rest_points.edge_ids), pts = [], segs = [];
-  r.edge_ids.forEach((id, i) => { const g = edgeCoords(id, r.nodes[i]); segs.push({id, from: pts.length ? pts.length - 1 : 0, street: EDGE[id].street_th,
-    rough: rough.has(id), steps: !!(EDGE[id].access || {}).has_steps, rest: rest.has(id), to: r.nodes[i + 1]}); pts.push(...(pts.length ? g.slice(1) : g)); });
+  const pts = [], segs = [], stops = [];
+  plan.legs.forEach(leg => {
+    leg.edge_ids.forEach((id, i) => { const g = edgeCoords(id, leg.nodes[i]);
+      segs.push({id, from: pts.length ? pts.length - 1 : 0, street: EDGE[id].street_th, rough: plan.rough.has(id),
+        steps: !!(EDGE[id].access || {}).has_steps, rest: plan.rest.has(id)});
+      pts.push(...(pts.length ? g.slice(1) : g)); });
+    if (leg.stop) stops.push(Object.assign({pt: pts.length - 1}, leg.stop));
+  });
   const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + hav(pts[i - 1], pts[i]));
-  segs.forEach(s => { s.d0 = cum[s.from]; }); segs.forEach((s, i) => { s.d1 = i + 1 < segs.length ? segs[i + 1].d0 : cum.at(-1); });
-  Object.assign(WALK, {on: true, r, pts, cum, segs, total: cum.at(-1), d: 0, seg: -1, bearing: null, playing: !reduceMotion(), last: 0,
-    speed: r.length_m / Math.max(r.duration_min * 60, 1)});   // ความเร็วเดินจริงของเส้นนี้ (ม./วินาที) ตามโปรไฟล์ผู้ใช้
+  segs.forEach(sg => { sg.d0 = cum[sg.from]; }); segs.forEach((sg, i) => { sg.d1 = i + 1 < segs.length ? segs[i + 1].d0 : cum.at(-1); });
+  stops.forEach(st => { st.d = cum[st.pt]; });
+  Object.assign(WALK, {on: true, plan, pts, cum, segs, stops, total: cum.at(-1), d: 0, seg: -1, bearing: null, playing: !reduceMotion(),
+    last: 0, speed: plan.speed, at: null, said: false});
   document.body.classList.add("walking"); MAP.stopSpin(); MAP.m.setMaxPitch(85); MAP.m.setPadding({left: 0, right: 0, top: 0, bottom: 0});
-  const hud = document.createElement("div"); hud.id = "walkhud"; hud.className = "lift-2"; hud.setAttribute("role", "region"); hud.setAttribute("aria-label", "เดินดูเส้นทาง");
-  hud.innerHTML = `<div class="wtop"><div><p class="eyebrow" style="margin:0">กำลังเดินบน</p><h2 class="h2" id="wStreet" aria-live="polite"></h2></div>
+  const hud = document.createElement("div"); hud.id = "walkhud"; hud.className = "lift-2"; hud.setAttribute("role", "region");
+  hud.setAttribute("aria-label", stops.length ? "เดินตามทริป" : "เดินดูเส้นทาง");
+  hud.innerHTML = `<div class="wtop"><div><p class="eyebrow" style="margin:0" id="wEyebrow">กำลังเดินบน</p><h2 class="h2" id="wStreet" aria-live="polite"></h2></div>
       <button class="iconbtn" id="wExit" aria-label="ออกจากโหมดเดิน (Esc)">✕</button></div>
-    <div class="wbar" aria-hidden="true"><i id="wFill"></i></div>
+    <div class="wbar" aria-hidden="true"><i id="wFill"></i>${stops.map(st => `<b style="left:${(100 * st.d / Math.max(cum.at(-1), 1)).toFixed(1)}%"></b>`).join("")}</div>
     <p class="num small" id="wMeta" style="margin:6px 0 0"></p><div id="wNote" aria-live="polite"></div>
     <div class="wctl">
       <button class="btn sm" id="wPrev" aria-label="ช่วงก่อนหน้า">⏮</button>
@@ -588,15 +618,16 @@ function startWalk(r){
       <button class="btn sm" id="wNext" aria-label="ช่วงถัดไป">⏭</button>
       <label class="small muted">ความเร็ว <select class="input sm" id="wMult">${[1, 5, 10, 30].map(m => `<option value="${m}" ${m === WALK.mult ? "selected" : ""}>×${m}</option>`).join("")}</select></label>
     </div>
-    <p class="small muted" style="margin:8px 0 0">มุมมอง 3 มิติจากแผนที่ OpenStreetMap ไม่ใช่ภาพถ่ายถนนจริง · คะแนนแต่ละช่วงเป็นข้อมูลจำลอง</p>`;
+    <p class="small muted" style="margin:8px 0 0">มุมมอง 3 มิติจากแผนที่ OpenStreetMap ไม่ใช่ภาพถ่ายถนนจริง · คะแนนแต่ละช่วงเป็นข้อมูลจำลอง${stops.length ? " · เวลาเปิดร้านจำลอง" : ""}</p>`;
   document.body.appendChild(hud);
-  MAP.set("net", []); MAP.set("alt", []); MAP.set("hl", r.rough.map(edgeLine)); MAP.set("route", [line(pts)]);
+  MAP.set("net", []); MAP.set("alt", []); MAP.set("hl", [...plan.rough].map(edgeLine)); MAP.set("route", [line(pts)]);
   MAP.markers.forEach(mk => mk.remove()); MAP.markers = [];
   const el = document.createElement("div"); el.className = "walker"; el.setAttribute("aria-hidden", "true");
   WALK.mk = new maplibregl.Marker({element: el}).setLngLat(pts[0]).addTo(MAP.m);
-  MAP.marker(pts.at(-1), `<div class="puck">${ic(NODE[r.nodes.at(-1)].transit ? "train" : "cup")}</div><div class="lab">${esc(shortName(nodeName(r.nodes.at(-1)))[0])}</div>`, "goal");
+  for (const st of stops) MAP.marker(st.lngLat, `<div class="puck num">${st.order}</div><div class="lab">${esc(st.name)}</div>`, "stop");
+  if (!stops.length) MAP.marker(plan.goal.lngLat, `<div class="puck">${ic(plan.goal.icon)}</div><div class="lab">${esc(plan.goal.label)}</div>`, "goal");
   $("#wExit").onclick = () => stopWalk(true);
-  $("#wPlay").onclick = () => { if (WALK.d >= WALK.total) WALK.d = 0; WALK.playing = !WALK.playing; WALK.last = 0; walkFrame(); loopWalk(); };
+  $("#wPlay").onclick = () => { if (WALK.d >= WALK.total){ WALK.d = 0; WALK.at = null; } WALK.playing = !WALK.playing; if (WALK.playing) WALK.at = null; WALK.last = 0; walkFrame(); loopWalk(); };
   $("#wPrev").onclick = () => jumpSeg(-1); $("#wNext").onclick = () => jumpSeg(1);
   $("#wMult").onchange = e => { WALK.mult = +e.target.value; };
   addEventListener("keydown", walkKeys);
@@ -609,9 +640,9 @@ function walkKeys(e){
   else if (e.key === "ArrowRight") jumpSeg(1); else if (e.key === "ArrowLeft") jumpSeg(-1);
 }
 function jumpSeg(dir){
-  const i = Math.max(0, WALK.segs.findIndex(s => WALK.d < s.d1 - 0.5));
+  const i = Math.max(0, WALK.segs.findIndex(sg => WALK.d < sg.d1 - 0.5));
   const j = clamp((WALK.d - WALK.segs[i].d0 > 5 && dir < 0) ? i : i + dir, 0, WALK.segs.length - 1);
-  WALK.d = WALK.segs[j].d0 + 0.01; WALK.bearing = null; WALK.playing = false; walkFrame();
+  WALK.d = WALK.segs[j].d0 + 0.01; WALK.bearing = null; WALK.playing = false; WALK.at = null; walkFrame();
 }
 function loopWalk(){
   cancelAnimationFrame(WALK.raf);
@@ -619,7 +650,10 @@ function loopWalk(){
   const step = ts => {
     if (!WALK.on || !WALK.playing) return;
     const dt = WALK.last ? Math.min((ts - WALK.last) / 1000, .1) : 0; WALK.last = ts;
-    WALK.d += dt * WALK.speed * WALK.mult;
+    const prev = WALK.d; WALK.d += dt * WALK.speed * WALK.mult;
+    // ถึงจุดแวะของทริป: หยุดให้ดูก่อน กดเดินเพื่อไปต่อ
+    const st = WALK.stops.find(x => prev < x.d && WALK.d >= x.d && x.d < WALK.total - 0.5);
+    if (st){ WALK.d = st.d; WALK.playing = false; WALK.at = st; }
     if (WALK.d >= WALK.total){ WALK.d = WALK.total; WALK.playing = false; }
     walkFrame(); if (WALK.playing) WALK.raf = requestAnimationFrame(step);
   };
@@ -633,21 +667,32 @@ function walkFrame(){
   else { const diff = ((target - WALK.bearing + 540) % 360) - 180; WALK.bearing = (WALK.bearing + diff * (WALK.playing ? .12 : 1) + 360) % 360; }
   MAP.m.jumpTo({center: here, bearing: WALK.bearing, pitch: 80, zoom: 19.2});
   WALK.mk.setLngLat(here);
-  const i = Math.max(0, WALK.segs.findIndex(s => WALK.d < s.d1 - 0.01)), sg = WALK.segs[WALK.d >= WALK.total ? WALK.segs.length - 1 : i];
-  const left = WALK.total - WALK.d, done = WALK.d >= WALK.total;
-  $("#wFill").style.width = (100 * WALK.d / WALK.total).toFixed(1) + "%";
-  $("#wMeta").textContent = done ? `ถึงแล้ว · ${nodeName(WALK.r.nodes.at(-1))}` :
-    `เหลือ ${Math.round(left)} ม. · ประมาณ ${Math.max(1, Math.round(left / WALK.speed / 60))} นาที · ช่วง ${i + 1}/${WALK.segs.length}`;
-  $("#wPlay").textContent = WALK.playing ? "⏸ หยุด" : done ? "↺ เดินใหม่" : "▶ เดิน";
-  if (sg && WALK.seg !== WALK.segs.indexOf(sg)){
-    WALK.seg = WALK.segs.indexOf(sg);
-    $("#wStreet").textContent = sg.street;
-    const notes = [sg.steps ? "มีขั้นบันได" : "", sg.rough && !sg.steps ? "ทางขรุขระหรือมีของกีดขวาง" : "", sg.rest ? "มีจุดพัก" : ""].filter(Boolean);
-    $("#wNote").innerHTML = notes.length ? `<div class="callout ${sg.rough ? "warn" : ""}" style="margin-top:8px"><b>${ic(sg.rough ? "warn" : "walk")} ${esc(notes.join(" · "))}</b></div>` : "";
-    if (S.prefs.voice) speak(sg.street + (notes.length ? " " + notes.join(" ") : ""));
+  const done = WALK.d >= WALK.total, i = done ? WALK.segs.length - 1 : Math.max(0, WALK.segs.findIndex(sg => WALK.d < sg.d1 - 0.01)), sg = WALK.segs[i];
+  const left = WALK.total - WALK.d, nextStop = WALK.stops.find(x => x.d > WALK.d + 0.5), lastStop = WALK.stops.at(-1);
+  const mins = m => Math.max(1, Math.round(m / WALK.speed / 60));
+  $("#wFill").style.width = (100 * WALK.d / Math.max(WALK.total, 1)).toFixed(1) + "%";
+  let meta;
+  if (done) meta = `ถึงแล้ว · ${lastStop ? `${lastStop.order}. ${lastStop.name}` : WALK.plan.goal.label}`;
+  else if (WALK.at) meta = `ถึงจุดที่ ${WALK.at.order}: ${WALK.at.name} · แวะ ${WALK.at.arrive}–${WALK.at.depart} · กดเดินเพื่อไปต่อ`;
+  else if (nextStop) meta = `ถัดไป ${nextStop.order}. ${nextStop.name} อีก ${Math.round(nextStop.d - WALK.d)} ม. (~${mins(nextStop.d - WALK.d)} นาที) · รวมเหลือ ${Math.round(left)} ม.`;
+  else meta = `เหลือ ${Math.round(left)} ม. · ประมาณ ${mins(left)} นาที · ช่วง ${i + 1}/${WALK.segs.length}`;
+  $("#wMeta").textContent = meta;
+  $("#wPlay").textContent = WALK.playing ? "⏸ หยุด" : done ? "↺ เดินใหม่" : WALK.at ? "▶ ไปต่อ" : "▶ เดิน";
+  const key = WALK.at ? "stop" + WALK.at.order : done ? "done" : "seg" + i;
+  if (WALK.seg !== key){
+    WALK.seg = key;
+    if (WALK.at || done){
+      const st = WALK.at || lastStop;
+      $("#wEyebrow").textContent = st ? `จุดแวะที่ ${st.order}` : "ถึงปลายทาง"; $("#wStreet").textContent = st ? st.name : WALK.plan.goal.label;
+      $("#wNote").innerHTML = st ? `<div class="callout" style="margin-top:8px"><b>${ic("pin")} แวะ ${esc(st.arrive)}–${esc(st.depart)}</b>${done ? "จบทริปแล้ว" : "ดูรอบ ๆ ได้ แล้วกดไปต่อ"}</div>` : "";
+      if (S.prefs.voice) speak(st ? `ถึง ${st.name}` : "ถึงแล้ว");
+    } else {
+      $("#wEyebrow").textContent = "กำลังเดินบน"; $("#wStreet").textContent = sg.street;
+      const notes = [sg.steps ? "มีขั้นบันได" : "", sg.rough && !sg.steps ? "ทางขรุขระหรือมีของกีดขวาง" : "", sg.rest ? "มีจุดพัก" : ""].filter(Boolean);
+      $("#wNote").innerHTML = notes.length ? `<div class="callout ${sg.rough ? "warn" : ""}" style="margin-top:8px"><b>${ic(sg.rough ? "warn" : "walk")} ${esc(notes.join(" · "))}</b></div>` : "";
+      if (S.prefs.voice) speak(sg.street + (notes.length ? " " + notes.join(" ") : ""));
+    }
   }
-  if (done && S.prefs.voice && !WALK.said){ WALK.said = true; speak("ถึงแล้ว"); }
-  if (!done) WALK.said = false;
 }
 function stopWalk(rerender){
   if (!WALK.on) return;
@@ -657,7 +702,7 @@ function stopWalk(rerender){
   const hud = $("#walkhud"); if (hud) hud.remove();
   document.body.classList.remove("walking");
   if (MAP.m){ MAP.m.setPitch(56); MAP.m.setMaxPitch(70); }
-  if (rerender && S.page === "route"){ MAP.fitKey = ""; renderRoute(); const b = $("#goBtn"); if (b) b.focus(); }
+  if (rerender && WALK.plan && WALK.plan.back) WALK.plan.back();
 }
 async function curRoute(){ const rr = await routesFor(S.hour); return rr.routes.find(r => r.profile === S.profile) || rr.routes[0]; }
 async function renderRoute(){
@@ -806,14 +851,24 @@ function optHTML(g, sel, fastest, rec, key){
 /* =====================================================================
    TOUR
    ===================================================================== */
-const NEEDS = [["none", "ไม่มีข้อจำกัด", "walk"], ["wheelchair", "วีลแชร์", "wheelchair"], ["elder", "ผู้สูงอายุ", "elder"], ["child", "เด็กเล็ก รถเข็นเด็ก", "child"], ["low_vision", "สายตาเลือนราง", "eye"], ["heat_sensitive", "ไม่ทนร้อน", "sun"]];
-const INTERESTS = [["all", "ทุกอย่าง", "star", ["food", "temple", "cafe", "heritage", "photo"]], ["food", "ของกิน", "food", ["food"]], ["culture", "วัดและอาคารเก่า", "temple", ["temple", "heritage"]], ["cafe", "คาเฟ่", "cup", ["cafe"]]];
+const NEEDS = [["wheelchair", "วีลแชร์", "wheelchair"], ["elder", "ผู้สูงอายุ", "elder"], ["child", "เด็กเล็ก รถเข็นเด็ก", "child"], ["low_vision", "สายตาเลือนราง", "eye"], ["heat_sensitive", "ไม่ทนร้อน", "sun"]];
+// ค่าที่ส่งเป็น interests ของ API (tour.py INTEREST_ALIASES หรือชื่อหมวดตรง ๆ)
+const INTERESTS = [["street_food", "อาหารริมทาง", "food"], ["market", "ตลาด", "shop"], ["temple", "วัดและศาลเจ้า", "temple"],
+  ["heritage", "อาคารเก่า", "pin"], ["cafe", "คาเฟ่และเครื่องดื่ม", "cup"], ["photo", "จุดถ่ายภาพ", "camera"]];
+const ALL_INTERESTS = INTERESTS.map(x => x[0]);
+// หมวดของ POI ที่แต่ละความสนใจครอบคลุม (ตรงกับ INTEREST_ALIASES ใน tour.py)
+const INTEREST_CATS = {street_food: ["street_food"], market: ["market"], temple: ["temple", "shrine"], heritage: ["heritage"], cafe: ["cafe", "drinks"], photo: ["photo_spot"]};
+const matchesInterest = poiId => !S.tour.ints.length || S.tour.ints.some(k => (INTEREST_CATS[k] || []).includes((POI[poiId] || {}).category));
+const WEEKDAYS = ["จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.", "อา."], WEEKDAYS_FULL = ["จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์", "อาทิตย์"];
+const demoWeekday = () => (new Date(DATE + "T12:00:00Z").getUTCDay() + 6) % 7;   // 0 = จันทร์ เหมือน Python
+const tourWeekday = () => S.tour.weekday == null ? demoWeekday() : S.tour.weekday;
+const toggle = (arr, k) => arr.includes(k) ? arr.filter(x => x !== k) : arr.concat(k);
 const REPLAN = [["closed", "ร้านถัดไปปิด"], ["too_hot", "ร้อนเกินไป"], ["late", "ช้ากว่าแผน"]];
-const tourKey = () => JSON.stringify([S.tour.hour, S.tour.start, S.tour.duration, S.tour.need, S.tour.interest]);
+const tourKey = () => JSON.stringify([S.tour.hour, S.tour.start, S.tour.duration, S.tour.needs, S.tour.ints, tourWeekday()]);
 function tourBase(){
   const T = S.tour;
   return cached("t|" + tourKey(), async () => slimTour(await api.post("/api/tour", {hour: T.hour, start: T.start, duration_min: T.duration,
-    needs: T.need === "none" ? [] : [T.need], interests: INTERESTS.find(x => x[0] === T.interest)[3]})));
+    needs: T.needs, interests: T.ints.length ? T.ints : ALL_INTERESTS, weekday: tourWeekday()})));
 }
 async function tourNow(){
   const base = await tourBase(), why = S.tour.replan;
@@ -830,7 +885,7 @@ function pageTour(v){
     <button class="btn lg" id="sayTour" aria-label="ฟังแผน">${ic("speaker")}</button></div></div></aside>
     <div class="floater lift mapnote">ตัวเลขบนหมุดคือลำดับจุดแวะ (ชี้เพื่อดูชื่อ) · หมุดสีเทาคือที่ปิดในช่วงเวลานี้ (เวลาเปิดจำลอง)</div>`;
   S.hour = S.tour.hour;
-  $("#startTour").onclick = () => toast("ยังไม่มีโหมดนำทางระหว่างทริป");
+  $("#startTour").onclick = async () => { try { await startTourWalk(); } catch (e) { fail(e); } };
   $("#sayTour").onclick = async () => { const {t} = await tourNow(); speak((t.summary || "") + ". " + t.stops.map(s => `${s.order}. ${s.name_th} ถึง ${s.arrive}`).join(". ")); };
   renderTour();
 }
@@ -839,16 +894,22 @@ async function renderTour(){
   const tok = renderTour.tok = (renderTour.tok || 0) + 1, T = S.tour;
   box.innerHTML = `
     <div class="sec"><h1 class="h1">วางทริปเดินเที่ยว</h1><p class="muted" style="margin:6px 0 0;font-size:.9rem">เลือกว่าใครเดินด้วยและสนใจอะไร ระบบเลือกเฉพาะที่เปิดอยู่ แล้วคิดเวลาเดินแต่ละช่วงให้</p></div>
-    <div class="sec"><p class="eyebrow">ใครเดินด้วย</p><div class="chips">${NEEDS.map(([k, th, i]) => `<button class="chip" data-need="${k}" aria-pressed="${T.need === k}">${ic(i)}${th}</button>`).join("")}</div></div>
-    <div class="sec"><p class="eyebrow">สนใจอะไร</p><div class="chips">${INTERESTS.map(([k, th, i]) => `<button class="chip" data-int="${k}" aria-pressed="${T.interest === k}">${ic(i)}${th}</button>`).join("")}</div></div>
+    <div class="sec"><p class="eyebrow">ใครเดินด้วย <span class="small muted" style="text-transform:none;letter-spacing:0">เลือกได้หลายข้อ</span></p><div class="chips">
+      <button class="chip" data-need="" aria-pressed="${!T.needs.length}">${ic("walk")}ไม่มีข้อจำกัด</button>${NEEDS.map(([k, th, i]) => `<button class="chip" data-need="${k}" aria-pressed="${T.needs.includes(k)}">${ic(i)}${th}</button>`).join("")}</div></div>
+    <div class="sec"><p class="eyebrow">สนใจอะไร <span class="small muted" style="text-transform:none;letter-spacing:0">เลือกได้หลายข้อ</span></p><div class="chips">
+      <button class="chip" data-int="" aria-pressed="${!T.ints.length}">${ic("star")}ทุกอย่าง</button>${INTERESTS.map(([k, th, i]) => `<button class="chip" data-int="${k}" aria-pressed="${T.ints.includes(k)}">${ic(i)}${th}</button>`).join("")}</div></div>
     <div class="sec"><div class="row2">
       <label class="field"><span>เริ่มที่</span><select class="input" id="tStart">${poiOptions(T.start, "id")}</select></label>
-      <label class="field"><span>เริ่มกี่โมง · ${dateTh()}</span><select class="input" id="tHour">${HOURS.slice(0, -1).map(h => `<option value="${h}" ${h === T.hour ? "selected" : ""}>${pad2(h)}:00</option>`).join("")}</select></label></div>
+      <label class="field"><span>เริ่มกี่โมง</span><select class="input" id="tHour">${HOURS.slice(0, -1).map(h => `<option value="${h}" ${h === T.hour ? "selected" : ""}>${pad2(h)}:00</option>`).join("")}</select></label></div>
       <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="small muted">เวลาเที่ยว</span>
-      <div class="seg" role="group" aria-label="เวลาเที่ยว">${[[60, "1 ชม."], [120, "2 ชม."], [180, "3 ชม."]].map(([m, th]) => `<button data-dur="${m}" aria-pressed="${T.duration === m}">${th}</button>`).join("")}</div></div></div>
+      <div class="seg" role="group" aria-label="เวลาเที่ยว">${[[60, "1 ชม."], [120, "2 ชม."], [180, "3 ชม."], [240, "4 ชม."]].map(([m, th]) => `<button data-dur="${m}" aria-pressed="${T.duration === m}">${th}</button>`).join("")}</div></div></div>
+    <div class="sec"><p class="eyebrow">วันไหน <span class="small muted" style="text-transform:none;letter-spacing:0">บางที่ปิดบางวัน (เวลาเปิดจำลอง)</span></p>
+      <div class="seg" role="group" aria-label="วันในสัปดาห์">${WEEKDAYS.map((d, i) => `<button data-wd="${i}" aria-pressed="${tourWeekday() === i}" aria-label="วัน${WEEKDAYS_FULL[i]}">${d}</button>`).join("")}</div></div>
     <div class="sec busy" id="tres" aria-live="polite" style="min-height:120px"></div>`;
-  $$("[data-need]", box).forEach(b => b.onclick = () => { T.need = b.dataset.need; T.replan = null; renderTour(); });
-  $$("[data-int]", box).forEach(b => b.onclick = () => { T.interest = b.dataset.int; T.replan = null; renderTour(); });
+  $$("[data-need]", box).forEach(b => b.onclick = () => { T.needs = b.dataset.need ? toggle(T.needs, b.dataset.need) : []; T.replan = null; renderTour(); });
+  $$("[data-int]", box).forEach(b => b.onclick = () => { T.ints = b.dataset.int ? toggle(T.ints, b.dataset.int) : [];
+    if (T.ints.length === ALL_INTERESTS.length) T.ints = []; T.replan = null; renderTour(); });
+  $$("[data-wd]", box).forEach(b => b.onclick = () => { T.weekday = +b.dataset.wd; T.replan = null; renderTour(); });
   $$("[data-dur]", box).forEach(b => b.onclick = () => { T.duration = +b.dataset.dur; T.replan = null; renderTour(); });
   $("#tStart").onchange = e => { T.start = e.target.value; T.replan = null; renderTour(); };
   $("#tHour").onchange = e => { T.hour = S.hour = +e.target.value; T.replan = null; applyLight(); renderTour(); };
@@ -872,7 +933,7 @@ async function renderTour(){
         <div class="card lift"><div class="row"><b>${esc(s.name_th)}</b><span class="time num">${esc(s.arrive)}–${esc(s.depart)}</span></div>
         <div class="why">${esc(s.reason)}</div>
         <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${s.status_at_arrival === "open" ? `<span class="tag ok">เปิดตอนไปถึง${s.closes_in_min != null ? ` · ปิดในอีก ${s.closes_in_min} นาที` : ""}</span>` : `<span class="tag warn">${esc(s.status_at_arrival)}</span>`}
-        ${s.chosen_by === "llm" ? '<span class="tag ok">AI เลือก</span>' : '<span class="tag">ระบบเลือก</span>'}${s.warning ? `<span class="tag warn">${esc(s.warning)}</span>` : ""}</div></div></div></li>`).join("")}
+        ${s.chosen_by === "llm" ? '<span class="tag ok">AI เลือก</span>' : '<span class="tag">ระบบเลือก</span>'}${matchesInterest(s.poi_id) ? "" : '<span class="tag">ไม่ตรงที่เลือก เติมให้ครบ 3 จุด</span>'}${s.warning ? `<span class="tag warn">${esc(s.warning)}</span>` : ""}</div></div></div></li>`).join("")}
     </ol><p class="small muted num" style="margin:2px 0 0">จบราว ${esc(t.end_time)} · รวม ${Math.round(t.total_min)} นาที${t.within_duration === false ? " · เกินเวลาที่ตั้งไว้" : ""}</p>`
     : `<div class="callout warn">${esc((t.warnings || []).join(" · ") || "ช่วงเวลานี้ไม่มีที่เปิดตรงกับที่เลือก")}</div>`}
     ${(t.warnings || []).length && t.stops.length ? `<div class="callout warn" style="margin-top:10px">${t.warnings.map(esc).join("<br>")}</div>` : ""}
@@ -884,7 +945,7 @@ async function renderTour(){
       ${(t.caveats || []).length ? `<ul class="caveats" style="margin-top:12px">${t.caveats.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
     </div>`;
   $$("[data-rp]", res).forEach(b => b.onclick = () => { S.tour.replan = b.dataset.rp || null; renderTour(); });
-  const places = await placesFor(T.hour).catch(() => []);
+  const places = await placesFor(T.hour, tourWeekday()).catch(() => []);
   MAP.scene(() => {
     MAP.set("net", netFeatures());
     if (S.tour.replan && base.stops.length) MAP.set("alt", [line(base.stops.flatMap(s => s.leg.geometry.map(([la, lo]) => [lo, la])))]);
