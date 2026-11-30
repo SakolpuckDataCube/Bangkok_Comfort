@@ -7,9 +7,19 @@
 
     python3 tools/build_demo_pack.py
 
+pipeline ของข้อมูล
+-----------------
+  1. สคริปต์นี้สร้างฐาน schematic (mock) จากพิกัดที่ฮาร์ดโค้ดไว้ข้างล่าง
+  2. tools/add_accessibility.py เติมคอลัมน์ accessibility (mock)
+  3. tools/import_osm.py แทนพิกัด เส้นทาง คะแนน และ POI ด้วยข้อมูลจริงจาก OpenStreetMap
+     (data_label = osm_derived) โดยคง ID ทุกตัวไว้ อ่านจาก data/raw ไม่ต่อเน็ต
+  สคริปต์นี้เรียกขั้น 2-3 ต่อให้เองเมื่อมี data/raw/osm_ways.json ใช้ --schematic-only เพื่อได้ฐาน schematic ล้วน
+  คำเตือน: สคริปต์นี้ยังเขียน profiles.json และ vision_schema.json แบบเก่าทับของที่ commit ไว้
+  (ไม่มี step_free_gentle, hard_avoid_steps) หลังรันให้ `git checkout data/demo_pack/profiles.json data/demo_pack/vision_schema.json`
+
 ข้อสำคัญเรื่องความถูกต้องของข้อมูล
 --------------------------------
-พิกัดในไฟล์นี้เป็น "schematic" ที่วางให้รูปร่างถนนใกล้เคียงของจริง แต่ยัง
+พิกัดในไฟล์นี้เป็น "schematic" (ในฐาน ก่อน import_osm.py) ที่วางให้รูปร่างถนนใกล้เคียงของจริง แต่ยัง
 ไม่ได้ตรวจกับ OpenStreetMap ทุกแถวจึงมี coord_source = synthetic_schematic
 และ data_label = mock จนกว่าทีมจะลงสำรวจจริงแล้วแก้เป็น pilot_assessed
 
@@ -546,3 +556,9 @@ https://www.openstreetmap.org/copyright
 
 if __name__ == "__main__":
     main()
+    if "--schematic-only" not in sys.argv[1:] and \
+            os.path.exists(os.path.join(ROOT, "data", "raw", "osm_ways.json")):
+        import subprocess
+        print("พบ data/raw -> เติม accessibility แล้ว import ข้อมูลจริงจาก OSM (ข้ามด้วย --schematic-only)")
+        for step in ("add_accessibility.py", "import_osm.py"):
+            subprocess.check_call([sys.executable, os.path.join(HERE, step)])
