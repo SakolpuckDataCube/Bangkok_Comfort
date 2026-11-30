@@ -250,7 +250,7 @@ class Planner(object):
                 "depart": _hhmm(t)}
         if a == b:
             n = self.pack.nodes[a]
-            base.update({"minutes": 0.0, "length_m": 0.0, "nodes": [a], "streets": [],
+            base.update({"minutes": 0.0, "length_m": 0.0, "nodes": [a], "edge_ids": [], "streets": [],
                          "geometry": [[n["lat"], n["lon"]]], "scores": {},
                          "note": "อยู่จุดเดียวกัน ไม่ต้องเดิน"})
             return base
@@ -271,7 +271,7 @@ class Planner(object):
             bits.append("เดินสะดวก %d/100" % scores["walkability"])
         base.update({
             "minutes": round(r.duration_min, 1), "length_m": round(r.length_m, 1),
-            "nodes": r.nodes, "streets": r.street_sequence(), "scores": scores,
+            "nodes": r.nodes, "edge_ids": r.edge_ids, "streets": r.street_sequence(), "scores": scores,
             "geometry": self.pack.path_coords(r.nodes, r.edge_ids),
             "note": " · ".join(bits) + (" (ข้อมูลจำลอง)" if bits else ""),
         })
