@@ -17,6 +17,23 @@ SCORE_FIELDS = (
 )
 
 
+def access_dict(e):
+    """ฟิลด์ accessibility ของ edge สำหรับ API (ข้อมูลจำลอง ดู docs/API_CONTRACT.md)"""
+    return {
+        "has_steps": bool(e.get("has_steps")),
+        "kerb_type": e.get("kerb_type", ""),
+        "sidewalk_width_m": e.get("sidewalk_width_m", 0.0),
+        "surface_condition": e.get("surface_condition", ""),
+        "permanent_obstruction": bool(e.get("permanent_obstruction")),
+        "no_sidewalk": bool(e.get("no_sidewalk")),
+        "rest_point": e.get("rest_point", ""),
+        "confidence": e.get("acc_confidence", 0.5),
+        "source": e.get("acc_source", ""),
+        "last_verified_at": e.get("acc_last_verified_at", ""),
+        "data_label": e.get("acc_data_label", "mock"),
+    }
+
+
 def _f(row, key, default=0.0):
     v = row.get(key, "")
     if v is None or str(v).strip() == "":
@@ -105,6 +122,18 @@ def load_demo_pack(pack_dir):
         s["source"] = r.get("source", "")
         s["last_verified_at"] = r.get("last_verified_at", "")
         s["score_data_label"] = r.get("data_label", "mock")
+        # accessibility (ข้อมูลจำลอง) ค่าว่าง = ไม่ทราบ ไม่ใช่ "ไม่มีขั้น" ที่ยืนยันแล้ว
+        s["has_steps"] = r.get("has_steps") == "1"
+        s["kerb_type"] = r.get("kerb_type", "")
+        s["sidewalk_width_m"] = _f(r, "sidewalk_width_m", 0.0)
+        s["surface_condition"] = r.get("surface_condition", "") or "fair"
+        s["permanent_obstruction"] = r.get("permanent_obstruction") == "1"
+        s["no_sidewalk"] = r.get("no_sidewalk") == "1"
+        s["rest_point"] = r.get("rest_point", "")
+        s["acc_confidence"] = _f(r, "acc_confidence", 0.5)
+        s["acc_source"] = r.get("acc_source", "mock_estimate")
+        s["acc_last_verified_at"] = r.get("acc_last_verified_at", "")
+        s["acc_data_label"] = r.get("acc_data_label", "mock")
         scores[r["edge_id"]] = s
 
     edges = {}
@@ -150,6 +179,7 @@ def load_demo_pack(pack_dir):
             "opening_hours": r.get("opening_hours", ""),
             "opening_hours_source": r.get("opening_hours_source", ""),
             "data_label": r.get("data_label", "mock"),
+            "rest_point": r.get("rest_point", ""),
         }
 
     sponsors = {}

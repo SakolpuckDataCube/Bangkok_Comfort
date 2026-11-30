@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bangkok Comfort Router — Pilot Demo</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --ink:#1f2a2e; --muted:#5b6b70; --paper:#f4f1ea; --card:#fffdf8;
+    --line:#e3dccd; --teal:#0f5e63; --clay:#b5541c; --warn:#8a4b00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans Thai",system-ui,-apple-system,sans-serif;
+       background:var(--paper);color:var(--ink)}
+  header{height:64px;padding:0 24px;background:var(--card);
+         border-bottom:1px solid var(--line);display:flex;align-items:center;
+         justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:1.1875rem}
+  .tag{font-size:0.75rem;padding:5px 10px;border-radius:999px}
+  .tag.pilot{background:#e6f1ef;color:var(--teal)}
+  .tag.mock{background:#fbeed9;color:var(--warn)}
+  .tag.vision{background:#fde8e4;color:#8c2a1e}
+  main{display:flex;flex-wrap:wrap;align-items:flex-start}
+  #panel{flex:0 0 430px;min-width:320px;padding:20px;display:flex;
+         flex-direction:column;gap:18px;background:var(--card);
+         border-right:1px solid var(--line)}
+  #mapwrap{flex:999 1 520px;min-width:0;position:relative}
+  svg#map{width:100%;height:auto;display:block;background:#ebe6d9}
+  h2{font-size:0.8125rem;margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em;
+     color:var(--muted)}
+  .journey{font-size:0.9375rem;font-weight:600;line-height:1.5}
+  .slider-row{display:flex;align-items:center;gap:12px}
+  input[type=range]{flex:1;accent-color:var(--teal)}
+  .clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.25rem;
+         min-width:66px;text-align:right}
+  .card{padding:13px 14px;border-radius:13px;border:1px solid var(--line);
+        background:#fff;cursor:pointer;transition:box-shadow .12s}
+  .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.07)}
+  .card.rec{border-width:2px}
+  .card.fastest.rec{border-color:#8aa3a6}
+  .card.day_comfort.rec{border-color:var(--teal)}
+  .card.night_experience.rec{border-color:var(--clay)}
+  .card.dim{opacity:.62}
+  .card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .card .nm{font-weight:700}
+  .card .meta{font-size:0.8125rem;color:var(--muted);white-space:nowrap}
+  .card .why{font-size:0.8125rem;color:var(--muted);margin-top:5px;line-height:1.45}
+  .scores{display:flex;gap:4px;margin-top:9px}
+  .sc{flex:1;text-align:center;font-size:0.75rem;color:var(--muted)}
+  .sc b{display:block;font-size:0.875rem;color:var(--ink)}
+  .bar{height:3px;border-radius:2px;background:var(--line);margin-top:3px}
+  .bar i{display:block;height:100%;border-radius:2px;background:var(--teal)}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);
+         background:#fff;padding:9px 12px;text-align:left}
+  button:hover{background:#f7f3e8}
+  button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .stack{display:flex;flex-direction:column;gap:7px}
+  pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.75rem;
+      line-height:1.5;background:#1f2a2e;color:#e9f2f0;padding:11px;
+      border-radius:9px;overflow-x:auto;margin:0;max-height:220px}
+  .spon{padding:12px;border-radius:12px;background:#fbeed9;font-size:0.8125rem}
+  .spon .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .spon .nm{font-weight:700}
+  .badge{font-size:0.75rem;padding:3px 7px;border-radius:999px;background:#8a4b00;
+         color:#fff;white-space:nowrap}
+  .badge.off{background:#5f5f5a}
+  .note{font-size:0.75rem;color:var(--muted);line-height:1.5}
+  .legend{position:absolute;top:14px;left:14px;background:rgba(255,253,248,.93);
+          padding:9px 12px;border-radius:10px;font-size:0.75rem;line-height:1.7;
+          box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .legend span{display:inline-block;width:22px;height:3px;vertical-align:middle;
+               margin-right:6px;border-radius:2px}
+  .attrib{position:absolute;bottom:10px;right:12px;font-size:0.75rem;color:#4a5a5e;
+          background:rgba(255,253,248,.88);padding:3px 8px;border-radius:7px}
+    #askbar{padding:14px 24px;background:#eef5f3;border-bottom:1px solid var(--line)}
+  #askbar textarea{width:100%;font:inherit;font-size:0.9375rem;padding:10px 12px;border-radius:10px;
+        border:1.5px solid var(--teal);background:#fff;resize:vertical;min-height:58px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+  .tag.ai{background:#dff3e3;color:#17652b;font-weight:700}
+  .tag.fb{background:#fbeed9;color:var(--warn);font-weight:700}
+  .err{background:#fde8e4;color:#8c2a1e;padding:9px 11px;border-radius:9px;font-size:0.8125rem;margin-top:8px}
+  .box{padding:12px;border-radius:12px;background:#fff;border:1px solid var(--line);
+       margin-top:8px;font-size:0.8438rem;line-height:1.65}
+  select.sm,input[type=file]{font:inherit;font-size:0.875rem;max-width:100%;padding:8px;
+       border-radius:9px;border:1.5px solid var(--line);background:#fff}
+  #prev{max-width:100%;max-height:180px;border-radius:9px;margin-top:8px;display:none}
+  @media (max-width:520px){header{height:auto;padding:10px 14px}#askbar{padding:12px 14px}
+    #panel{padding:14px;min-width:0}button.primary{width:100%;text-align:center}
+    .card .top{flex-wrap:wrap}.card .meta{white-space:normal}}
+  @media (max-width:820px){#panel{flex:1 1 100%;border-right:0;
+    border-bottom:1px solid var(--line)}}
+  /* ===== Accessibility layer (D) ===== */
+  html{font-size:calc(100% * var(--fs,1))}
+  :root{--muted:#4c5b60;--focus:#0b57d0;--c-auto:#6b3fa0;--c-fast:#56606a;--c-day:#0072b2;--c-night:#b34700}
+  body{overflow-wrap:anywhere}
+  .sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:8px;top:-80px;z-index:100;background:#000;color:#fff;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+  .skip:focus{top:8px}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 6px #fff}
+  button,select,input[type=file],summary{min-height:44px}
+  .chip{text-align:left;font-size:0.8125rem;border-radius:999px;padding:8px 14px;max-width:100%}
+  button{min-width:44px}
+  input[type=range]{min-height:44px;width:100%}
+  textarea{min-height:5rem}
+  header{height:auto;min-height:64px;padding-top:8px;padding-bottom:8px}
+  h1.brand{margin:0;font-size:1.1875rem}
+  #panel{flex:0 0 27rem;max-width:100%}
+  .card{cursor:pointer}
+  .card.dim{opacity:1;background:#faf7ef;border-style:dashed}
+  .card.fastest.rec{border-color:var(--c-fast)}.card.day_comfort.rec{border-color:var(--c-day)}.card.night_experience.rec{border-color:var(--c-night)}.card.step_free_gentle.rec{border-color:#1b7a3a}
+  .warn{margin-top:7px;padding:8px 10px;border-radius:9px;background:#fff3cd;border:1px solid #8a6d00;color:#4d3b00;font-size:.875rem;line-height:1.5}
+  .stack>.grp{margin:0}
+  .card.auto.rec{border-color:var(--c-auto)}
+  .card .nm .ic{font-size:1.25em;margin-right:.25rem}
+  .meta{white-space:normal!important}
+  #a11y{padding:12px 24px;background:#fff;border-bottom:2px solid var(--teal)}
+  #a11y h2{margin:0 0 4px;font-size:1rem;text-transform:none;letter-spacing:0;color:var(--ink)}
+  #a11y .who{margin:0 0 8px;font-size:.875rem;line-height:1.5}
+  .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+  .grp .lbl{font-size:.875rem;font-weight:700;margin-right:4px}
+  .grp button{text-align:center;padding:6px 12px;font-weight:600}
+  button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+  button.easybtn[aria-pressed=true]{background:#17652b;border-color:#17652b}
+  #ttsMsg,#micNote{font-size:.875rem;color:#8c2a1e;margin-top:4px}
+  #ttsMsg:empty,#micNote:empty{display:none}
+  .listen{background:#fff;border:2px solid var(--teal);color:var(--teal);font-weight:700;text-align:center}
+  .listen[aria-pressed=true]{background:var(--teal);color:#fff}
+  ol.steps{margin:8px 0 0;padding-left:1.6rem;line-height:1.7}
+  ol.steps li{margin-bottom:4px}
+  .legend{position:static;display:block;margin:0;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line);background:var(--card);line-height:1.8}
+  .legend div{display:flex;align-items:center;gap:8px}
+  .legend svg{flex:0 0 56px;width:56px;height:12px}
+  .legend div span{display:block;width:auto;height:auto;margin:0;border-radius:0;flex:1 1 auto;min-width:0}
+  .attrib{position:static;display:block;text-align:right;border-radius:0}
+  svg#map{background:#ebe6d9}
+  #easy{display:none;padding:16px 24px;background:var(--card)}
+  body.easy #easy{display:block}
+  body.easy #startscreen,body.easy #askbar,body.easy #panel,body.easy header #tags,body.easy .legend,body.easy .adv{display:none!important}
+  body.starting:not(.easy) header,body.starting:not(.easy) #askbar,body.starting:not(.easy) main{display:none}
+  body.easy:not(.has-data) main{display:none}
+  body.easy #mapwrap{flex:1 1 100%}
+  #easy h2{font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--ink)}
+  .bigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+  .bigs button{display:flex;align-items:center;gap:14px;min-height:5.5rem;font-size:1.375rem;font-weight:700;border:3px solid var(--teal);border-radius:18px;padding:12px 16px;line-height:1.3}
+  .bigs button .ic{font-size:2.5rem}
+  .bigs button small{display:block;font-size:1rem;font-weight:400;color:var(--muted)}
+  #easyOut{margin-top:16px;font-size:1.25rem;line-height:1.7}
+  #easyOut .big{font-size:1.5rem;font-weight:700}
+  #easyOut ol.steps{font-size:1.25rem}
+  #easyOut .listen{font-size:1.25rem;min-height:3.5rem;padding:10px 20px}
+  /* route lines: dash + label, not colour alone */
+  svg .rl-auto{stroke:var(--c-auto)}svg .rl-fastest{stroke:var(--c-fast)}svg .rl-day_comfort{stroke:var(--c-day)}svg .rl-night_experience{stroke:var(--c-night)}svg .rl-step_free_gentle{stroke:#1b7a3a}
+  svg text.rt{font-size:18px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px;fill:#000}
+  /* high contrast */
+  body.hc{--ink:#000;--muted:#000;--paper:#fff;--card:#fff;--line:#000;--teal:#00363a;--clay:#6b2400;--warn:#4a2800;--focus:#0000ee;
+    --c-auto:#4b0082;--c-fast:#000;--c-day:#00417a;--c-night:#8a2d00}
+  body.hc .tag,body.hc .badge{background:#fff!important;color:#000!important;border:2px solid #000}
+  body.hc button,body.hc .card,body.hc select,body.hc textarea,body.hc input[type=file],body.hc .box,body.hc .spon,body.hc #a11y{border:2px solid #000}
+  body.hc .note,body.hc .spon,body.hc #sunbox,body.hc #startSun,body.hc .box{background:#fff!important;color:#000}
+  body.hc .err{background:#fff;color:#8a0000;border:2px solid #8a0000}
+  body.hc #ttsMsg,body.hc #micNote{color:#8a0000}
+  body.hc button.primary,body.hc button[aria-pressed=true],body.hc #go{background:#00363a!important;color:#fff!important}
+  body.hc .legend,body.hc .attrib{background:#fff;color:#000}
+  body.hc svg#map{background:#fff}
+  body.hc svg#map line[stroke="#d6cfbd"]{stroke:#8c8c8c}
+  body.hc .card.dim{background:#fff}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+  @media (max-width:520px){#a11y,#easy{padding:12px 14px}.bigs button{font-size:1.125rem}}
+</style>
+<link rel="stylesheet" href="tour.css">
+</head>
+<body class="starting">
+<a class="skip" href="#main" id="skipLink">ข้ามไปที่เนื้อหาหลัก</a>
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<section id="a11y" aria-labelledby="a11yH">
+  <h2 id="a11yH">การเข้าถึง</h2>
+  <p class="who">ออกแบบให้ทุกคนใช้ได้: เด็ก ผู้สูงอายุ คนสายตาเลือนราง คนตาบอด คนตาบอดสี คนที่ใช้มือลำบาก และคนที่ไม่ถนัดเทคโนโลยีหรือภาษา · ข้อมูลจำลอง</p>
+  <div class="grp" role="group" aria-label="ขนาดตัวอักษร"><span class="lbl">ขนาดตัวอักษร</span>
+    <button type="button" data-fs="0.875" aria-label="ตัวอักษรเล็กลง" aria-pressed="false">A-</button>
+    <button type="button" data-fs="1" aria-label="ตัวอักษรปกติ" aria-pressed="true">A</button>
+    <button type="button" data-fs="1.5" aria-label="ตัวอักษรใหญ่" aria-pressed="false">A+</button>
+    <button type="button" data-fs="2" aria-label="ตัวอักษรใหญ่มาก สองเท่า" aria-pressed="false">A++</button>
+  </div>
+  <div class="grp"><span class="lbl">การมองเห็น</span>
+    <button type="button" id="hcBtn" aria-pressed="false">◐ สีเข้มชัด</button>
+    <button type="button" class="easybtn easyToggle" aria-pressed="false">🧒 โหมดง่าย</button>
+  </div>
+  <div class="grp" role="group" aria-label="เสียงอ่าน"><span class="lbl">เสียงอ่าน</span>
+    <button type="button" class="listen" data-read="route" aria-pressed="false">🔊 ฟัง</button>
+    <button type="button" id="stopBtn">⏹ หยุด</button>
+    <button type="button" data-speed="0.7" aria-pressed="false">🐢 ช้า</button>
+    <button type="button" data-speed="1" aria-pressed="true">ปกติ</button>
+    <button type="button" id="autoBtn" aria-pressed="false">อ่านเองอัตโนมัติ</button>
+  </div>
+  <div class="grp" role="group" aria-label="ความเร็วเดิน"><span class="lbl">ความเร็วเดิน</span>
+    <button type="button" data-walk="1.15" aria-pressed="true">ปกติ</button>
+    <button type="button" data-walk="0.8" aria-pressed="false">ช้า</button>
+    <button type="button" data-walk="0.5" aria-pressed="false">ช้ามาก</button>
+  </div>
+  <div id="ttsMsg"></div>
+</section>
+
+<section id="easy" aria-labelledby="easyH">
+  <h2 id="easyH">จะไปไหนดี? <span class="tag mock">ข้อมูลจำลอง</span></h2>
+  <p style="margin:4px 0 12px;font-size:1.125rem">กดปุ่มใหญ่ปุ่มเดียว เริ่มจาก MRT วัดมังกร</p>
+  <div class="bigs" id="easyBtns"></div>
+  <div id="easyOut" tabindex="-1"></div>
+</section>
+
+<div id="startscreen" role="region" aria-labelledby="startH" style="background:var(--paper);
+     display:flex;align-items:center;justify-content:center;padding:24px">
+  <div style="width:100%;max-width:620px;background:var(--card);border:1px solid var(--line);
+       border-radius:22px;padding:34px 32px;box-shadow:0 8px 40px rgba(0,0,0,.08)">
+    <div style="font-size:0.8125rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)">Bangkok Comfort Router</div>
+    <h2 id="startH" tabindex="-1" style="font-size:1.875rem;font-weight:700;line-height:1.3;margin:7px 0 0;text-transform:none;letter-spacing:0;color:var(--ink)">วันนี้อยากเดินไปไหน</h2>
+    <div style="font-size:0.875rem;color:var(--muted);margin-top:8px;line-height:1.55">
+      เราจะเลือกเส้นทางที่เหมาะกับเวลาที่คุณออกเดินทางจริง ไม่ใช่เส้นที่สั้นที่สุดเสมอไป
+    </div>
+
+    <div style="margin-top:22px">
+      <label for="selFrom" style="display:block;font-size:0.75rem;font-weight:600;color:var(--muted);margin-bottom:6px">จุดเริ่มต้น</label>
+      <select id="selFrom" style="width:100%;box-sizing:border-box;font:inherit;font-size:0.9375rem;padding:12px 13px;border-radius:11px;border:1.5px solid var(--line);background:#fff"></select>
+    </div>
+    <div style="margin-top:13px">
+      <label for="selTo" style="display:block;font-size:0.75rem;font-weight:600;color:var(--muted);margin-bottom:6px">จุดหมาย</label>
+      <select id="selTo" style="width:100%;box-sizing:border-box;font:inherit;font-size:0.9375rem;padding:12px 13px;border-radius:11px;border:1.5px solid var(--teal);background:#fff"></select>
+    </div>
+
+    <div style="margin-top:17px">
+      <label for="startHour" style="display:block;font-size:0.75rem;font-weight:600;color:var(--muted);margin-bottom:8px">เวลาออกเดินทาง</label>
+      <div style="display:flex;align-items:center;gap:12px">
+        <input type="range" id="startHour" aria-label="เวลาออกเดินทาง" aria-describedby="startSun" min="6" max="23" step="1" value="14" style="flex:1;accent-color:var(--teal)">
+        <div id="startClock" style="font-variant-numeric:tabular-nums;font-weight:700;font-size:1.25rem;min-width:66px;text-align:right">14:00</div>
+      </div>
+      <div id="startSun" class="note" style="margin-top:9px;padding:10px 12px;border-radius:9px;background:#f0ece0"></div>
+    </div>
+
+    <div style="margin-top:17px">
+      <div id="intLbl" style="font-size:0.75rem;font-weight:600;color:var(--muted);margin-bottom:8px">ความสนใจ · เลือกได้หลายอย่าง</div>
+      <div id="interests" role="group" aria-labelledby="intLbl" style="display:flex;flex-wrap:wrap;gap:7px"></div>
+    </div>
+
+    <button type="button" class="easybtn easyToggle" aria-pressed="false" style="width:100%;margin-top:10px;font-size:1.25rem;font-weight:700;padding:14px;text-align:center">🧒 โหมดง่าย (ปุ่มใหญ่ ฟังเสียงได้)</button>
+    <button type="button" id="goTour" style="width:100%;margin-top:10px;font-size:1.125rem;font-weight:700;padding:14px;text-align:center;border:2px solid var(--teal)">🗺️ โหมดท่องเที่ยว ดูร้านเปิด-ปิด + ให้ AI จัดทริป</button>
+    <button id="skipToAsk" style="width:100%;margin-top:10px;background:none;border:1.5px dashed var(--line);color:var(--teal);padding:12px;text-align:center">หรือพิมพ์คำขอเป็นภาษาไทย</button>
+    <button id="go" style="width:100%;margin-top:22px;font-size:1.0625rem;font-weight:700;padding:16px;
+            border-radius:13px;background:var(--teal);color:#fff;border:none;cursor:pointer">หาเส้นทาง</button>
+
+    <div class="note" style="margin-top:14px">
+      เราไม่เก็บตำแหน่งต่อเนื่อง คุณพิมพ์ต้นทางปลายทางเอง ·
+      ระบบบอกได้ว่าเส้นไหนสว่างกว่า มีคนมากกว่า หรือเดินสะดวกกว่า <b>แต่ไม่ได้ประเมินเรื่องอาชญากรรมหรืออุบัติเหตุ</b> · ข้อมูลจำลอง
+    </div>
+  </div>
+</div>
+
+<header>
+  <div>
+    <h1 class="brand">Bangkok Comfort Router</h1>
+    <div style="font-size:0.75rem;color:var(--muted)">From Shade to Shine · pilot corridor วัดมังกร–ตลาดน้อย</div>
+  </div>
+  <div id="tags" aria-label="สถานะข้อมูล" style="display:flex;gap:7px;flex-wrap:wrap"></div>
+</header>
+
+<section id="askbar" aria-label="ถามด้วยข้อความหรือเสียง">
+  <label for="askText" style="font-size:0.8125rem;font-weight:600;color:var(--muted)">พิมพ์คำขอเป็นภาษาไทย <span class="tag mock">ข้อมูลจำลอง</span></label>
+  <textarea id="askText" placeholder="เช่น พาเดินร่มๆ ไปวัดมังกร หรือกดตัวอย่างด้านล่าง"></textarea>
+  <div class="row"><button id="askBtn" class="primary">ถาม AI</button><button id="micBtn" type="button" aria-pressed="false">🎤 พูด</button><span id="askStatus" class="note"></span></div>
+  <div id="micNote"></div>
+  <div id="askChips" class="row" role="group" aria-label="ตัวอย่างคำขอ กดเพื่อใส่ในกล่อง"></div>
+  <div id="askOut"></div>
+</section>
+
+<main id="main">
+  <div id="panel">
+    <div>
+      <h2>Demo journey</h2>
+      <div class="journey" id="journey">กำลังโหลด…</div>
+    </div>
+
+    <div>
+      <h2>Time slider</h2>
+      <div class="slider-row">
+        <input type="range" id="hour" aria-label="เวลาออกเดินทาง" min="6" max="23" step="1" value="14">
+        <div class="clock" id="clock">14:00</div>
+      </div>
+      <div class="note" id="profilenote"></div>
+      <div id="sunbox" class="note" style="margin-top:8px;padding:9px 11px;
+           border-radius:9px;background:#f0ece0"></div>
+    </div>
+
+    <div>
+      <h2 id="routesec" tabindex="-1">เส้นทาง</h2>
+      <div class="stack" id="routes"></div>
+    </div>
+
+    <div id="stepsbox"></div>
+
+    <div id="assistantbox"></div>
+
+    <div>
+      <h2>Vision-to-Reroute</h2>
+      <div class="stack" id="fixtures"></div>
+      <div class="note" style="margin-top:7px">
+        ภาพถนนเข้า AI แล้วคืน JSON ตาม schema ระบบตรวจค่าก่อนนำไปปรับ edge cost
+        ถ้า API ล่มจะใช้ fixture ที่ cache ไว้
+      </div>
+    </div>
+
+    <div>
+      <h2>อัปโหลดภาพถนน <span class="tag mock">ข้อมูลจำลอง</span></h2>
+      <div class="stack">
+        <input type="file" id="photo" aria-label="เลือกรูปถนน" accept="image/jpeg,image/png,image/webp">
+        <img id="prev" alt="ตัวอย่างภาพที่เลือก">
+        <select id="upEdge" class="sm" aria-label="ช่วงถนน"></select>
+        <select id="upPeriod" class="sm" aria-label="ช่วงเวลา"><option value="day">กลางวัน</option><option value="night">กลางคืน</option></select>
+        <button id="upBtn" class="primary">ให้ AI อ่านภาพ</button>
+        <div class="note">ไม่เกิน 5MB · jpg / png / webp</div>
+      </div>
+      <div id="upOut"></div>
+    </div>
+
+    <div id="visionout"></div>
+
+    <div>
+      <h2>Sponsored stop</h2>
+      <div class="stack" id="sponsored"></div>
+    </div>
+  </div>
+
+  <div id="mapwrap">
+    <svg id="map" role="img" aria-label="แผนที่เส้นทาง รายละเอียดเป็นข้อความอยู่ในรายการขั้นตอน" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="legend" id="legend"></div>
+    <div class="attrib" id="attrib">© OpenStreetMap contributors</div>
+  </div>
+</main>
+
+<script>
+const COLORS = {auto:"#6b3fa0", fastest:"#56606a", day_comfort:"#0072b2",
+                night_experience:"#b34700", step_free_gentle:"#1b7a3a"};
+// ไม่พึ่งสีอย่างเดียว: ลายเส้น + ไอคอน + ชื่อ
+const DASH = {auto:"none", fastest:"16 10", day_comfort:"2 12", night_experience:"30 8 4 8", step_free_gentle:"1 7"};
+const ICON = {auto:"🧭", fastest:"⚡", day_comfort:"☀️", night_experience:"🌙", step_free_gentle:"🦽"};
+const SVG = "http://www.w3.org/2000/svg";
+const WALK = [[1.15,"ปกติ"],[0.8,"ช้า"],[0.5,"ช้ามาก"]];
+// นาทีที่แสดง = ระยะ / ความเร็วที่เลือก (สูตรเดียวกับ server ซึ่งรับ speed ด้วย)
+const dmin = (r) => r.length_m / (ST.walk || 1.15) / 60;
+let PACK = null, DATA = null, focus = null;
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs) => {
+  const n = document.createElementNS(SVG, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  return n;
+};
+
+// ---- projection: lat/lon -> svg ------------------------------------------
+let PROJ = null;
+function buildProjection(nodes) {
+  const lats = nodes.map(n => n.lat), lons = nodes.map(n => n.lon);
+  const pad = 70, W = 1000, H = 900;
+  const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+  const minLon = Math.min(...lons), maxLon = Math.max(...lons);
+  const kx = (W - 2*pad) / (maxLon - minLon);
+  const ky = (H - 2*pad) / (maxLat - minLat);
+  const k = Math.min(kx, ky);
+  PROJ = (lat, lon) => [
+    pad + (lon - minLon) * k,
+    H - pad - (lat - minLat) * k,
+  ];
+}
+const nodeById = {};
+const xy = (id) => { const n = nodeById[id]; return PROJ(n.lat, n.lon); };
+
+// ---- map -----------------------------------------------------------------
+function drawMap() {
+  const svg = $("map");
+  svg.innerHTML = "";
+  const gBase = el("g", {}), gRoute = el("g", {}), gPt = el("g", {});
+  svg.append(gBase, gRoute, gPt);
+
+  // ถนนทั้งหมดเป็นพื้นหลัง ความหนาตามประเภท
+  const width = {arterial:11, local_street:8, market_alley:6, arcade:6, lane:5,
+                 alley:5, footway:4};
+  for (const e of PACK.edges) {
+    const [x1,y1] = xy(e.from), [x2,y2] = xy(e.to);
+    gBase.append(el("line", {x1,y1,x2,y2, stroke:"#d6cfbd",
+      "stroke-width":width[e.kind]||6, "stroke-linecap":"round"}));
+    if ((DATA.flagged_edges||[]).includes(e.id)) {
+      gBase.append(el("line", {x1,y1,x2,y2, stroke:"#c0392b", "stroke-width":4,
+        "stroke-linecap":"round", "stroke-dasharray":"7 6"}));
+    }
+  }
+
+  // เส้นทาง วาดเส้นที่ไม่ได้โฟกัสก่อน
+  const order = DATA.routes.slice().sort(
+    (a,b) => (a.profile===focus?1:0) - (b.profile===focus?1:0));
+  for (const r of order) {
+    const on = (r.profile === focus);
+    const pts = r.nodes.map(n => xy(n).join(",")).join(" ");
+    if (document.body.classList.contains("easy") && !on) continue;
+    gRoute.append(el("polyline", {points:pts, fill:"none", class:"rl-"+r.profile,
+      stroke:COLORS[r.profile], "stroke-width": on?10:5,
+      "stroke-linecap": (r.profile==="day_comfort"||r.profile==="step_free_gentle") ? "round" : "butt",
+      "stroke-linejoin":"round", "stroke-dasharray":DASH[r.profile],
+      opacity: on?1:0.55}));
+    const k = DATA.routes.indexOf(r), at = r.nodes[Math.min(r.nodes.length-1, 1+Math.floor((r.nodes.length-2)*(0.2+0.2*k)))];
+    const [lx,ly] = xy(at);
+    const t = el("text", {x:lx+12, y:ly-12-(k%2)*22, class:"rt"});
+    t.textContent = ICON[r.profile] + " " + r.label_th;
+    gRoute.append(t);
+  }
+  document.body.classList.add("has-data");
+
+  // POI
+  for (const p of PACK.pois) {
+    if (!nodeById[p.node]) continue;
+    const [x,y] = xy(p.node);
+    const isEnd = (p.node === DATA.start.node || p.node === DATA.goal.node);
+    const isTransit = p.category === "transit";
+    gPt.append(el("circle", {cx:x, cy:y, r: isEnd?11:6,
+      fill: isEnd ? "#fffdf8" : (isTransit ? "#0f5e63" : "#b5541c"),
+      stroke:"#1f2a2e", "stroke-width": isEnd?3:1.5}));
+    if (isEnd || isTransit) {
+      const t = el("text", {x:x+15, y:y+5, "font-size":15, fill:"#1f2a2e"});
+      t.textContent = p.name_th;
+      gPt.append(t);
+    }
+  }
+
+  // ร้านที่แนะนำบนเส้นทางที่โฟกัส
+  for (const s of (DATA.sponsored.chosen||[])) {
+    if (!s.poi_node || !nodeById[s.poi_node]) continue;
+    const [x,y] = xy(s.poi_node);
+    gPt.append(el("circle", {cx:x, cy:y, r:10, fill:"none",
+      stroke:"#8a4b00", "stroke-width":2.5}));
+    const t = el("text", {x:x+15, y:y+5, "font-size":13, fill:"#8a4b00"});
+    t.textContent = s.display_name + (s.badge_visible ? " · Sponsored" : " · (รอ consent)");
+    gPt.append(t);
+  }
+}
+
+// ---- panel ---------------------------------------------------------------
+function scoreRow(s) {
+  const keys = [["shade","ร่มเงา"],["walkability","น่าเดิน"],
+                ["lighting","แสง"],["activity","กิจกรรม"],["clearance","โปร่ง"]];
+  return `<div class="scores">` + keys.map(([k,label]) => {
+    const v = (s[k]||{}).value ?? 0;
+    return `<div class="sc"><b>${v}</b>${label}<div class="bar"><i style="width:${v}%"></i></div></div>`;
+  }).join("") + `</div>`;
+}
+
+function renderRoutes() {
+  $("routes").innerHTML = DATA.routes.map(r => `
+    <div class="card ${r.profile} ${r.profile===focus?'rec':'dim'}" data-p="${r.profile}" role="button" tabindex="0" aria-pressed="${r.profile===focus}">
+      <div class="top">
+        <div class="nm"><span class="ic" aria-hidden="true">${ICON[r.profile]}</span>${r.label_th} <span style="font-weight:400;color:var(--muted)">${r.label_en}</span></div>
+        <div class="meta">${dmin(r).toFixed(1)} นาที · ${Math.round(r.length_m)} ม.</div>
+      </div>
+      <div class="meta">Comfort Score ${r.comfort_score}/100${r.recommended?' · แนะนำสำหรับเวลานี้':''}${r.profile===focus?' · ✓ แสดงบนแผนที่':''}</div>
+      <div class="why">${r.reason}</div>
+      ${r.warning ? `<div class="warn" role="note">⚠ ${esc(r.warning)}</div>` : ""}
+      ${scoreRow(r.scores)}
+      <div class="note" style="margin-top:7px">${r.notes.join(" · ")}</div>
+    </div>`).join("");
+  for (const c of document.querySelectorAll("#routes .card")) {
+    const pick = () => { focus = c.dataset.p; renderRoutes(); drawMap(); afterRender(false);
+      const n = document.querySelector('#routes .card[data-p="'+focus+'"]'); if (n) n.focus(); };
+    c.onclick = pick;
+    c.onkeydown = (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); } };
+  }
+}
+
+function renderSponsored() {
+  const all = DATA.sponsored.all || [];
+  if (!all.length) { $("sponsored").innerHTML =
+    `<div class="note">ไม่มีร้านที่ตั้งไว้สำหรับเส้นทางนี้</div>`; return; }
+  $("sponsored").innerHTML = all.map(s => `
+    <div class="spon">
+      <div class="hd">
+        <div class="nm">${s.display_name}</div>
+        <span class="badge ${s.badge_visible?'':'off'}">${s.badge_visible?'Sponsored':'ปิดป้าย · '+s.consent_status}</span>
+      </div>
+      <div style="margin-top:5px">${s.user_facing_text||''}</div>
+      <div class="note" style="margin-top:5px">
+        เวลา ${s.added_min>0?'+':''}${s.added_min} นาที ·
+        Comfort ${s.comfort_before}→${s.comfort_after} ·
+        policy: <b>${s.decision}</b> ${s.reason}
+      </div>
+    </div>`).join("");
+}
+
+function renderAssistant() {
+  const rec = DATA.routes.find(r => r.recommended);
+  const a = rec && rec.assistant;
+  if (!a || !a.explanation) { $("assistantbox").innerHTML = ""; return; }
+  const src = a.source === "llm"
+    ? `<span class="tag">AI · ${a.source}</span>`
+    : `<span class="tag mock">ยังไม่ต่อโมเดล · ข้อความจาก template</span>`;
+  $("assistantbox").innerHTML = `
+    <h2>AI Itinerary Assistant</h2>
+    <div style="padding:14px;border-radius:13px;background:#1f2a2e;color:#e9f2f0">
+      <div style="margin-bottom:9px">${src} <button type="button" class="listen" data-read="explain" aria-pressed="false">🔊 ฟัง</button></div>
+      <div style="font-size:0.8438rem;line-height:1.7">${a.explanation}</div>
+      ${a.highlights && a.highlights.length ? `<div style="margin-top:10px;font-size:0.7812rem;color:#9bb3b6">${a.highlights.join(" · ")}</div>` : ""}
+      ${a.caveats && a.caveats.length ? `<div style="margin-top:8px;font-size:0.75rem;color:#9bb3b6;line-height:1.55">${a.caveats.map(c=>"• "+c).join("<br>")}</div>` : ""}
+    </div>`;
+}
+
+function renderVision() {
+  const log = DATA.vision_log || [];
+  if (!log.length) { $("visionout").innerHTML = ""; return; }
+  const v = log[log.length-1];
+  $("visionout").innerHTML = `
+    <h2>ผลวิเคราะห์ภาพล่าสุด</h2>
+    <pre>${JSON.stringify(v.raw, null, 2)}</pre>
+    <div class="note" style="margin-top:8px">
+      แหล่ง: <b>${v.source}</b> · edge ${v.edge_id} · confidence ${v.confidence}<br>
+      ${v.observations.map(o=>'• '+o).join("<br>")}<br>
+      <b>${v.rerouted ? 'แผนที่ reroute แล้ว' : 'ยังไม่เปลี่ยนเส้นทาง'}</b> ·
+      ถ้าเดินเส้นเดิมต่อ Comfort จะเหลือ ${v.comfort_if_unchanged}
+      แต่เส้นใหม่ได้ ${v.comfort_after_reroute}
+    </div>`;
+}
+
+function renderTags() {
+  const d = DATA.data_labels;
+  const t = [`<span class="tag pilot">Pilot corridor · ${d.total_edges} segment</span>`,
+             `<span class="tag mock">Mock data ${d.mock_edges}/${d.total_edges}</span>`];
+  if (d.vision_edges) t.push(`<span class="tag vision">Vision ปรับแล้ว ${d.vision_edges} segment</span>`);
+  $("tags").innerHTML = t.join("");
+}
+
+function renderFixtures() {
+  $("fixtures").innerHTML =
+    PACK.fixtures.map(f => `<button data-f="${f}">อัปโหลดภาพ (fixture) · ${f}</button>`).join("")
+    + `<button id="reset">ล้างผล Vision ทั้งหมด</button>`;
+  for (const b of document.querySelectorAll("#fixtures button[data-f]")) {
+    b.onclick = async () => {
+      b.disabled = true; b.textContent = "กำลังวิเคราะห์…";
+      const res = await fetch("/api/vision", {method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({fixture: b.dataset.f})});
+      let out = {};
+      try { out = await res.json(); } catch (e) {}
+      if (!res.ok || out.error) alert(friendlyError(res.status, out));
+      await refresh(); await reloadPack();
+    };
+  }
+  $("reset").onclick = async () => {
+    await fetch("/api/reset", {method:"POST"});
+    await refresh(); await reloadPack();
+  };
+}
+
+// ---- หน้า input ------------------------------------------------------------
+let FROM = "N01", GOAL = "N21";
+const INTERESTS = ["Street Food","Local Culture","Night Photo","Riverside","จุดพัก/คาเฟ่"];
+const chosen = new Set(["Street Food"]);
+
+// มุมเงยดวงอาทิตย์คร่าว ๆ ใช้แสดงตัวอย่างบนหน้า input เท่านั้น
+// ค่าที่ใช้คำนวณเส้นทางจริงมาจาก sunshade.py บนเซิร์ฟเวอร์
+const SUNPREVIEW = {6:-6.5,7:7.1,8:20.1,9:32.3,10:43.2,11:51.5,12:54.9,13:52.3,
+  14:45.2,15:34.9,16:22.8,17:9.9,18:-3.5,19:-17.2,20:-31.1,21:-45,22:-58.9,23:-70.2};
+
+function fillPickers() {
+  const opts = PACK.pois
+    .filter(p => nodeById[p.node])
+    .map(p => `<option value="${p.node}">${p.name_th}</option>`).join("");
+  $("selFrom").innerHTML = opts; $("selTo").innerHTML = opts;
+  $("selFrom").value = FROM; $("selTo").value = GOAL;
+
+  $("interests").innerHTML = INTERESTS.map(i =>
+    `<button data-i="${i}" style="font:inherit;font-size:0.8438rem;padding:9px 15px;border-radius:999px;cursor:pointer;${
+      chosen.has(i) ? "background:#E6F1EF;color:var(--teal);border:1.5px solid var(--teal);font-weight:600"
+                    : "background:#fff;color:var(--muted);border:1.5px solid var(--line)"}">${i}</button>`).join("");
+  for (const b of $("interests").querySelectorAll("button")) {
+    b.onclick = () => { const i = b.dataset.i;
+      chosen.has(i) ? chosen.delete(i) : chosen.add(i); fillPickers(); };
+  }
+  updateStartSun();
+}
+
+function updateStartSun() {
+  const h = Number($("startHour").value);
+  const alt = SUNPREVIEW[h];
+  $("startClock").textContent = String(h).padStart(2,"0") + ":00";
+  $("startSun").innerHTML = alt > 14
+    ? `ดวงอาทิตย์มุมเงย <b>${alt}°</b> · แดดยังแรง ระบบจะให้น้ำหนักกับร่มเงามากที่สุด`
+    : alt > -6
+      ? `ดวงอาทิตย์มุมเงย <b>${alt}°</b> · ช่วงเปลี่ยนผ่าน ระบบจะผสมร่มเงากับแสงสว่าง`
+      : `ดวงอาทิตย์ลับขอบฟ้าแล้ว · ระบบจะให้น้ำหนักกับแสงสว่างและกิจกรรม`;
+}
+
+// ---- data ----------------------------------------------------------------
+async function reloadPack() {
+  PACK = await (await fetch("/api/pack")).json();
+  PACK.nodes.forEach(n => nodeById[n.id] = n);
+  buildProjection(PACK.nodes);
+  renderFixtures();
+  if (DATA) drawMap();
+}
+
+async function refresh() {
+  const h = $("hour").value;
+  let r, d = null;
+  try {
+    r = await fetch(`/api/routes?hour=${h}&start=${FROM}&goal=${GOAL}&speed=${ST.walk || 1.15}${document.body.classList.contains("easy") ? "&easy=1" : ""}`);
+    d = await r.json();
+  } catch (e) { alert("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง"); return; }
+  if (!r.ok || !d || d.error) { alert(friendlyError(r.status, d)); return; }
+  DATA = d;
+  focus = (focus && DATA.routes.some(x => x.profile === focus)) ? focus : DATA.recommended_profile;
+  $("journey").textContent = DATA.start.name + "  →  " + DATA.goal.name;
+  const s = DATA.sun;
+  $("profilenote").textContent =
+    "ระบบไล่น้ำหนักต่อเนื่องตามมุมดวงอาทิตย์ ไม่ใช่สวิตช์กลางวัน/กลางคืน";
+  const w = s.weights;
+  $("sunbox").innerHTML =
+    `ดวงอาทิตย์: มุมเงย <b>${s.sun_altitude_deg}°</b> · ทิศ <b>${s.sun_azimuth_deg}°</b>` +
+    ` · ความเป็นกลางวัน <b>${(s.daylight_blend*100).toFixed(0)}%</b> (${s.mode_th})<br>` +
+    `น้ำหนักที่ใช้ตอนนี้ — ร่มเงา ${w.shade} · แสงสว่าง ${w.lighting} ` +
+    `· กิจกรรม ${w.activity} · สิ่งกีดขวาง ${w.obstruction}<br>` +
+    `ร่มเงาคำนวณจากเรขาคณิตดวงอาทิตย์ + H/W ของถนน ไม่ใช่คะแนนที่กรอกมือ`;
+  $("attrib").textContent = DATA.attribution;
+  renderTags(); renderRoutes(); renderAssistant();
+  renderSponsored(); renderVision(); drawMap(); afterRender(true);
+}
+
+let sliderTimer = null;
+$("hour").oninput = () => {
+  $("clock").textContent = String($("hour").value).padStart(2,"0") + ":00";
+  $("hour").setAttribute("aria-valuetext", $("clock").textContent + " น.");
+  clearTimeout(sliderTimer);
+  sliderTimer = setTimeout(refresh, 110);   // ลากสไลเดอร์แล้วเส้นทางขยับตาม
+};
+
+$("startHour").oninput = () => { updateStartSun(); $("startHour").setAttribute("aria-valuetext", $("startClock").textContent + " น."); };
+
+$("go").onclick = async () => {
+  FROM = $("selFrom").value;
+  GOAL = $("selTo").value;
+  if (FROM === GOAL) { alert("จุดเริ่มต้นกับจุดหมายต้องไม่ใช่ที่เดียวกัน"); return; }
+  $("hour").value = $("startHour").value;
+  $("clock").textContent = String($("startHour").value).padStart(2,"0") + ":00";
+  $("go").disabled = true; $("go").textContent = "กำลังคำนวณ…";
+  await refresh();
+  $("go").disabled = false; $("go").textContent = "หาเส้นทาง";
+  hideStart(); focusResults();
+  autoSpeak(STEP_TEXT(DATA.routes.find(r => r.recommended)));
+};
+
+
+// ---- ask + upload ----------------------------------------------------------
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const srcBadge = (src) => src === "api"
+  ? `<span class="tag ai">AI จริง</span>`
+  : `<span class="tag fb">โหมดสำรอง (ไม่ได้เรียก AI)</span>`;
+
+async function postJSON(url, body) {
+  let res;
+  try {
+    res = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"},
+                            body: JSON.stringify(body)});
+  } catch (e) { throw new Error("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้"); }
+  let out = null;
+  try { out = await res.json(); } catch (e) {}
+  if (!res.ok || !out || out.error) throw new Error(friendlyError(res.status, out));
+  return out;
+}
+// ข้อความผิดพลาดต้องเป็นไทยที่เป็นมิตรเสมอ ไม่โชว์ข้อความดิบจาก server
+function friendlyError(status, out) {
+  const msg = out && typeof out.error === "string" ? out.error : "";
+  if (status === 413) return "ข้อมูลใหญ่เกินไป ลองใช้ภาพที่เล็กลง (ไม่เกิน 5 MB) หรือพิมพ์ให้สั้นลง";
+  if (status === 400 && /[\u0E00-\u0E7F]/.test(msg) && msg.length < 300) return msg;
+  if (status >= 500) return "ระบบขัดข้องชั่วคราว ลองใหม่อีกครั้งในอีกสักครู่";
+  return "ส่งคำขอไม่สำเร็จ ลองตรวจข้อมูลแล้วส่งใหม่อีกครั้ง";
+}
+function fillChips() {
+  const ps = PACK.pois, tr = ps.find(p => p.category === "transit") || ps[0];
+  const g = ps.filter(p => p.id !== tr.id && p.category !== "transit");
+  if (g.length < 3) return;
+  const ex = [`พาเดินร่มๆ ไป${g[0].name_th}`,
+              `จาก ${tr.name_th} ไป ${g[1].name_th} ตอนบ่ายสอง`,
+              `จาก ${g[1].name_th} ไป ${g[2].name_th} ตอนสองทุ่ม ชอบของกิน`];
+  $("askChips").innerHTML = ex.map((t, i) =>
+    `<button type="button" class="chip" data-i="${i}">${esc(t)}</button>`).join("");
+  $("askChips").querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    $("askText").value = ex[+b.dataset.i]; $("askText").focus();
+  });
+}
+
+// ใช้ routes ที่ server ส่งกลับมาวาดใหม่ทั้งหน้า โดยไม่ยิง /api/routes ซ้ำ
+function applyRoutes(d) {
+  DATA = d;
+  if (d.start && d.start.node) FROM = d.start.node;
+  if (d.goal && d.goal.node) GOAL = d.goal.node;
+  if (d.hour != null) {
+    $("hour").value = d.hour;
+    $("clock").textContent = String($("hour").value).padStart(2,"0") + ":00";
+  }
+  focus = d.recommended_profile;
+  $("journey").textContent = d.start.name + "  →  " + d.goal.name;
+  const s = d.sun, w = s.weights;
+  $("sunbox").innerHTML =
+    `ดวงอาทิตย์: มุมเงย <b>${s.sun_altitude_deg}°</b> · ความเป็นกลางวัน <b>${(s.daylight_blend*100).toFixed(0)}%</b> (${s.mode_th})<br>` +
+    `น้ำหนัก — ร่มเงา ${w.shade} · แสงสว่าง ${w.lighting} · กิจกรรม ${w.activity} · สิ่งกีดขวาง ${w.obstruction}`;
+  $("attrib").textContent = d.attribution;
+  hideStart();
+  renderTags(); renderRoutes(); renderAssistant(); renderSponsored(); renderVision(); drawMap(); afterRender(true);
+}
+
+$("goTour").onclick = () => showTour();
+$("skipToAsk").onclick = async () => {
+  if (!DATA) await refresh();
+  hideStart();
+  $("askText").focus();
+};
+
+$("askBtn").onclick = async () => {
+  const text = $("askText").value.trim();
+  if (!text) { $("askOut").innerHTML = `<div class="err" role="alert">กรุณาพิมพ์คำขอก่อน หรือกด 🎤 พูด</div>`; return; }
+  $("askBtn").disabled = true; $("askStatus").textContent = "กำลังให้ AI อ่านคำขอ…";
+  $("askOut").innerHTML = "";
+  try {
+    const o = await postJSON("/api/ask", {text, speed: ST.walk || 1.15, easy: document.body.classList.contains("easy")});
+    applyRoutes(o.routes);
+    const p = o.parsed || {};
+    const nm = (v) => (v && typeof v === "object") ? (v.name_th || v.node) : v;
+    $("askOut").innerHTML = `<div class="box">
+      ${srcBadge(o.source)} <span class="tag mock">ข้อมูลจำลอง</span>
+      <div style="margin-top:8px"><b>ระบบเข้าใจว่า:</b> จาก ${esc(nm(p.start))} → ${esc(nm(p.goal))}
+        · เวลา ${esc(p.hour)}:00 · สนใจ ${esc([].concat(p.interests||[]).join(", ")||"-")}</div>
+      ${o.notice ? `<div class="note" style="margin-top:6px">ℹ️ ${esc(o.notice)}</div>` : ""}
+      <div style="margin-top:6px">${esc(o.explanation)}</div>
+      <div class="row"><button type="button" class="listen" data-read="ask" aria-pressed="false">🔊 ฟังคำอธิบาย</button></div></div>`;
+    LAST_ASK = o.explanation;
+    announce((o.source === "api" ? "AI จริง" : "โหมดสำรอง ไม่ได้เรียก AI") + " " + (o.explanation || ""));
+    autoSpeak(STEP_TEXT(DATA.routes.find(r => r.recommended)) + " " + (o.explanation || ""));
+  } catch (e) {
+    $("askOut").innerHTML = `<div class="err" role="alert">ถามไม่สำเร็จ: ${esc(e.message)}</div>`;
+  }
+  $("askBtn").disabled = false; $("askStatus").textContent = "";
+};
+
+const MAXB = 5*1024*1024, OKT = ["image/jpeg","image/png","image/webp"];
+let PHOTO = null, LAST_ASK = "";
+function fillUpload() {
+  $("upEdge").innerHTML = PACK.edges.map(e =>
+    `<option value="${esc(e.id)}">${esc(e.street_th)} · ${esc(e.id)}</option>`).join("");
+}
+$("photo").onchange = () => {
+  const f = $("photo").files[0]; PHOTO = null; $("prev").style.display = "none";
+  $("upOut").innerHTML = "";
+  if (!f) return;
+  if (!OKT.includes(f.type)) { $("upOut").innerHTML = `<div class="err" role="alert">ใช้ได้เฉพาะ jpg, png, webp</div>`; $("photo").value=""; return; }
+  if (f.size > MAXB) { $("upOut").innerHTML = `<div class="err" role="alert">ไฟล์ใหญ่เกิน 5MB</div>`; $("photo").value=""; return; }
+  PHOTO = f; $("prev").src = URL.createObjectURL(f); $("prev").style.display = "block";
+};
+const toB64 = (f) => new Promise((ok, no) => {
+  const r = new FileReader();
+  r.onload = () => ok(String(r.result).split(",")[1]);
+  r.onerror = () => no(new Error("อ่านไฟล์ไม่ได้"));
+  r.readAsDataURL(f);
+});
+
+$("upBtn").onclick = async () => {
+  if (!PHOTO) { $("upOut").innerHTML = `<div class="err" role="alert">เลือกรูปก่อน</div>`; return; }
+  $("upBtn").disabled = true; $("upOut").innerHTML = `<div class="note" style="margin-top:8px">กำลังให้ AI อ่านภาพ…</div>`;
+  try {
+    const o = await postJSON("/api/vision/upload", {
+      image_base64: await toB64(PHOTO), filename: PHOTO.name,
+      edge_id: $("upEdge").value, period: $("upPeriod").value, hour: Number($("hour").value),
+      start: FROM, goal: GOAL});
+    if (o.routes) applyRoutes(o.routes); else await refresh();
+    const ok = o.rerouted;
+    $("upOut").innerHTML = `<div class="box">
+      ${srcBadge(o.source)} <span class="tag mock">ข้อมูลจำลอง</span>
+      <div style="margin-top:8px"><b>AI อ่านได้:</b> ${esc((o.observations||[]).join(" · ")||"-")}</div>
+      <div>ช่วงถนน ${esc(o.edge_id)} · ความมั่นใจ ${esc(o.confidence)} · ผ่านการตรวจค่า: <b>${(o.diff && o.diff.applied===false) ? "ไม่ผ่าน/ไม่ถูกใช้" : "ผ่าน"}</b></div>
+      <div><b>${ok ? "เปลี่ยนเส้นทางแล้ว" : "ยังไม่เปลี่ยนเส้นทาง"}</b> ·
+        Comfort ถ้าเดินเส้นเดิม ${esc(o.comfort_if_unchanged)} → เส้นใหม่ ${esc(o.comfort_after_reroute)}
+        · ${esc(o.minutes_before)}→${esc(o.minutes_after)} นาที</div>
+      ${o.note ? `<div class="note" style="margin-top:6px">${esc(o.note)}</div>` : ""}</div>`;
+  } catch (e) {
+    $("upOut").innerHTML = `<div class="err" role="alert">อ่านภาพไม่สำเร็จ: ${esc(e.message)}</div>`;
+  }
+  $("upBtn").disabled = false;
+};
+
+(async () => {
+  await reloadPack();
+  fillPickers(); fillUpload(); fillChips(); initA11y();
+})();
+</script>
+<script>
+// ===== Accessibility layer (D) =====
+const LS = "bcr_a11y";
+let ST = {fs:1, hc:null, easy:false, speed:1, auto:false, walk:1.15};
+try { Object.assign(ST, JSON.parse(localStorage.getItem(LS) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(ST)); } catch (e) {} };
+
+function announce(t) {
+  const l = $("live"); l.textContent = "";
+  setTimeout(() => { l.textContent = t; }, 60);
+}
+function hideStart() {
+  $("startscreen").style.display = "none";
+  document.body.classList.remove("starting");
+}
+document.addEventListener("DOMContentLoaded", () => { $("skipLink").onclick = (ev) => {
+  ev.preventDefault();
+  const r = $("routesec"), t = (r && r.offsetParent) ? r : $("startH"); if (t) t.focus(); }; });
+function focusResults() { const h = $("routesec"); if (h) h.focus(); }
+
+// ---- ข้อความแทนแผนที่ ------------------------------------------------------
+function stepsFor(r) {
+  const eb = {}; PACK.edges.forEach(e => eb[e.id] = e);
+  const groups = [];
+  for (const id of r.edge_ids) {
+    const e = eb[id]; if (!e) continue;
+    const g = groups[groups.length-1];
+    if (g && g.street === e.street_th) { g.m += e.length_m; g.aw += e.awning_cover*e.length_m; g.hw += e.h_over_w*e.length_m; }
+    else groups.push({street:e.street_th, m:e.length_m, aw:e.awning_cover*e.length_m, hw:e.h_over_w*e.length_m});
+  }
+  const tot = groups.reduce((a,g) => a+g.m, 0) || 1;
+  return groups.map(g => {
+    const aw = g.aw/g.m, hw = g.hw/g.m;
+    const shade = (aw >= 0.4 || hw >= 1) ? "ร่มมาก" : (aw >= 0.2 || hw >= 0.6) ? "ร่มบางส่วน" : "แดดส่องถึงมาก";
+    return {street:g.street, m:Math.round(g.m), min:Math.max(1, Math.round(g.m/tot*dmin(r))), shade};
+  });
+}
+const nightNow = () => DATA.sun && DATA.sun.daylight_blend < 0.5;
+function STEP_TEXT(r) {
+  if (!r) return "";
+  const st = stepsFor(r);
+  return `จาก ${DATA.start.name} ไป ${DATA.goal.name} เดินประมาณ ${Math.round(dmin(r))} นาที ระยะ ${Math.round(r.length_m)} เมตร. ` +
+    st.map((s,i) => `ขั้นที่ ${i+1} เดินตาม${s.street} ประมาณ ${s.min} นาที ${nightNow() ? "" : s.shade}.`).join(" ") + ` ถึงที่หมายแล้ว.`;
+}
+// ข้อความธรรมดาสำหรับส่งให้ญาติ (ไม่มี emoji ไม่มีป้ายสี)
+function COPY_TEXT(r) {
+  const st = stepsFor(r);
+  return [`เส้นทาง: ${DATA.start.name} → ${DATA.goal.name} (${r.label_th})`,
+    `เดินประมาณ ${Math.round(dmin(r))} นาที ระยะ ${Math.round(r.length_m)} เมตร (ความเร็วเดิน ${ST.walk || 1.15} เมตร/วินาที)`,
+    ...st.map((s,i) => `${i+1}. เดินตาม${s.street} ประมาณ ${s.min} นาที (${s.m} เมตร)`),
+    `${st.length+1}. ถึง ${DATA.goal.name}`,
+    ...(r.warning ? ["คำเตือน: " + r.warning] : []),
+    "ข้อมูลจำลองเพื่อสาธิต ใช้ประกอบการตัดสินใจเท่านั้น"].join("\n");
+}
+async function copyRoute() {
+  const r = focusRoute(); if (!r) return;
+  const t = COPY_TEXT(r);
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    try {
+      const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px"; document.body.append(ta); ta.select();
+      ok = document.execCommand("copy"); ta.remove();
+    } catch (e2) { ok = false; }
+  }
+  announce(ok ? "คัดลอกเส้นทางแล้ว วางส่งให้ญาติได้เลย" : "คัดลอกไม่สำเร็จ ลองเลือกข้อความแล้วคัดลอกเอง");
+}
+function EASY_TEXT(r) {
+  const st = stepsFor(r);
+  return `ไปที่ ${DATA.goal.name}. เดินประมาณ ${Math.round(dmin(r))} นาที. ` +
+    (nightNow() ? "ตอนนี้ค่ำแล้ว เลือกทางที่สว่างกว่า. " : "ตอนนี้แดดแรง เลือกทางที่ร่มกว่า. ") +
+    st.map((s,i) => `${i+1}. เดินตาม${s.street} ประมาณ ${s.min} นาที.`).join(" ") + " ถึงแล้ว.";
+}
+const focusRoute = () => DATA && (DATA.routes.find(r => r.profile === focus) || DATA.routes.find(r => r.recommended));
+const recRoute = () => DATA && DATA.routes.find(r => r.recommended);
+
+function stepsHTML(r, easy) {
+  const st = stepsFor(r);
+  return `<ol class="steps">` + st.map(s =>
+    `<li>เดินตาม<b>${esc(s.street)}</b> ประมาณ ${s.min} นาที (${s.m} เมตร)${easy ? "" : " · " + (nightNow() ? "ช่วงค่ำ ดูความสว่างตามคะแนนแสง" : s.shade)}</li>`).join("") +
+    `<li>ถึง <b>${esc(DATA.goal.name)}</b></li></ol>`;
+}
+
+function afterRender(ann) {
+  stopSpeech();
+  const r = focusRoute(); if (!r) return;
+  const min = Math.round(dmin(r));
+  $("stepsbox").innerHTML = `<h2>เส้นทางทีละขั้น (ข้อความแทนแผนที่) <span class="tag mock">ข้อมูลจำลอง</span></h2>
+    <div class="note"><b>${ICON[r.profile]} ${esc(r.label_th)}</b> · ${esc(DATA.start.name)} → ${esc(DATA.goal.name)} · ${min} นาที · ${Math.round(r.length_m)} ม.</div>
+    ${r.warning ? `<div class="warn" role="note">⚠ ${esc(r.warning)}</div>` : ""}
+    ${stepsHTML(r, false)}
+    <div class="grp"><button type="button" class="listen" data-read="route" aria-pressed="false">🔊 ฟัง</button>
+    <button type="button" id="copyBtn">📋 คัดลอกเส้นทางเป็นข้อความ</button></div>`;
+  $("copyBtn").onclick = copyRoute;
+  $("map").setAttribute("aria-label", `แผนที่ ${r.label_th} จาก ${DATA.start.name} ไป ${DATA.goal.name} ${min} นาที รายละเอียดอยู่ในรายการขั้นตอนเส้นทาง`);
+  if (document.body.classList.contains("easy")) {
+    const rc = recRoute();
+    $("easyOut").innerHTML = `<div class="big">ไปที่ ${esc(DATA.goal.name)}</div>
+      <div>เดินประมาณ <b>${Math.round(dmin(rc))} นาที</b> · ${Math.round(rc.length_m)} เมตร</div>
+      <div>${nightNow() ? "ตอนนี้ค่ำแล้ว เลือกทางที่สว่างกว่า" : "ตอนนี้แดดแรง เลือกทางที่ร่มกว่า"}</div>
+      ${rc.assistant && rc.assistant.style === "easy" ? `<div>${esc(rc.assistant.explanation)}</div>` : ""}
+      ${stepsHTML(rc, true)}
+      <div class="grp"><button type="button" class="listen" data-read="easy" aria-pressed="false">🔊 ฟังอีกครั้ง</button>
+      <button type="button" class="stopB">⏹ หยุด</button></div>
+      <div class="note">ข้อมูลจำลอง เพื่อสาธิตเท่านั้น</div>`;
+    for (const b of $("easyOut").querySelectorAll(".stopB")) b.onclick = stopSpeech;
+  }
+  if (ann) announce(`ได้เส้นทางแล้ว ${r.label_th} ใช้เวลาประมาณ ${min} นาที`);
+}
+
+// ---- อ่านออกเสียง -----------------------------------------------------------
+const HAS_TTS = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+let speakingKey = null;
+function ttsMsg(t) { $("ttsMsg").textContent = t; if (t) announce(t); }
+function setListenState(key) {
+  speakingKey = key;
+  for (const b of document.querySelectorAll(".listen")) {
+    if (!b.dataset.label) b.dataset.label = b.textContent;
+    const on = key && b.dataset.read === key;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.textContent = on ? "⏹ หยุด" : b.dataset.label;
+  }
+}
+function stopSpeech() { if (HAS_TTS) speechSynthesis.cancel(); setListenState(null); }
+function thaiVoice() {
+  const v = speechSynthesis.getVoices();
+  return {all: v.length, th: v.find(x => /^th([-_]|$)/i.test(x.lang))};
+}
+function chunks(t) {
+  const out = []; let cur = "";
+  for (const w of t.split(/(?<=[.。!?])\s+|\s+/)) {
+    if ((cur + " " + w).length > 120 && cur) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+function speak(text, key) {
+  ttsMsg("");
+  if (!text) { ttsMsg("ยังไม่มีข้อความให้อ่าน กรุณาหาเส้นทางก่อน"); return; }
+  if (!HAS_TTS) { ttsMsg("เบราว์เซอร์นี้ไม่มีเสียงอ่าน ใช้ข้อความในรายการขั้นตอนแทน"); return; }
+  const v = thaiVoice();
+  if (v.all && !v.th) { ttsMsg("เครื่องนี้ไม่มีเสียงอ่านภาษาไทย ติดตั้งเสียงไทยในการตั้งค่าเครื่อง หรืออ่านข้อความบนหน้าจอแทน"); return; }
+  speechSynthesis.cancel();
+  const parts = chunks(text);
+  setListenState(key);
+  parts.forEach((p, i) => {
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = "th-TH"; u.rate = ST.speed; if (v.th) u.voice = v.th;
+    u.onend = () => { if (i === parts.length-1) setListenState(null); };
+    u.onerror = (ev) => {
+      if (ev.error === "canceled" || ev.error === "interrupted") return;
+      setListenState(null); ttsMsg("อ่านออกเสียงไม่สำเร็จ (" + ev.error + ") ใช้ข้อความบนหน้าจอแทน");
+    };
+    speechSynthesis.speak(u);
+  });
+}
+function autoSpeak(text) { if (ST.auto) speak(text, document.body.classList.contains("easy") ? "easy" : "route"); }
+const READ = {
+  route: () => document.body.classList.contains("easy") ? (recRoute() && EASY_TEXT(recRoute())) : STEP_TEXT(focusRoute()),
+  easy: () => recRoute() && EASY_TEXT(recRoute()),
+  explain: () => { const r = recRoute(); return r && r.assistant && r.assistant.explanation; },
+  ask: () => LAST_ASK,
+};
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest(".listen"); if (!b) return;
+  const key = b.dataset.read;
+  if (speakingKey === key) { stopSpeech(); return; }
+  speak(READ[key] && READ[key](), key);
+});
+if (HAS_TTS) speechSynthesis.onvoiceschanged = () => {};
+
+// ---- พูดใส่กล่อง -------------------------------------------------------------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function initMic() {
+  const b = $("micBtn");
+  if (!SR) { b.disabled = true; $("micNote").textContent = "เบราว์เซอร์นี้ไม่รองรับการพูดใส่กล่อง (ลอง Chrome หรือ Edge) พิมพ์แทนได้"; return; }
+  const idle = () => { b.setAttribute("aria-pressed","false"); b.textContent = "🎤 พูด"; };
+  b.onclick = () => {
+    $("micNote").textContent = "";
+    if (rec) { rec.stop(); return; }
+    rec = new SR(); rec.lang = "th-TH"; rec.interimResults = false; rec.maxAlternatives = 1;
+    rec.onstart = () => { b.setAttribute("aria-pressed","true"); b.textContent = "⏹ หยุดฟัง"; announce("กำลังฟัง พูดได้เลย"); };
+    rec.onresult = (ev) => {
+      const t = Array.from(ev.results).map(r => r[0].transcript).join(" ").trim();
+      if (t) { $("askText").value = t; announce("ได้ยินว่า " + t); }
+    };
+    rec.onerror = (ev) => {
+      const m = {"not-allowed":"ไม่ได้รับอนุญาตให้ใช้ไมโครโฟน","service-not-allowed":"ไม่ได้รับอนุญาตให้ใช้ไมโครโฟน",
+        "no-speech":"ไม่ได้ยินเสียง ลองกดพูดอีกครั้ง","audio-capture":"ไม่พบไมโครโฟน","network":"ใช้การพูดไม่ได้ตอนนี้ (ต้องมีอินเทอร์เน็ต) พิมพ์แทนได้"};
+      $("micNote").textContent = m[ev.error] || ("ฟังไม่สำเร็จ (" + ev.error + ") พิมพ์แทนได้"); announce($("micNote").textContent);
+    };
+    rec.onend = () => { rec = null; idle(); };
+    try { rec.start(); } catch (e) { rec = null; idle(); }
+  };
+}
+
+// ---- ปุ่มตั้งค่า ---------------------------------------------------------------
+function setFs(v) {
+  ST.fs = v; document.documentElement.style.setProperty("--fs", v); save();
+  for (const b of document.querySelectorAll("[data-fs]")) b.setAttribute("aria-pressed", String(Number(b.dataset.fs) === v));
+}
+function setHc(on) {
+  ST.hc = on; document.body.classList.toggle("hc", on); save();
+  $("hcBtn").setAttribute("aria-pressed", String(on));
+}
+function setSpeed(v) {
+  ST.speed = v; save();
+  for (const b of document.querySelectorAll("[data-speed]")) b.setAttribute("aria-pressed", String(Number(b.dataset.speed) === v));
+}
+async function setWalk(v, fromUser) {
+  ST.walk = v; save();
+  for (const b of document.querySelectorAll("[data-walk]")) b.setAttribute("aria-pressed", String(Number(b.dataset.walk) === v));
+  if (!fromUser) return;
+  if (DATA) await refresh();
+  const f = WALK.find(w => w[0] === v);
+  announce("ความเร็วเดิน" + (f ? f[1] : "") + " เวลาเดินคำนวณใหม่แล้ว");
+}
+function setAuto(on) { ST.auto = on; save(); $("autoBtn").setAttribute("aria-pressed", String(on)); }
+function setEasy(on) {
+  ST.easy = on; save();
+  document.body.classList.toggle("easy", on);
+  for (const b of document.querySelectorAll(".easyToggle")) b.setAttribute("aria-pressed", String(on));
+  stopSpeech();
+  if (on) { setAuto(true); announce("เปิดโหมดง่าย เลือกปลายทางจากปุ่มใหญ่"); }
+  else { if (DATA) hideStart(); announce("ปิดโหมดง่าย"); }
+  if (DATA) { drawMap(); afterRender(false); refresh(); }  // ขอคำอธิบายสไตล์ง่าย/ปกติจาก server ใหม่
+}
+
+const PRESETS = [
+  {ic:"☕", pre:"ไปตลาดน้อย", find:p => /ตลาดน้อย|Talad Noi/i.test(p.name_th) && p.category === "cafe"},
+  {ic:"🛍️", pre:"ไปตลาด", find:p => p.category === "market"},
+  {ic:"🛕", pre:"ไปไหว้พระ", find:p => p.category === "temple"},
+];
+function renderEasy() {
+  const from = PACK.pois.find(p => p.category === "transit" && nodeById[p.node]);
+  const h = Math.min(23, Math.max(6, new Date().getHours()));
+  const sunny = h >= 8 && h <= 17;
+  $("easyBtns").innerHTML = PRESETS.map(pr => ({pr, p: PACK.pois.find(x => pr.find(x) && nodeById[x.node])}))
+    .filter(x => x.p && from && x.p.node !== from.node)
+    .map(x => `<button type="button" data-node="${esc(x.p.node)}"><span class="ic" aria-hidden="true">${x.pr.ic}</span><span>${esc(x.pr.pre)} ${sunny ? "ร่มๆ" : "สว่างๆ"}<small>${esc(x.p.name_th)}</small></span></button>`).join("");
+  for (const b of $("easyBtns").querySelectorAll("button")) b.onclick = async () => {
+    FROM = from.node; GOAL = b.dataset.node; $("hour").value = h;
+    $("clock").textContent = String(h).padStart(2,"0") + ":00";
+    $("easyOut").innerHTML = `<div role="status">กำลังหาทาง…</div>`;
+    try {
+      await refresh();
+      $("easyOut").focus();
+      announce("ได้เส้นทางแล้ว เดินประมาณ " + Math.round(dmin(recRoute())) + " นาที");
+      autoSpeak(EASY_TEXT(recRoute()));
+    } catch (e) { $("easyOut").innerHTML = `<div class="err" role="alert">หาทางไม่ได้ ลองใหม่อีกครั้ง</div>`; }
+  };
+}
+
+function buildLegend() {
+  const L = [["auto","ตามเวลาจริง (แนะนำ)"],["fastest","เร็วที่สุด"],["day_comfort","สบายกลางวัน"],["night_experience","กลางคืนมีชีวิต"],["step_free_gentle","ทางเรียบ เดินสบาย"]];
+  $("legend").innerHTML = `<b>สัญลักษณ์เส้นทาง</b>` + L.map(([k,t]) =>
+    `<div><svg aria-hidden="true" viewBox="0 0 56 12"><line x1="3" y1="6" x2="53" y2="6" stroke="${COLORS[k]}" stroke-width="5" stroke-dasharray="${DASH[k]}" stroke-linecap="${(k==='day_comfort'||k==='step_free_gentle')?'round':'butt'}"/></svg><span>${ICON[k]} ${t}</span></div>`).join("") +
+    `<div><svg aria-hidden="true" viewBox="0 0 56 12"><line x1="3" y1="6" x2="53" y2="6" stroke="#c0392b" stroke-width="4" stroke-dasharray="7 6"/></svg><span>⚠ ช่วงที่ภาพถ่ายปรับคะแนน</span></div>`;
+}
+
+function initA11y() {
+  buildLegend(); initMic();
+  for (const b of document.querySelectorAll("[data-fs]")) b.onclick = () => setFs(Number(b.dataset.fs));
+  for (const b of document.querySelectorAll("[data-speed]")) b.onclick = () => setSpeed(Number(b.dataset.speed));
+  for (const b of document.querySelectorAll("[data-walk]")) b.onclick = () => setWalk(Number(b.dataset.walk), true);
+  $("hcBtn").onclick = () => setHc(!document.body.classList.contains("hc"));
+  $("autoBtn").onclick = () => setAuto(!ST.auto);
+  $("stopBtn").onclick = stopSpeech;
+  for (const b of document.querySelectorAll(".easyToggle")) b.onclick = () => setEasy(!ST.easy);
+  setFs(ST.fs); setSpeed(ST.speed); setWalk(ST.walk || 1.15, false); setAuto(ST.auto);
+  setHc(ST.hc === null ? matchMedia("(prefers-contrast: more)").matches : ST.hc);
+  renderEasy(); setEasy(ST.easy);
+}
+</script>
+<script src="tour.js"></script>
+<script src="k.js"></script>
+</body>
+</html>

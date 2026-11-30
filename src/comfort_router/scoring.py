@@ -9,6 +9,7 @@
 
 FORBIDDEN_PHRASES = (
     "ปลอดภัยที่สุด", "ปลอดภัยกว่า", "safest", "safer", "guarantee", "รับประกัน",
+    "เข้าถึงได้ 100%", "เรียลไทม์",
 )
 
 DISPLAY_SCORES = (
@@ -103,7 +104,7 @@ def route_reason(baseline, candidate):
 
     if candidate.profile_name == "night_experience":
         pairs = [("lighting", "ช่วงที่มีแสงสว่าง"), ("activity", "ช่วงที่มีร้านเปิดและมีคน")]
-    elif candidate.profile_name == "step_free_gentle":
+    elif candidate.profile_name in ("step_free_gentle", "step_free", "senior"):
         pairs = [("walkability", "ช่วงที่เดินสะดวก"), ("clearance", "ช่วงที่ทางโปร่ง")]
     else:
         pairs = [("shade", "ช่วงที่มีร่มเงา"), ("clearance", "ช่วงที่ทางโปร่ง")]

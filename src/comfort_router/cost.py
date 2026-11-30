@@ -61,6 +61,15 @@ def comfort_multiplier(edge, profile, confidence_floor=0.4, explain=False):
                 "raw": raw, "used": round(value, 3), "contribution": round(contrib, 4),
             })
 
+    # จุดพัก: edge ที่ไม่มี rest_point โดนปรับ เฉพาะ profile ที่ใส่น้ำหนัก "rest" (senior)
+    w_rest = float(weights.get("rest", 0.0))
+    if w_rest:
+        deviation += w_rest * (0.0 if edge.get("rest_point") else 1.0)
+        if explain:
+            parts.append({"term": "rest", "weight": w_rest, "field": "rest_point",
+                          "raw": edge.get("rest_point", ""), "used": 0.0 if edge.get("rest_point") else 1.0,
+                          "contribution": round(w_rest * (0.0 if edge.get("rest_point") else 1.0), 4)})
+
     conf = float(edge.get("confidence", 0.5))
     conf = min(max(conf, 0.0), 1.0)
     shrink = confidence_floor + (1.0 - confidence_floor) * conf

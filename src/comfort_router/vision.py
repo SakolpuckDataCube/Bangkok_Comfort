@@ -24,6 +24,9 @@ SCORE_FIELDS = (
     "walkability_score",
 )
 
+ACCESS_BOOLS = ("steps_detected", "ramp_detected", "sidewalk_blocked")
+SURFACES = ("good", "fair", "poor")
+
 REQUIRED = ("edge_id", "captured_period", "scores", "confidence", "model")
 
 
@@ -42,6 +45,9 @@ class VisionResult(object):
         self.model = payload["model"]
         self.analyzed_at = payload.get("analyzed_at", "")
         self.data_label = payload.get("data_label", "vision_derived")
+        # ฟิลด์ accessibility ทั้งหมดไม่บังคับ (None = ภาพไม่ได้บอก)
+        self.access = dict((k, payload[k]) for k in ACCESS_BOOLS + ("surface_condition",)
+                           if payload.get(k) is not None)
         self.raw = payload
 
     def __repr__(self):
@@ -99,6 +105,12 @@ def validate_vision(payload, known_edge_ids=None):
     obs = payload.get("observations", [])
     if not isinstance(obs, list) or any(not isinstance(o, str) for o in obs):
         raise VisionError("observations ต้องเป็น list ของสตริง")
+
+    for k in ACCESS_BOOLS:
+        if k in payload and not isinstance(payload[k], bool):
+            raise VisionError("%s ต้องเป็น true/false" % k)
+    if "surface_condition" in payload and payload["surface_condition"] not in SURFACES:
+        raise VisionError("surface_condition ต้องเป็น good, fair หรือ poor")
 
     return VisionResult(payload)
 
@@ -167,8 +179,36 @@ def apply_vision(edges, result, min_confidence=0.35):
     edge["vision_fields"] = sorted(set(edge.get("vision_fields", []))
                                    | set(result.scores.keys()))
 
+    access_changes = []
+
+    def _set(field, new):
+        old = edge.get(field)
+        edge[field] = new
+        if old != new:
+            access_changes.append({"field": field, "old": old, "new": new})
+
+    a = result.access
+    if "steps_detected" in a:
+        _set("has_steps", a["steps_detected"])
+        if a["steps_detected"] and not edge.get("kerb_type") in ("high",):
+            _set("kerb_type", "high")
+    if "ramp_detected" in a:
+        _set("ramp_detected", a["ramp_detected"])
+    if "surface_condition" in a:
+        _set("surface_condition", a["surface_condition"])
+    if a.get("sidewalk_blocked"):
+        _set("obstruction_score", max(float(edge.get("obstruction_score", 0.5)), 0.9))
+    if a:
+        edge["acc_source"] = "vision:" + result.model
+        edge["acc_confidence"] = result.confidence
+        edge["acc_last_verified_at"] = result.analyzed_at
+        edge["acc_data_label"] = result.data_label
+        if a.get("sidewalk_blocked") and "obstruction_score" not in result.scores:
+            edge["vision_fields"] = sorted(set(edge["vision_fields"]) | {"obstruction_score"})
+
     return {
         "edge_id": result.edge_id,
+        "access_changes": access_changes,
         "applied": True,
         "street": edge["street_name_th"],
         "confidence": result.confidence,

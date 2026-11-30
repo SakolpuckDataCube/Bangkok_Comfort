@@ -242,6 +242,15 @@
       <div id="interests" role="group" aria-labelledby="intLbl" style="display:flex;flex-wrap:wrap;gap:7px"></div>
     </div>
 
+    <div style="margin-top:17px">
+      <div id="profLbl0" style="font-size:0.75rem;font-weight:600;color:var(--muted);margin-bottom:8px">โปรไฟล์ผู้เดิน · กดครั้งเดียวเปลี่ยนเส้นทางที่แนะนำ</div>
+      <div id="profStart" class="profrow" role="group" aria-labelledby="profLbl0">
+        <button type="button" class="profb" data-v="default" aria-pressed="true">ทั่วไป</button>
+        <button type="button" class="profb" data-v="step_free" aria-pressed="false">ทางเรียบ ไม่มีขั้นบันได</button>
+        <button type="button" class="profb" data-v="senior" aria-pressed="false">ผู้สูงอายุ</button>
+      </div>
+      <div class="note" style="margin-top:6px">"ไม่มีขั้นบันได" คือรายงานจากข้อมูลจำลอง ไม่ใช่การรับรองว่าเข้าถึงได้</div>
+    </div>
     <button type="button" class="easybtn easyToggle" aria-pressed="false" style="width:100%;margin-top:10px;font-size:1.25rem;font-weight:700;padding:14px;text-align:center">🧒 โหมดง่าย (ปุ่มใหญ่ ฟังเสียงได้)</button>
     <button type="button" id="goTour" style="width:100%;margin-top:10px;font-size:1.125rem;font-weight:700;padding:14px;text-align:center;border:2px solid var(--teal)">🗺️ โหมดท่องเที่ยว ดูร้านเปิด-ปิด + ให้ AI จัดทริป</button>
     <button id="skipToAsk" style="width:100%;margin-top:10px;background:none;border:1.5px dashed var(--line);color:var(--teal);padding:12px;text-align:center">หรือพิมพ์คำขอเป็นภาษาไทย</button>
@@ -338,15 +347,21 @@
 
 <script>
 const COLORS = {auto:"#6b3fa0", fastest:"#56606a", day_comfort:"#0072b2",
-                night_experience:"#b34700", step_free_gentle:"#1b7a3a"};
+                night_experience:"#b34700", step_free_gentle:"#1b7a3a", step_free:"#00695c", senior:"#8e2450"};
 // ไม่พึ่งสีอย่างเดียว: ลายเส้น + ไอคอน + ชื่อ
-const DASH = {auto:"none", fastest:"16 10", day_comfort:"2 12", night_experience:"30 8 4 8", step_free_gentle:"1 7"};
-const ICON = {auto:"🧭", fastest:"⚡", day_comfort:"☀️", night_experience:"🌙", step_free_gentle:"🦽"};
+const DASH = {auto:"none", fastest:"16 10", day_comfort:"2 12", night_experience:"30 8 4 8", step_free_gentle:"1 7", step_free:"6 6", senior:"20 6 2 6"};
+const ICON = {auto:"🧭", fastest:"⚡", day_comfort:"☀️", night_experience:"🌙", step_free_gentle:"🦽", step_free:"♿", senior:"🧓"};
 const SVG = "http://www.w3.org/2000/svg";
 const WALK = [[1.15,"ปกติ"],[0.8,"ช้า"],[0.5,"ช้ามาก"]];
 // นาทีที่แสดง = ระยะ / ความเร็วที่เลือก (สูตรเดียวกับ server ซึ่งรับ speed ด้วย)
 const dmin = (r) => r.length_m / (ST.walk || 1.15) / 60;
 let PACK = null, DATA = null, focus = null;
+// เส้นที่ status=blocked ไม่มีเส้นให้วาด แยกเก็บไว้แสดงเป็นข้อความว่าช่วงไหนติด
+function splitBlocked(d) {
+  d.blocked = d.routes.filter(r => r.status === "blocked");
+  d.routes = d.routes.filter(r => r.status !== "blocked");
+  return d;
+}
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs) => {
@@ -508,13 +523,26 @@ function renderAssistant() {
     </div>`;
 }
 
+const yn = (v) => v === true ? "ใช่" : v === false ? "ไม่ใช่" : "ไม่ระบุ";
+const SURFTH = {good: "ดี", fair: "พอใช้", poor: "ขรุขระ"};
+// ผลอ่านภาพ: ช่องใหม่ + การเปลี่ยนแปลง + ป้ายที่มาตรงความจริง (AI จริง / ไฟล์สำรอง)
+function visFields(v) {
+  const r = v.raw || v, ch = v.access_changes || (v.diff && v.diff.access_changes) || [];
+  const fx = v.source !== "api";
+  return `<div>${fx ? `<span class="tag fb">ไฟล์สำรอง (fixture) ไม่ได้อ่านจากภาพของคุณ</span> <span class="tag mock">ตัวอย่างจำลอง</span>` : `<span class="tag ai">AI จริง</span>`}</div>
+    <ul class="visf"><li>พบขั้นบันได: <b>${yn(r.steps_detected)}</b></li><li>พบทางลาด: <b>${yn(r.ramp_detected)}</b></li>
+      <li>สภาพผิวทาง: <b>${esc(SURFTH[r.surface_condition] || "ไม่ระบุ")}</b></li><li>ทางเท้าถูกกีด: <b>${yn(r.sidewalk_blocked)}</b></li></ul>
+    ${ch.length ? `<div class="note">ค่าที่ถูกเปลี่ยน: ${ch.map(c => `${esc(c.field)} ${esc(c.old)} → ${esc(c.new)}`).join(" · ")}</div>` : ""}
+    ${v.step_free_rerouted ? `<div class="note" role="status"><b>เส้นทางไร้ขั้นบันไดเปลี่ยนแล้ว</b> ตามภาพนี้</div>` : ""}`;
+}
 function renderVision() {
   const log = DATA.vision_log || [];
   if (!log.length) { $("visionout").innerHTML = ""; return; }
   const v = log[log.length-1];
   $("visionout").innerHTML = `
     <h2>ผลวิเคราะห์ภาพล่าสุด</h2>
-    <pre>${JSON.stringify(v.raw, null, 2)}</pre>
+    ${visFields(v)}
+    <details><summary>ดูข้อมูลดิบ (JSON)</summary><pre>${esc(JSON.stringify(v.raw, null, 2))}</pre></details>
     <div class="note" style="margin-top:8px">
       แหล่ง: <b>${v.source}</b> · edge ${v.edge_id} · confidence ${v.confidence}<br>
       ${v.observations.map(o=>'• '+o).join("<br>")}<br>
@@ -534,7 +562,8 @@ function renderTags() {
 
 function renderFixtures() {
   $("fixtures").innerHTML =
-    PACK.fixtures.map(f => `<button data-f="${f}">อัปโหลดภาพ (fixture) · ${f}</button>`).join("")
+    (PACK.fixtures.includes("day_steps_detected.json") ? `<button data-f="day_steps_detected.json" class="primary">ตัวอย่าง: พบขั้นบันได <span class="tag fb">ไฟล์สำรอง ไม่ใช่ AI</span></button>` : "")
+    + PACK.fixtures.filter(f => f !== "day_steps_detected.json").map(f => `<button data-f="${f}">อัปโหลดภาพ (fixture) · ${f}</button>`).join("")
     + `<button id="reset">ล้างผล Vision ทั้งหมด</button>`;
   for (const b of document.querySelectorAll("#fixtures button[data-f]")) {
     b.onclick = async () => {
@@ -546,6 +575,8 @@ function renderFixtures() {
       try { out = await res.json(); } catch (e) {}
       if (!res.ok || out.error) alert(friendlyError(res.status, out));
       await refresh(); await reloadPack();
+      announce(out.step_free_rerouted ? "ผลตัวอย่างจำลอง เส้นทางไร้ขั้นบันไดเปลี่ยนแล้ว" : "ผลตัวอย่างจำลอง อัปเดตข้อมูลช่วงถนนแล้ว");
+      const vb = $("visionout"); if (vb) { vb.setAttribute("tabindex", "-1"); vb.focus(); }
     };
   }
   $("reset").onclick = async () => {
@@ -610,7 +641,7 @@ async function refresh() {
     d = await r.json();
   } catch (e) { alert("เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง"); return; }
   if (!r.ok || !d || d.error) { alert(friendlyError(r.status, d)); return; }
-  DATA = d;
+  DATA = splitBlocked(d);
   focus = (focus && DATA.routes.some(x => x.profile === focus)) ? focus : DATA.recommended_profile;
   $("journey").textContent = DATA.start.name + "  →  " + DATA.goal.name;
   const s = DATA.sun;
@@ -694,7 +725,7 @@ function fillChips() {
 
 // ใช้ routes ที่ server ส่งกลับมาวาดใหม่ทั้งหน้า โดยไม่ยิง /api/routes ซ้ำ
 function applyRoutes(d) {
-  DATA = d;
+  DATA = splitBlocked(d);
   if (d.start && d.start.node) FROM = d.start.node;
   if (d.goal && d.goal.node) GOAL = d.goal.node;
   if (d.hour != null) {
@@ -775,10 +806,11 @@ $("upBtn").onclick = async () => {
       edge_id: $("upEdge").value, period: $("upPeriod").value, hour: Number($("hour").value),
       start: FROM, goal: GOAL});
     if (o.routes) applyRoutes(o.routes); else await refresh();
+    await reloadPack();
     const ok = o.rerouted;
     $("upOut").innerHTML = `<div class="box">
-      ${srcBadge(o.source)} <span class="tag mock">ข้อมูลจำลอง</span>
-      <div style="margin-top:8px"><b>AI อ่านได้:</b> ${esc((o.observations||[]).join(" · ")||"-")}</div>
+      ${visFields(o)} <span class="tag mock">ข้อมูลจำลอง</span>
+      <div style="margin-top:8px"><b>${o.source === "api" ? "AI อ่านได้" : "ผลจากไฟล์สำรอง"}:</b> ${esc((o.observations||[]).join(" · ")||"-")}</div>
       <div>ช่วงถนน ${esc(o.edge_id)} · ความมั่นใจ ${esc(o.confidence)} · ผ่านการตรวจค่า: <b>${(o.diff && o.diff.applied===false) ? "ไม่ผ่าน/ไม่ถูกใช้" : "ผ่าน"}</b></div>
       <div><b>${ok ? "เปลี่ยนเส้นทางแล้ว" : "ยังไม่เปลี่ยนเส้นทาง"}</b> ·
         Comfort ถ้าเดินเส้นเดิม ${esc(o.comfort_if_unchanged)} → เส้นใหม่ ${esc(o.comfort_after_reroute)}

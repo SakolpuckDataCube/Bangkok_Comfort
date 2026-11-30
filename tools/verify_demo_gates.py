@@ -72,6 +72,18 @@ def main():
          "node โดดเดี่ยว %s / เดินไม่ถึง %s"
          % (rep["orphan_nodes"] or "ไม่มี", rep["unreachable_from_largest"] or "ไม่มี"))
 
+    step_ids = [e for e, ed in pack.edges.items() if ed.get("has_steps")]
+    try:
+        sfr = route(pack, g, START, GOAL, "step_free")
+        sf_ok, sf_bad = True, [e for e in sfr.edge_ids if pack.edges[e].get("has_steps")]
+    except ValueError:
+        sf_ok, sf_bad = False, []
+    fr = route(pack, g, START, GOAL, "fastest")
+    on_fast = [e for e in fr.edge_ids if e in step_ids]
+    gate("G0e", "เส้นทาง demo มี edge ขั้นบันได (จำลอง) 1-2+ จุด และมีทางเลี่ยงที่ไม่มีขั้น",
+         len(on_fast) >= 1 and sf_ok and not sf_bad,
+         "ขั้นบนเส้นเร็วสุด %s / step_free หาเจอ %s / ใช้ขั้น %s" % (on_fast, sf_ok, sf_bad))
+
     # ---- G1 เลื่อนเวลาแล้วเส้นทางเปลี่ยน ---------------------------------
     routes = {}
     for name in ("fastest", "day_comfort", "night_experience"):
@@ -401,6 +413,13 @@ def main():
     gate("G11c", "Tour Planner (template) ไม่มีคำต้องห้ามและไม่มี POI ที่ปิดในแผน",
          not tour_bad and not closed_leak,
          "คำต้องห้าม %s ปิดแต่อยู่ในแผน %s" % (tour_bad[:3] or "ไม่มี", closed_leak[:3] or "ไม่มี"))
+
+    acc_rows = read_rows("edge_scores.csv")
+    acc_bad = [r["edge_id"] for r in acc_rows
+               if r.get("acc_data_label") != "mock" or r.get("acc_source") != "mock_estimate"
+               or r.get("has_steps") not in ("0", "1")]
+    gate("G4e", "ค่า accessibility ทุกแถวติดป้าย mock (mock_estimate) ไม่อ้างว่าสำรวจจริง",
+         not acc_bad and bool(acc_rows), "แถวที่ผิด %s" % (acc_bad[:5] or "ไม่มี"))
 
     # ---- G5 attribution ---------------------------------------------------
     attr_path = os.path.join(PACK, "ATTRIBUTION.md")

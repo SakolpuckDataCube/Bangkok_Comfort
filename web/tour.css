@@ -85,3 +85,18 @@ body.hc .needb[aria-pressed=true],body.hc .pick[aria-pressed=true]{background:#0
 ul.fblist{margin:8px 0;padding-left:1.2rem;line-height:1.55}ul.fblist li{margin-bottom:8px}
 #fbPanel a{color:#0a2f7a}
 body.hc .tag.open{border:2px solid #000}
+
+/* Q: profile buttons, access lines, hazard layer */
+.profrow,.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.profb{border-radius:999px;border:2px solid var(--teal);padding:10px 16px;min-height:44px;min-width:44px;font-weight:700;text-align:center;background:#fff;color:var(--ink);cursor:pointer}
+.profb[aria-pressed="true"]{background:var(--teal);color:#fff}
+.profb[aria-pressed="true"]::before{content:"✓ "}
+article.opt .accl{background:#eef6ee;border:1px solid #1b5e20;border-radius:8px;padding:6px 8px;color:#0d3d1b}
+.warn.blk{border:2px solid #000;background:#fff3cd;color:#000}
+.hazbox{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.hazbox h3{margin:0 0 6px;font-size:1rem}
+.hazlist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.hazb{min-height:44px;border:2px solid #000;border-radius:8px;background:#fff;color:#000;padding:6px 10px;cursor:pointer;font:inherit}
+.hazmk{cursor:pointer}.hazmk:focus{outline:4px solid #0072b2}
+.visf{margin:6px 0;padding-left:1.2rem;line-height:1.6}
+.legend div>span{display:inline;width:auto;height:auto;background:none;border:0}

@@ -1,0 +1,31 @@
+# Render Blueprint (Docker web service). Not tested on Render yet.
+# Secrets: leave values EMPTY in git. Fill them in the Render Dashboard (sync: false).
+# Free-tier limits and sleep behaviour: check the provider's pricing page before use.
+services:
+  - type: web
+    name: bangkok-comfort-router
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/pack
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      # Render sets PORT itself; the Dockerfile CMD reads $PORT.
+      # - key: PORT
+      #     (do not hardcode)
+      - key: AWS_REGION
+        value: us-east-1
+      # Secret placeholders. Never put real values here.
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: COMFORT_VISION_MODEL
+        sync: false
+      - key: COMFORT_TEXT_MODEL
+        sync: false
+      # Set NO_LLM to any non-empty value (for example 1) to turn AI off.
+      # - key: NO_LLM
+      #   value: "1"
