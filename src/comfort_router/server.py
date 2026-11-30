@@ -93,7 +93,8 @@ def parse_flag(v):
     return v in (True, 1, "1", "true")
 MIME = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
         ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
-        ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg"}
+        ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
+    ".txt": "text/plain; charset=utf-8"}
 
 
 class DemoState(object):
@@ -703,6 +704,16 @@ def make_handler(state):
             full = os.path.join(state.web_dir, rel)
             if not os.path.abspath(full).startswith(os.path.abspath(state.web_dir)):
                 return self._json({"error": "ห้ามออกนอกโฟลเดอร์ web"}, 403)
+            # โฟลเดอร์ที่มี index.html เช่น /app/ ; /app ไม่มี / ท้าย ส่งต่อไป /app/ ให้ path สัมพัทธ์ถูก
+            if os.path.isdir(full) and os.path.isfile(os.path.join(full, "index.html")):
+                if not path.endswith("/"):
+                    self.send_response(301)
+                    # สร้างจาก rel ที่ normalize แล้ว ไม่ใช้ path ดิบ กัน //host กลายเป็น redirect ออกนอกเว็บ
+                    self.send_header("Location", "/" + rel + "/")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return None
+                full = os.path.join(full, "index.html")
             if not os.path.isfile(full):
                 return self._json({"error": "ไม่พบไฟล์ %s" % rel}, 404)
             with open(full, "rb") as f:
