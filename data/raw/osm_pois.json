@@ -1,0 +1,8778 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-30T03:58:13Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1618612209,
+  "lat": 13.7417286,
+  "lon": 100.5134880,
+  "tags": {
+    "amenity": "cafe",
+    "name": "One More"
+  }
+},
+{
+  "type": "node",
+  "id": 1856825043,
+  "lat": 13.7426542,
+  "lon": 100.5092544,
+  "tags": {
+    "amenity": "fast_food",
+    "diet:vegetarian": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2753744885,
+  "lat": 13.7397107,
+  "lon": 100.5112057,
+  "tags": {
+    "addr:housenumber": "479-481",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "Yaowaraj Road",
+    "brand": "Burasari Hotels",
+    "internet_access": "wlan",
+    "name": "Shanghai Mansion Bangkok",
+    "operator": "Burasari Hotels",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "website": "https://www.shanghaimansion.com"
+  }
+},
+{
+  "type": "node",
+  "id": 2972682325,
+  "lat": 13.7378692,
+  "lon": 100.5067127,
+  "tags": {
+    "amenity": "restaurant",
+    "diet:vegetarian": "only",
+    "name": "Chijuya Jing Xin Health Food",
+    "name:de": "Vegetarisch"
+  }
+},
+{
+  "type": "node",
+  "id": 2972694737,
+  "lat": 13.7374802,
+  "lon": 100.5093733,
+  "tags": {
+    "addr:housenumber": "550",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "Vanich 1",
+    "name": "Shadowinn Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 3027086933,
+  "lat": 13.7408245,
+  "lon": 100.5091373,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "Hua Seng Hong"
+  }
+},
+{
+  "type": "node",
+  "id": 3052617002,
+  "lat": 13.7446785,
+  "lon": 100.5104548,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "ศาลเจ้าไต้ฮงกง",
+    "name:en": "Tai Hong Kong Shrine",
+    "religion": "chinese_folk"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836170,
+  "lat": 13.7435858,
+  "lon": 100.5067644,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name": "เซี่ยงกี่ข้าวต้มปลา",
+    "name:en": "Siang Ki Khao Tom Pla",
+    "name:th": "เซี่ยงกี่ข้าวต้มปลา",
+    "name:zh": "蒋纪伊餐厅"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836171,
+  "lat": 13.7397830,
+  "lon": 100.5110990,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "ไชน่าทาวน์ สกาล่า",
+    "name:en": "China Town Scala 2",
+    "name:th": "ไชน่าทาวน์ สกาล่า"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836172,
+  "lat": 13.7396439,
+  "lon": 100.5112985,
+  "tags": {
+    "amenity": "restaurant",
+    "check_date": "2026-09-30",
+    "cuisine": "chinese;shark_fin",
+    "name": "China Town Scala",
+    "name:en": "China Town Scala",
+    "name:th": "ภัตตาคารหูฉลามไ๙น่าทาวน์"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836173,
+  "lat": 13.7393078,
+  "lon": 100.5106345,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Eiah Sae",
+    "name:en": "Eiah-Sae益生老店",
+    "name:ru": "Кафе Иа-Сэ старое кафе",
+    "opening_hours": "Mo-Su 09:00-18:00"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836174,
+  "lat": 13.7391568,
+  "lon": 100.5109732,
+  "tags": {
+    "amenity": "cafe",
+    "name": "เอ็กเต็งผู่กี่",
+    "name:en": "Ek Teng Phu Ki"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836178,
+  "lat": 13.7401918,
+  "lon": 100.5099957,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "Kuay Jab Nai Ek",
+    "name:en": "Kuay Jab Nai Ek"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836179,
+  "lat": 13.7417500,
+  "lon": 100.5107544,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "สมาคมกว๋องสิวแห่งประเทศไทย",
+    "name:en": "Kwong Siew Association of Thailand",
+    "name:yue": "taai3 gwok3 gwong2 siu6 wui6 gun2",
+    "name:zh-Hant": "泰國廣肇會館",
+    "religion": "buddhist",
+    "wikipedia": "zh:泰國廣肇會館"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836180,
+  "lat": 13.7399758,
+  "lon": 100.5107612,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "Lao Li Shark's FIn",
+    "name:en": "Lao Li Shark's Fin",
+    "name:th": "เล่าลี่ หูฉลาม"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836182,
+  "lat": 13.7402575,
+  "lon": 100.5107882,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "Nam Sing 2",
+    "name:en": "Nam Sing 2"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836183,
+  "lat": 13.7398462,
+  "lon": 100.5109781,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "Nam Sing",
+    "name:en": "Nam Sing"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836184,
+  "lat": 13.7402766,
+  "lon": 100.5104172,
+  "tags": {
+    "name": "โรงแรม บรอดเวย์",
+    "name:en": "Road Way Hotel",
+    "name:th": "โรงแรม บรอดเวย์",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836185,
+  "lat": 13.7367162,
+  "lon": 100.5110977,
+  "tags": {
+    "name": "พิพิธภัณฑ์ท้องถิ่นกรุงเทพมหานคร เขตสัมพันธวงศ์",
+    "name:en": "Samphanthawong Museum",
+    "name:th": "พิพิธภัณฑ์ท้องถิ่นกรุงเทพมหานคร เขตสัมพันธวงศ์",
+    "tourism": "museum",
+    "wikidata": "Q7410108",
+    "wikipedia": "en:Samphanthawong Museum"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836186,
+  "lat": 13.7421480,
+  "lon": 100.5070449,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "ร้านอาหาร เชียงการีล่า",
+    "name:en": "Shangarila Restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836189,
+  "lat": 13.7401179,
+  "lon": 100.5106666,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese;thai",
+    "name": "T&K Seafood",
+    "name:en": "China Town",
+    "opening_hours": "Mo-Su 16:30-02:00",
+    "phone": "+6622234519"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836190,
+  "lat": 13.7400832,
+  "lon": 100.5092138,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "seafood",
+    "name": "ภัตตาคารตั้งใจอยู่",
+    "name:en": "Tang Jai Yoo"
+  }
+},
+{
+  "type": "node",
+  "id": 3096836191,
+  "lat": 13.7394088,
+  "lon": 100.5111917,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "diet:gluten_free": "yes",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "name": "The Canton House",
+    "name:en": "The Canton House",
+    "name:th": "เดอะ แคนตัน เฮาส",
+    "name:zh": "广东屋",
+    "opening_hours": "Mo-Su 11:00-22:00",
+    "outdoor_seating": "veranda",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3096838030,
+  "lat": 13.7349208,
+  "lon": 100.5108267,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3265832103,
+  "lat": 13.7344165,
+  "lon": 100.5117092,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "place_of_worship",
+    "denomination": "Hokkien",
+    "name": "ศาลเจ้าโจวซือกง",
+    "name:en": "Chow Sue Kong Shrine",
+    "religion": "chinese_folk"
+  }
+},
+{
+  "type": "node",
+  "id": 3303529587,
+  "lat": 13.7401233,
+  "lon": 100.5104986,
+  "tags": {
+    "addr:street": "Yoawarat Road",
+    "amenity": "restaurant",
+    "name": "L&R Seafood",
+    "name:en": "Lek & Rut Seafood"
+  }
+},
+{
+  "type": "node",
+  "id": 3431325827,
+  "lat": 13.7427509,
+  "lon": 100.5068921,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "check_date": "2024-02-29",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "name:en": "Starbucks Coffee",
+    "name:th": "สตาร์บัคส์",
+    "official_name": "Starbucks Coffee",
+    "outdoor_seating": "yes",
+    "shop": "coffee",
+    "smoking": "no",
+    "takeaway": "yes",
+    "website": "https://www.starbucks.co.th/"
+  }
+},
+{
+  "type": "node",
+  "id": 3955669945,
+  "lat": 13.7412320,
+  "lon": 100.5099646,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese"
+  }
+},
+{
+  "type": "node",
+  "id": 3971793978,
+  "lat": 13.7366178,
+  "lon": 100.5149788,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Street food restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 3972065649,
+  "lat": 13.7364524,
+  "lon": 100.5105646,
+  "tags": {
+    "amenity": "restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 3977868212,
+  "lat": 13.7430471,
+  "lon": 100.5087696,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Dim Sum bakery - restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 3977890869,
+  "lat": 13.7450240,
+  "lon": 100.5072785,
+  "tags": {
+    "amenity": "marketplace",
+    "name:en": "Market - telephone parts"
+  }
+},
+{
+  "type": "node",
+  "id": 3977890871,
+  "lat": 13.7393763,
+  "lon": 100.5139407,
+  "tags": {
+    "addr:housenumber": "221",
+    "addr:street": "ซอยนานา",
+    "amenity": "bar",
+    "cuisine": "spanish",
+    "internet_access": "wlan",
+    "name": "El Chiringuito",
+    "opening_hours": "Th-Su 18:00-00:00",
+    "outdoor_seating": "yes",
+    "toilets:access": "customers",
+    "toilets:wheelchair": "no",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3977891082,
+  "lat": 13.7416484,
+  "lon": 100.5112574,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Lahour Restaurant",
+    "note": "Street food restaurants"
+  }
+},
+{
+  "type": "node",
+  "id": 3977891361,
+  "lat": 13.7421448,
+  "lon": 100.5106099,
+  "tags": {
+    "amenity": "marketplace",
+    "note": "Vegetables market"
+  }
+},
+{
+  "type": "node",
+  "id": 3977891363,
+  "lat": 13.7396043,
+  "lon": 100.5143618,
+  "tags": {
+    "amenity": "bar",
+    "cuisine": "regional;thai",
+    "name": "Tep bar",
+    "opening_hours": "Mo-Su 18:00-00:00",
+    "website": "https://www.tepmahanakhon.com"
+  }
+},
+{
+  "type": "node",
+  "id": 4045556923,
+  "lat": 13.7344426,
+  "lon": 100.5119774,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "768",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยวาณิช 2",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "bar": "yes",
+    "check_date": "2023-11-19",
+    "cuisine": "thai",
+    "delivery": "no",
+    "level": "8,9",
+    "name": "River Vibe Restaurant & Bar",
+    "outdoor_seating": "yes",
+    "phone": "+66 2 234 5429",
+    "website": "http://riverview.digitech-system.com/river-vibe-moment/#"
+  }
+},
+{
+  "type": "node",
+  "id": 4148053090,
+  "lat": 13.7420413,
+  "lon": 100.5106525,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "asian",
+    "name": "Nai Mong Hoy Tod",
+    "name:th": "นายหมงหอยทอด",
+    "opening_hours": "Mo-Su 10:30-21:30"
+  }
+},
+{
+  "type": "node",
+  "id": 4148065589,
+  "lat": 13.7406149,
+  "lon": 100.5092201,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Kuay Jab Uan Pochana",
+    "name:ko": "야오와랏",
+    "name:th": "ก๋วยจั๊บอ้วนโภชนา",
+    "opening_hours": "Mo-Su 18:00-03:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4181473477,
+  "lat": 13.7359782,
+  "lon": 100.5126385,
+  "tags": {
+    "name": "Bangkok Story",
+    "tourism": "hostel",
+    "website": "https://www.facebook.com/BangkokStoryHostel/"
+  }
+},
+{
+  "type": "node",
+  "id": 4186179997,
+  "lat": 13.7431940,
+  "lon": 100.5089304,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Khao Gaeng Jake Puey",
+    "opening_hours": "Mo-Su 16:00-21:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4187833103,
+  "lat": 13.7371886,
+  "lon": 100.5085785,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "japanese",
+    "diet:vegetarian": "only",
+    "name": "Chijuya",
+    "name:th": "Chijuya vegan + sushi"
+  }
+},
+{
+  "type": "node",
+  "id": 4227543789,
+  "lat": 13.7301361,
+  "lon": 100.5148374,
+  "tags": {
+    "addr:housenumber": "30",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "เจริญกรุง 30",
+    "amenity": "cafe",
+    "internet_access": "yes",
+    "name": "เบลล่า บิสโตร์ เฮ้าส์",
+    "name:en": "Bellea Bristro House",
+    "name:th": "เบลล่า บิสโตร์ เฮ้าส์",
+    "opening_hours": "Mo-Su 07:00-16:00",
+    "smoking": "outside"
+  }
+},
+{
+  "type": "node",
+  "id": 4332484316,
+  "lat": 13.7404377,
+  "lon": 100.5149537,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 4347076991,
+  "lat": 13.7449008,
+  "lon": 100.5153834,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 4366333024,
+  "lat": 13.7395689,
+  "lon": 100.5046894,
+  "tags": {
+    "amenity": "restaurant",
+    "capacity": "30",
+    "cuisine": "regional",
+    "name": "ส้มตำราชวงค์",
+    "name:en": "Som Tam Rajawongse",
+    "name:th": "ส้มตำราชวงค์"
+  }
+},
+{
+  "type": "node",
+  "id": 4411212890,
+  "lat": 13.7336284,
+  "lon": 100.5119772,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "internet_access": "wlan",
+    "name": "โซวเฮงไถ่",
+    "name:de": "So Heng Tai Café",
+    "name:en": "So Heng Thai cafe",
+    "name:ru": "Старое кафе",
+    "opening_hours": "Mo-Su 09:00-18:00",
+    "website": "https://m.facebook.com/Sohengtai/"
+  }
+},
+{
+  "type": "node",
+  "id": 4417189497,
+  "lat": 13.7405971,
+  "lon": 100.5092756,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "tea;coffee",
+    "name": "Double Dogs Tea Room",
+    "name:en": "Double Dogs Room",
+    "outdoor_seating": "no",
+    "smoking": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4422092090,
+  "lat": 13.7392418,
+  "lon": 100.5137442,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 4459044126,
+  "lat": 13.7361420,
+  "lon": 100.5137059,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "หมูทอด",
+    "name:en": "Headcorner",
+    "name:th": "หมูทอด"
+  }
+},
+{
+  "type": "node",
+  "id": 4459265508,
+  "lat": 13.7361620,
+  "lon": 100.5117579,
+  "tags": {
+    "addr:housenumber": "1664",
+    "amenity": "restaurant",
+    "name": "ข้าวต้ม เล่าตั๊ง สาขา2",
+    "name:en": "Khaotom Lao Tang Sakha 2",
+    "name:th": "ข้าวต้ม เล่าตั๊ง สาขา2"
+  }
+},
+{
+  "type": "node",
+  "id": 4459535480,
+  "lat": 13.7392155,
+  "lon": 100.5114519,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "ภัตตาคาร ไต่เซ้ง",
+    "name:en": "Tai Zheng",
+    "name:th": "ภัตตาคาร ไต่เซ้ง"
+  }
+},
+{
+  "type": "node",
+  "id": 4459535482,
+  "lat": 13.7389567,
+  "lon": 100.5118115,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "The Pizza Company",
+    "brand:wikidata": "Q2413520",
+    "cuisine": "pizza",
+    "name": "The Pizza Company",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4459548647,
+  "lat": 13.7402203,
+  "lon": 100.5098357,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "ร้านก๋วยจั๊บนายเอ็ก",
+    "name:en": "Kuai Chap Nai Ek",
+    "name:th": "ร้านก๋วยจั๊บนายเอ็ก"
+  }
+},
+{
+  "type": "node",
+  "id": 4459549545,
+  "lat": 13.7403075,
+  "lon": 100.5096383,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "อึ้งเป็งชุงลูกชิ้นปลา",
+    "name:en": "Ueng Peng Chung Lukchin Pla",
+    "name:th": "อึ้งเป็งชุงลูกชิ้นปลา"
+  }
+},
+{
+  "type": "node",
+  "id": 4459562291,
+  "lat": 13.7401156,
+  "lon": 100.5091783,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "ยิ้มยิ้ม",
+    "name:en": "Jim Jim",
+    "name:th": "ยิ้มยิ้ม"
+  }
+},
+{
+  "type": "node",
+  "id": 4459588970,
+  "lat": 13.7392916,
+  "lon": 100.5054868,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "ซิงเตียซัว",
+    "name:en": "Sing Tia Sua",
+    "name:th": "ซิงเตียซัว"
+  }
+},
+{
+  "type": "node",
+  "id": 4459592520,
+  "lat": 13.7388689,
+  "lon": 100.5043730,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Wan Fah"
+  }
+},
+{
+  "type": "node",
+  "id": 4459592524,
+  "lat": 13.7394309,
+  "lon": 100.5046051,
+  "tags": {
+    "amenity": "cafe",
+    "name": "กาแฟดอยช้าง",
+    "name:en": "Doi Chang Coffee",
+    "name:th": "กาแฟดอยช้าง"
+  }
+},
+{
+  "type": "node",
+  "id": 4459617687,
+  "lat": 13.7417817,
+  "lon": 100.5043539,
+  "tags": {
+    "access": "permissive",
+    "amenity": "toilets",
+    "fee": "yes",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4460155692,
+  "lat": 13.7443505,
+  "lon": 100.5070783,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "จังกิมฮั่วเตียง",
+    "name:en": "Chang Kim Hua Tiang",
+    "name:th": "จังกิมฮั่วเตียง"
+  }
+},
+{
+  "type": "node",
+  "id": 4460263501,
+  "lat": 13.7407043,
+  "lon": 100.5142917,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "baptist",
+    "name": "คริสตจักรไมตรีจิต",
+    "name:en": "The Maitrichit Chinese Baptist Church",
+    "name:th": "คริสตจักรไมตรีจิต",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 4460300490,
+  "lat": 13.7389422,
+  "lon": 100.5153219,
+  "tags": {
+    "air_conditioning": "yes",
+    "breakfast": "buffet",
+    "contact:email": "info@srikrunghotel.com",
+    "contact:fax": "+66 2 225 5705",
+    "contact:phone": "+66 2 225 0132",
+    "description": "2 elevators available",
+    "elevator": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "โรงแรมกรุงเกษมศรีกรุง",
+    "name:en": "The Krungkasem Srikrung Hotel",
+    "name:th": "โรงแรมกรุงเกษมศรีกรุง",
+    "name:zh": "曼谷新玛丽V宾馆",
+    "phone": "+66 2 225 8900 3",
+    "tourism": "hotel",
+    "website": "https://www.srikrunghotel.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4462913189,
+  "lat": 13.7430810,
+  "lon": 100.5090442,
+  "tags": {
+    "amenity": "cafe",
+    "name:en": "Starbucks"
+  }
+},
+{
+  "type": "node",
+  "id": 4465753740,
+  "lat": 13.7434335,
+  "lon": 100.5132806,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "ก๋วยเตี๋ยวเนื้อ"
+  }
+},
+{
+  "type": "node",
+  "id": 4484799689,
+  "lat": 13.7303523,
+  "lon": 100.5111725,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Yok Yor restaurant",
+    "name:en": "Yok Yor restaurant",
+    "name:th": "Yok Yor restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 4502218889,
+  "lat": 13.7305619,
+  "lon": 100.5128776,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "international",
+    "name": "Viva Aviv The River"
+  }
+},
+{
+  "type": "node",
+  "id": 4539038791,
+  "lat": 13.7386921,
+  "lon": 100.5145679,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "international;coffee_shop",
+    "internet_access": "wlan",
+    "name:en": "Wanderlust"
+  }
+},
+{
+  "type": "node",
+  "id": 4548714689,
+  "lat": 13.7438518,
+  "lon": 100.5072032,
+  "tags": {
+    "addr:housenumber": "21-25",
+    "addr:postcode": "10100",
+    "addr:street": "ถนนบำรุงรัฐ",
+    "amenity": "restaurant",
+    "cuisine": "noodles;thai",
+    "name": "แปะเตียง",
+    "name:en": "Fish Ball Noodles",
+    "opening_hours": "Mo-Su 08:00-15:00",
+    "phone": "+6622243614"
+  }
+},
+{
+  "type": "node",
+  "id": 4553262993,
+  "lat": 13.7384629,
+  "lon": 100.5147485,
+  "tags": {
+    "amenity": "cafe",
+    "internet_access": "wlan",
+    "name:en": "Wanderlust coffee and eatery"
+  }
+},
+{
+  "type": "node",
+  "id": 4566445901,
+  "lat": 13.7307704,
+  "lon": 100.5150295,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "local;asian"
+  }
+},
+{
+  "type": "node",
+  "id": 4605858945,
+  "lat": 13.7417637,
+  "lon": 100.5138602,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Street food"
+  }
+},
+{
+  "type": "node",
+  "id": 4605858946,
+  "lat": 13.7411665,
+  "lon": 100.5139071,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Street food"
+  }
+},
+{
+  "type": "node",
+  "id": 4605858947,
+  "lat": 13.7409768,
+  "lon": 100.5141197,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Street food"
+  }
+},
+{
+  "type": "node",
+  "id": 4605858948,
+  "lat": 13.7405245,
+  "lon": 100.5143248,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Street food"
+  }
+},
+{
+  "type": "node",
+  "id": 4605868305,
+  "lat": 13.7392156,
+  "lon": 100.5139096,
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนพระรามที่ 4",
+    "addr:subdistrict": "ป้อมปราบ",
+    "amenity": "restaurant",
+    "branch": "สาขา 2",
+    "cuisine": "chinese;malaysian",
+    "name": "เจ๊เอ็ง หมูสะเต๊กห่อใบตอง",
+    "name:en": "Jae Eng Pork Satay",
+    "name:th": "เจ๊เอ็ง หมูสะเต๊กห่อใบตอง"
+  }
+},
+{
+  "type": "node",
+  "id": 4605868307,
+  "lat": 13.7380887,
+  "lon": 100.5076110,
+  "tags": {
+    "name": "ตึกเก่าบนถนนทรงวาด",
+    "name:en": "Old building at Thanon Song Wat",
+    "name:th": "ตึกเก่าบนถนนทรงวาด",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4605890321,
+  "lat": 13.7387125,
+  "lon": 100.5145400,
+  "tags": {
+    "name": "2w bed and breakfast",
+    "tourism": "guest_house",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 4686237698,
+  "lat": 13.7365323,
+  "lon": 100.5110627,
+  "tags": {
+    "name:en": "Street Art",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 4686240594,
+  "lat": 13.7329105,
+  "lon": 100.5129061,
+  "tags": {
+    "name:en": "Street Art",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 4686263490,
+  "lat": 13.7331482,
+  "lon": 100.5120554,
+  "tags": {
+    "artwork_type": "graffiti",
+    "name": "สตรีทอาร์ต",
+    "name:en": "Street Art",
+    "name:th": "สตรีทอาร์ต",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 4686263491,
+  "lat": 13.7336573,
+  "lon": 100.5130048,
+  "tags": {
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 4686268491,
+  "lat": 13.7329478,
+  "lon": 100.5122187,
+  "tags": {
+    "name:en": "Street Art",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 4686268893,
+  "lat": 13.7339748,
+  "lon": 100.5127328,
+  "tags": {
+    "name:en": "Street Art",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 4686277089,
+  "lat": 13.7364860,
+  "lon": 100.5103587,
+  "tags": {
+    "name:en": "Street Art",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 4686296789,
+  "lat": 13.7311188,
+  "lon": 100.5154999,
+  "tags": {
+    "name": "เจริญกรุง 28",
+    "name:en": "Charoen Krung 28",
+    "name:th": "เจริญกรุง 28",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 4686312489,
+  "lat": 13.7334294,
+  "lon": 100.5131229,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "เป็ดตุ๋นเจ้าท่า",
+    "name:th": "เป็ดตุ๋นเจ้าท่า"
+  }
+},
+{
+  "type": "node",
+  "id": 4709424194,
+  "lat": 13.7391773,
+  "lon": 100.5145749,
+  "tags": {
+    "name:en": "Chi Why",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 4720159089,
+  "lat": 13.7330957,
+  "lon": 100.5131172,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Fresh Juice and Shakes",
+    "name:th": "Fresh Juice and Shakes"
+  }
+},
+{
+  "type": "node",
+  "id": 4720237390,
+  "lat": 13.7423227,
+  "lon": 100.5091260,
+  "tags": {
+    "addr:street": "Chareon Krung 16",
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name:en": "Hongkong Dimsum"
+  }
+},
+{
+  "type": "node",
+  "id": 4750025023,
+  "lat": 13.7388642,
+  "lon": 100.5126733,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese;seafood;thai",
+    "name": "Odean Crab Noodles",
+    "name:th": "Odean Crab Noodles"
+  }
+},
+{
+  "type": "node",
+  "id": 4789519436,
+  "lat": 13.7402992,
+  "lon": 100.5101417,
+  "tags": {
+    "addr:housenumber": "433",
+    "addr:postcode": "10100",
+    "addr:street": "ถนนเยาวราช",
+    "amenity": "restaurant",
+    "cuisine": "chinese;local",
+    "name": "ยู้ ลูกชิ้นปลาเยาวราช",
+    "name:en": "Yoo Fishball",
+    "name:th": "ยู้ ลูกชิ้นปลาเยาวราช",
+    "opening_hours": "Mo-Su 10:00-23:00",
+    "phone": "0897827777"
+  }
+},
+{
+  "type": "node",
+  "id": 4792508822,
+  "lat": 13.7356329,
+  "lon": 100.5103865,
+  "tags": {
+    "addr:housenumber": "1620/2",
+    "addr:postcode": "10100",
+    "addr:street": "ถนนทรงวาด",
+    "email": "info@loylalong.com",
+    "internet_access": "wlan",
+    "name": "Loy La Long",
+    "name:fr": "Loy La Long",
+    "phone": "+6626391390",
+    "tourism": "hotel",
+    "website": "https://www.loylalong.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4813282621,
+  "lat": 13.7427904,
+  "lon": 100.5094681,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "noodle",
+    "name": "บะหมี่จับกัง",
+    "name:th": "บะหมี่จับกัง",
+    "opening_hours": "Mo-Su 09:00-18:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4822711422,
+  "lat": 13.7399335,
+  "lon": 100.5141172,
+  "tags": {
+    "name": "โช วาย",
+    "name:en": "CHO WHY",
+    "name:th": "โช วาย",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 4833662323,
+  "lat": 13.7376840,
+  "lon": 100.5134447,
+  "tags": {
+    "artwork_type": "sculpture",
+    "charge": "100 Baht",
+    "fee": "yes",
+    "image": "https://photos.app.goo.gl/fQCsT3CT15fnkG7L7",
+    "layer": "4",
+    "level": "5",
+    "mapillary": "526767082032126",
+    "material": "gold",
+    "name": "พระพุทธมหาสุวรรณปฏิมากร",
+    "name:en": "Golden Buddha",
+    "name:es": "Buda de Oro",
+    "name:pl": "Złoty Budda",
+    "name:th": "พระพุทธมหาสุวรรณปฏิมากร",
+    "name:vi": "chùa Phật vàng",
+    "name:zh": "金佛寺",
+    "opening_hours": "Mo-Su 08:00-17:00",
+    "tourism": "attraction;artwork",
+    "url": "https://youtu.be/fjWgJy46GHg?t=157",
+    "wikidata": "Q2529957",
+    "wikimedia_commons": "Category:Phra Sukhothai Traimit",
+    "wikipedia": "th:พระพุทธมหาสุวรรณปฏิมากร"
+  }
+},
+{
+  "type": "node",
+  "id": 4848831935,
+  "lat": 13.7426673,
+  "lon": 100.5099672,
+  "tags": {
+    "amenity": "fast_food",
+    "name:en": "Chubgung Noodles"
+  }
+},
+{
+  "type": "node",
+  "id": 4863815046,
+  "lat": 13.7374842,
+  "lon": 100.5150735,
+  "tags": {
+    "amenity": "bar",
+    "description": "Rooftop bar of the Prime Hotel Central Station",
+    "level": "11",
+    "name": "Chyna",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4863818636,
+  "lat": 13.7371984,
+  "lon": 100.5154041,
+  "tags": {
+    "amenity": "restaurant",
+    "level": "11",
+    "name": "Station Cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 4929188421,
+  "lat": 13.7401966,
+  "lon": 100.5102798,
+  "tags": {
+    "addr:housenumber": "433",
+    "addr:street": "ถนนเยาวราช",
+    "amenity": "restaurant",
+    "cuisine": "asian;chinese;fish;noodles",
+    "list:fmm_0000": "update",
+    "name": "ยู้ ลูกชิ้นปลาเยาวราช",
+    "name:en": "Yoo Fish Ball Noodle",
+    "opening_hours": "Mo-Su 10:00-23:00",
+    "phone": "+66897827777"
+  }
+},
+{
+  "type": "node",
+  "id": 4929188422,
+  "lat": 13.7394567,
+  "lon": 100.5113127,
+  "tags": {
+    "addr:housenumber": "530",
+    "addr:street": "ถนนเยาวราช",
+    "amenity": "restaurant",
+    "cuisine": "asian;chinese",
+    "name:en": "The Canton House",
+    "opening_hours": "Mo-Su 11:00-22:00",
+    "phone": "+66922498299"
+  }
+},
+{
+  "type": "node",
+  "id": 4932163326,
+  "lat": 13.7366849,
+  "lon": 100.5104508,
+  "tags": {
+    "addr:street": "ถนนทรงวาด",
+    "amenity": "cafe",
+    "internet_access": "wlan",
+    "name:en": "Sunset Café and woodworks",
+    "name:es": "Saangseng Cafe and Woodworks"
+  }
+},
+{
+  "type": "node",
+  "id": 4941791422,
+  "lat": 13.7365399,
+  "lon": 100.5094707,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Chinatown Riverview Seafood"
+  }
+},
+{
+  "type": "node",
+  "id": 4944995421,
+  "lat": 13.7408718,
+  "lon": 100.5110428,
+  "tags": {
+    "addr:housenumber": "6",
+    "addr:street": "ถนนผดุงด้าว",
+    "internet_access": "wlan",
+    "name:en": "Norn Yaowarat hostelpudung dao",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 4992180826,
+  "lat": 13.7420945,
+  "lon": 100.5077019,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "thai;chinese",
+    "name": "ไท้เฮง",
+    "name:en": "Thai Heng"
+  }
+},
+{
+  "type": "node",
+  "id": 5036577622,
+  "lat": 13.7434525,
+  "lon": 100.5090248,
+  "tags": {
+    "addr:street": "ถนนมังกร",
+    "amenity": "restaurant",
+    "cuisine": "asian",
+    "name:en": "Nai Mao Duck Noodle",
+    "opening_hours": "Mo-Su 08:00-18:00"
+  }
+},
+{
+  "type": "node",
+  "id": 5045662121,
+  "lat": 13.7404385,
+  "lon": 100.5094876,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Bua Loy Gold Finger Durian",
+    "name:vi": "Xôi sầu riêng"
+  }
+},
+{
+  "type": "node",
+  "id": 5102869323,
+  "lat": 13.7333647,
+  "lon": 100.5142395,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "cuisine": "chinese;tea",
+    "internet_access": "wlan",
+    "name:en": "Take A Bao"
+  }
+},
+{
+  "type": "node",
+  "id": 5168275321,
+  "lat": 13.7414718,
+  "lon": 100.5148543,
+  "tags": {
+    "addr:housenumber": "106",
+    "addr:postcode": "10100",
+    "addr:street": "ตรอกพันธจิตต์ 1",
+    "email": "theoasischinatown@gmail.com",
+    "internet_access": "wlan",
+    "name": "The Oasis Hostel Chinatown",
+    "name:en": "The Oasis Hostel Chinatown",
+    "opening_hours": "Mo-Su 07:00-23:00",
+    "operator": "Somvadee Sroiphet, Peter Laird, Lasse Mortensen",
+    "phone": "+66 (0) 21016493",
+    "rooms": "3",
+    "tourism": "hostel",
+    "website": "https://www.theoasishostel.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 5193873026,
+  "lat": 13.7416015,
+  "lon": 100.5142599,
+  "tags": {
+    "amenity": "drinking_water",
+    "name:de": "Trinkwasser Automat",
+    "name:en": "Drinking water automat"
+  }
+},
+{
+  "type": "node",
+  "id": 5221396211,
+  "lat": 13.7407602,
+  "lon": 100.5093129,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "ก๋วยจั๊บนำ้ใส",
+    "name:en": "Kuay Jab Nam Sai",
+    "name:es": "Kuay Jab Nam Sai",
+    "name:km": "គុយចាប់ណាំសៃ",
+    "name:th": "ก๋วยจั๊บนำ้ใส"
+  }
+},
+{
+  "type": "node",
+  "id": 5222619421,
+  "lat": 13.7439760,
+  "lon": 100.5093860,
+  "tags": {
+    "internet_access": "wlan",
+    "name": "Mali Home Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 5223088624,
+  "lat": 13.7436600,
+  "lon": 100.5092337,
+  "tags": {
+    "name": "Home Mali Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 5230304422,
+  "lat": 13.7402486,
+  "lon": 100.5140595,
+  "tags": {
+    "addr:housenumber": "8",
+    "addr:postcode": "10100",
+    "addr:street": "ซอยนานา",
+    "amenity": "bar",
+    "name": "八號",
+    "name:en": "Ba Hao",
+    "opening_hours": "Mo-Su 17:00-00:00",
+    "phone": "081 454 4959",
+    "website": "https://linktr.ee/bahao8",
+    "website:menu": "https://online.pubhtml5.com/esup/bxdn/"
+  }
+},
+{
+  "type": "node",
+  "id": 5237610521,
+  "lat": 13.7415560,
+  "lon": 100.5063120,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 5249863321,
+  "lat": 13.7430224,
+  "lon": 100.5090321,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Dimsum & B.B.Q"
+  }
+},
+{
+  "type": "node",
+  "id": 5253426926,
+  "lat": 13.7390807,
+  "lon": 100.5159474,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "changing_table": "no",
+    "fee": "no",
+    "male": "yes",
+    "toilets:disposal": "flush"
+  }
+},
+{
+  "type": "node",
+  "id": 5253614927,
+  "lat": 13.7383630,
+  "lon": 100.5136776,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "toilets:disposal": "flush",
+    "unisex": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5316321225,
+  "lat": 13.7427155,
+  "lon": 100.5082519,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "diet:vegan": "only",
+    "name": "Lee Jae Veg",
+    "name:en": "Lae Lee Vegetarian Food",
+    "opening_hours": "Mo-Su 08:00-17:30",
+    "website": "https://www.happycow.net/reviews/lee-jae-veg-bangkok-38192"
+  }
+},
+{
+  "type": "node",
+  "id": 5330877721,
+  "lat": 13.7448600,
+  "lon": 100.5137994,
+  "tags": {
+    "internet_access": "wlan",
+    "name": "The Rooftop Residence",
+    "opening_hours": "24/7",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 5342565921,
+  "lat": 13.7302643,
+  "lon": 100.5150098,
+  "tags": {
+    "addr:housenumber": "672/63",
+    "addr:street": "ซอยเจริญกรุง 26",
+    "contact:facebook": "https://www.facebook.com/1PROJECTS/?locale=th_TH",
+    "description": "1PROJECTS organises Asian contemporary art projects. We seek to promote and support Asian emerging contemporary artists locally and internationally at art fairs, overseas galleries or 1PROJECTS’ own gallery space in Bangkok, Thailand.",
+    "email": "info@1projects.org",
+    "name": "1PROJECTS",
+    "phone": "+66 816995298",
+    "tourism": "gallery",
+    "website": "https://www.1projects.org"
+  }
+},
+{
+  "type": "node",
+  "id": 5365430335,
+  "lat": 13.7402679,
+  "lon": 100.5141163,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "Pi Jiu Bar - craft beer"
+  }
+},
+{
+  "type": "node",
+  "id": 5366083023,
+  "lat": 13.7408593,
+  "lon": 100.5087088,
+  "tags": {
+    "amenity": "restaurant",
+    "name:pt": "comida de rua boa"
+  }
+},
+{
+  "type": "node",
+  "id": 5367567022,
+  "lat": 13.7301686,
+  "lon": 100.5151919,
+  "tags": {
+    "addr:district": "บางรัก",
+    "addr:postcode": "10500",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนสี่พระยา",
+    "addr:subdistrict": "สี่พระยา",
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "diet:fish": "yes",
+    "diet:healthy": "yes",
+    "diet:meat": "yes",
+    "diet:seafood": "yes",
+    "diet:vegetarian": "yes",
+    "name": "ครัวขวัญเรือน - ร้านอาหารไทยรสเด็ด",
+    "name:en": "KwanRean Kitchen - Tasty Thai Restaurant",
+    "name:th": "ครัวขวัญเรือน - ร้านอาหารไทยรสเด็ด",
+    "opening_hours": "Mo-Sa 12:00-21:30",
+    "phone": "+66 94 660 5553",
+    "website": "https://www.kwanrean.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 5380313122,
+  "lat": 13.7383517,
+  "lon": 100.5150579,
+  "tags": {
+    "amenity": "bar",
+    "name": "Copper"
+  }
+},
+{
+  "type": "node",
+  "id": 5391546723,
+  "lat": 13.7390176,
+  "lon": 100.5108784,
+  "tags": {
+    "addr:street": "ถนนพาดสาย",
+    "amenity": "cafe",
+    "name:en": "Chata",
+    "opening_hours": "Tu-Su 07:00-15:00"
+  }
+},
+{
+  "type": "node",
+  "id": 5408980222,
+  "lat": 13.7390787,
+  "lon": 100.5090704,
+  "tags": {
+    "addr:housenumber": "135/9",
+    "addr:street": "ซอยวานิช 1",
+    "name:en": "merge hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 5411865459,
+  "lat": 13.7435023,
+  "lon": 100.5130738,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name": "Hot pot"
+  }
+},
+{
+  "type": "node",
+  "id": 5411866268,
+  "lat": 13.7398355,
+  "lon": 100.5141429,
+  "tags": {
+    "amenity": "bar",
+    "name": "Asia today cocktail bar"
+  }
+},
+{
+  "type": "node",
+  "id": 5426081982,
+  "lat": 13.7385652,
+  "lon": 100.5101766,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 5426081984,
+  "lat": 13.7386369,
+  "lon": 100.5091779,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Street food"
+  }
+},
+{
+  "type": "node",
+  "id": 5426091068,
+  "lat": 13.7390365,
+  "lon": 100.5107786,
+  "tags": {
+    "internet_access": "wlan",
+    "name": "Baan2459 Heritage Boutique Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5426091069,
+  "lat": 13.7390672,
+  "lon": 100.5095408,
+  "tags": {
+    "amenity": "bar"
+  }
+},
+{
+  "type": "node",
+  "id": 5511705342,
+  "lat": 13.7440020,
+  "lon": 100.5082793,
+  "tags": {
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 5604257223,
+  "lat": 13.7407632,
+  "lon": 100.5083924,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Fi Keaw"
+  }
+},
+{
+  "type": "node",
+  "id": 5826369753,
+  "lat": 13.7365538,
+  "lon": 100.5146039,
+  "tags": {
+    "addr:housenumber": "2214 - 2216",
+    "addr:postcode": "10100",
+    "addr:street": "ถนนเจริญกรุง",
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name:en": "Tang Chua Li",
+    "opening_hours": "Mo-Su 11:00-14:00, 17:00-22:00",
+    "phone": "+6622364873"
+  }
+},
+{
+  "type": "node",
+  "id": 5885854686,
+  "lat": 13.7310661,
+  "lon": 100.5154450,
+  "tags": {
+    "addr:housenumber": "1052-1054",
+    "addr:street": "ถนนเจริญกรุง",
+    "amenity": "restaurant",
+    "name:en": "80 20",
+    "opening_hours": "Mo-Su 18:00-22:30"
+  }
+},
+{
+  "type": "node",
+  "id": 5887764787,
+  "lat": 13.7306867,
+  "lon": 100.5150238,
+  "tags": {
+    "addr:street": "ถนนเจริญกรุง",
+    "name": "Speedy Grandma",
+    "name:en": "Speedy Grandma",
+    "opening_hours": "We-Su 13:00-18:00",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 5908060085,
+  "lat": 13.7404508,
+  "lon": 100.5094039,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Royal India Restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 5990513152,
+  "lat": 13.7451787,
+  "lon": 100.5132885,
+  "tags": {
+    "historic": "wayside_shrine"
+  }
+},
+{
+  "type": "node",
+  "id": 6036779085,
+  "lat": 13.7400312,
+  "lon": 100.5140360,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "Beer Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 6050719528,
+  "lat": 13.7414762,
+  "lon": 100.5148299,
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:housenumber": "106",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ตรอกพันธจิตต์ 2",
+    "addr:subdistrict": "ป้อมปราบ",
+    "internet_access": "wlan",
+    "name": "Baanbangkok Chinatown",
+    "rooms": "2",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 6105148485,
+  "lat": 13.7383403,
+  "lon": 100.5151108,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "Banmaitrachit"
+  }
+},
+{
+  "type": "node",
+  "id": 6121274401,
+  "lat": 13.7407486,
+  "lon": 100.5095491,
+  "tags": {
+    "addr:postcode": "10100",
+    "addr:street": "Mangkon Road, Khwaeng Pom Prap",
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name": "Jek Pui Curry",
+    "opening_hours": "Mo-Su 15:00-21:00"
+  }
+},
+{
+  "type": "node",
+  "id": 6154684486,
+  "lat": 13.7430980,
+  "lon": 100.5089068,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Best Pad Thai (takes up to 1 hr)"
+  }
+},
+{
+  "type": "node",
+  "id": 6163744220,
+  "lat": 13.7310516,
+  "lon": 100.5154988,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Eighth twenty"
+  }
+},
+{
+  "type": "node",
+  "id": 6163747505,
+  "lat": 13.7344331,
+  "lon": 100.5076953,
+  "tags": {
+    "name:en": "YuYuan Art & Antique",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 6163748688,
+  "lat": 13.7343350,
+  "lon": 100.5075824,
+  "tags": {
+    "name:en": "Lhong 1919",
+    "tourism": "artwork",
+    "wikidata": "Q59765881",
+    "wikimedia_commons": "Category:LHONG 1919",
+    "wikipedia": "en:Lhong 1919"
+  }
+},
+{
+  "type": "node",
+  "id": 6180193185,
+  "lat": 13.7402027,
+  "lon": 100.5099049,
+  "tags": {
+    "amenity": "fast_food",
+    "name:ru": "Китайская топовая едальня"
+  }
+},
+{
+  "type": "node",
+  "id": 6257111985,
+  "lat": 13.7385713,
+  "lon": 100.5123205,
+  "tags": {
+    "tourism": "apartment"
+  }
+},
+{
+  "type": "node",
+  "id": 6257111986,
+  "lat": 13.7404210,
+  "lon": 100.5099778,
+  "tags": {
+    "check_date": "2024-10-18",
+    "name": "Royal",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6257112085,
+  "lat": 13.7388829,
+  "lon": 100.5120083,
+  "tags": {
+    "name:en": "New Empire",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6270581298,
+  "lat": 13.7379255,
+  "lon": 100.5126595,
+  "tags": {
+    "amenity": "cafe",
+    "name:en": "Starbucks"
+  }
+},
+{
+  "type": "node",
+  "id": 6270581302,
+  "lat": 13.7413209,
+  "lon": 100.5101302,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Hey Gelato"
+  }
+},
+{
+  "type": "node",
+  "id": 6274454093,
+  "lat": 13.7394168,
+  "lon": 100.5146699,
+  "tags": {
+    "amenity": "place_of_worship"
+  }
+},
+{
+  "type": "node",
+  "id": 6281396594,
+  "lat": 13.7397401,
+  "lon": 100.5111667,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Cotton Bar & Restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 6281427185,
+  "lat": 13.7398078,
+  "lon": 100.5110302,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Red Rose"
+  }
+},
+{
+  "type": "node",
+  "id": 6285313785,
+  "lat": 13.7396862,
+  "lon": 100.5145081,
+  "tags": {
+    "name:en": "Wwy x Tek",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 6285317485,
+  "lat": 13.7398201,
+  "lon": 100.5140609,
+  "tags": {
+    "amenity": "cafe",
+    "name:en": "The Ground of Wallflowers"
+  }
+},
+{
+  "type": "node",
+  "id": 6285317585,
+  "lat": 13.7398224,
+  "lon": 100.5140991,
+  "tags": {
+    "amenity": "cafe",
+    "name:en": "Wallflowers Cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 6285392388,
+  "lat": 13.7370810,
+  "lon": 100.5089577,
+  "tags": {
+    "artwork_type": "mural",
+    "name": "ช้างคู่",
+    "name:en": "Elephants Street Art",
+    "name:th": "ช้างคู่",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 6285395385,
+  "lat": 13.7372563,
+  "lon": 100.5087943,
+  "tags": {
+    "name:en": "Bicycle Street Art",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 6285398485,
+  "lat": 13.7367142,
+  "lon": 100.5102587,
+  "tags": {
+    "name:en": "Flowers & Birds Street Art",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 6310510786,
+  "lat": 13.7394030,
+  "lon": 100.5115586,
+  "tags": {
+    "amenity": "cafe",
+    "internet_access": "wlan",
+    "name": "Tee Tee+ Bubble Tea"
+  }
+},
+{
+  "type": "node",
+  "id": 6326707556,
+  "lat": 13.7379425,
+  "lon": 100.5132336,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "check_date": "2025-12-06",
+    "fee": "no",
+    "toilets:disposal": "flush",
+    "unisex": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6369963285,
+  "lat": 13.7301865,
+  "lon": 100.5138536,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Madam Jim",
+    "opening_hours": "Mo-Su 10:00-02:00"
+  }
+},
+{
+  "type": "node",
+  "id": 6385697085,
+  "lat": 13.7432290,
+  "lon": 100.5107706,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Noodle Shop 50bahts"
+  }
+},
+{
+  "type": "node",
+  "id": 6430215185,
+  "lat": 13.7397976,
+  "lon": 100.5079092,
+  "tags": {
+    "addr:housenumber": "382-384-386",
+    "addr:postcode": "10100",
+    "addr:street": "ซอยวานิช 1",
+    "email": "lukandrise@gmail.com",
+    "internet_access": "wlan",
+    "name": "ลุก​ โฮเทล​",
+    "name:en": "Luk hostel",
+    "opening_hours": "24/7",
+    "operator": "Earf Tuanwachat",
+    "phone": "0948933561",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 6432226186,
+  "lat": 13.7407066,
+  "lon": 100.5089319,
+  "tags": {
+    "addr:housenumber": "381",
+    "addr:street": "ถนนเยาวราช",
+    "amenity": "restaurant",
+    "cuisine": "chinese;asian;thai",
+    "name:en": "Hoon Kuang",
+    "opening_hours": "Mo-Sa 11:00-20:00"
+  }
+},
+{
+  "type": "node",
+  "id": 6512571096,
+  "lat": 13.7412699,
+  "lon": 100.5079322,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "ไฟเขียว เยาวราช",
+    "name:en": "Faikeaow Yaowarah",
+    "name:th": "ไฟเขียว เยาวราช"
+  }
+},
+{
+  "type": "node",
+  "id": 6552371185,
+  "lat": 13.7344897,
+  "lon": 100.5083305,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name:en": "Nai Harng"
+  }
+},
+{
+  "type": "node",
+  "id": 6616519337,
+  "lat": 13.7319171,
+  "lon": 100.5136384,
+  "tags": {
+    "artwork_type": "sculpture",
+    "colour": "silver",
+    "name:en": "Bumblebee",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 6734162786,
+  "lat": 13.7338351,
+  "lon": 100.5137911,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "name": "Coffee Talad Noi"
+  }
+},
+{
+  "type": "node",
+  "id": 6748802285,
+  "lat": 13.7340546,
+  "lon": 100.5121323,
+  "tags": {
+    "historic": "wayside_shrine",
+    "name:en": "Holy tree",
+    "natural": "tree",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 6748802385,
+  "lat": 13.7338481,
+  "lon": 100.5120083,
+  "tags": {
+    "historic": "wayside_shrine",
+    "name:en": "Holy tree",
+    "natural": "tree",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 6748804585,
+  "lat": 13.7345137,
+  "lon": 100.5118128,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "name:en": "Tai Guan Cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 6956303985,
+  "lat": 13.7446865,
+  "lon": 100.5108657,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "vietnamese",
+    "description": "Street food - excellent Tom Yum (inc. Vegetarian version)",
+    "diet:vegetarian": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6979533385,
+  "lat": 13.7438272,
+  "lon": 100.5091420,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Jek Pui Curry"
+  }
+},
+{
+  "type": "node",
+  "id": 7010173685,
+  "lat": 13.7410697,
+  "lon": 100.5085077,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Hea' Sa Satay Food Stall"
+  }
+},
+{
+  "type": "node",
+  "id": 7010173785,
+  "lat": 13.7403787,
+  "lon": 100.5108492,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Jay Noi Kui Chai - Chive Dumplings"
+  }
+},
+{
+  "type": "node",
+  "id": 7041603070,
+  "lat": 13.7417007,
+  "lon": 100.5143148,
+  "tags": {
+    "addr:housenumber": "599/46",
+    "addr:postcode": "10120",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "Soi Phantha Chit 2",
+    "air_conditioning": "yes",
+    "contact:facebook": "https://www.facebook.com/PopArtHostelChinatown/",
+    "contact:line": "+66826604290",
+    "contact:whatsapp": "+66826604290",
+    "email": "poparthostelbkk@gmail.com",
+    "guest_house": "hostel",
+    "internet_access": "wlan",
+    "name": "Pop Art Hostel",
+    "payment:cash": "yes",
+    "phone": "+66826604290",
+    "tourism": "hostel",
+    "website": "https://www.facebook.com/PopArtHostelChinatown/"
+  }
+},
+{
+  "type": "node",
+  "id": 7059307185,
+  "lat": 13.7392720,
+  "lon": 100.5046192,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Nobicha Bubble Tea"
+  }
+},
+{
+  "type": "node",
+  "id": 7063447785,
+  "lat": 13.7408265,
+  "lon": 100.5096551,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "seafood;barbecue;friture;regional;noodles;fish;thai;grill;local",
+    "name": "Kruaporn Lamai",
+    "name:th": "Kruaporn Lamai Street Food",
+    "opening_hours": "Tu-Su 18:30-02:00"
+  }
+},
+{
+  "type": "node",
+  "id": 7081603785,
+  "lat": 13.7430842,
+  "lon": 100.5089425,
+  "tags": {
+    "addr:street": "ถนนเจริญกรุง",
+    "amenity": "cafe",
+    "name:en": "Starbucks",
+    "opening_hours": "Mo-Su 07:00-21:00",
+    "phone": "0613896260"
+  }
+},
+{
+  "type": "node",
+  "id": 7095363686,
+  "lat": 13.7410084,
+  "lon": 100.5117000,
+  "tags": {
+    "amenity": "restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 7127673199,
+  "lat": 13.7308157,
+  "lon": 100.5155052,
+  "tags": {
+    "name:en": "Street Art",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 7138703320,
+  "lat": 13.7367142,
+  "lon": 100.5151455,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "regional;asian",
+    "name:en": "Street Food"
+  }
+},
+{
+  "type": "node",
+  "id": 7150459972,
+  "lat": 13.7368159,
+  "lon": 100.5154740,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "regional;thai",
+    "name": "Street food - soup",
+    "name:en": "Street food soup restaurant",
+    "note": "Very good soup. There is usually a queue to get seated."
+  }
+},
+{
+  "type": "node",
+  "id": 7157141511,
+  "lat": 13.7434107,
+  "lon": 100.5097422,
+  "tags": {
+    "amenity": "cafe",
+    "name:en": "Jok's kitchen"
+  }
+},
+{
+  "type": "node",
+  "id": 7194648286,
+  "lat": 13.7386438,
+  "lon": 100.5144295,
+  "tags": {
+    "amenity": "cafe",
+    "name:en": "Jade"
+  }
+},
+{
+  "type": "node",
+  "id": 7315994721,
+  "lat": 13.7377399,
+  "lon": 100.5137607,
+  "tags": {
+    "historic": "memorial",
+    "image": "https://images.mapillary.com/tuYcceyJ2ysPt_SnfJ2ipw/thumb-2048.jpg",
+    "layer": "1",
+    "level": "2",
+    "mapillary": "516823979686761"
+  }
+},
+{
+  "type": "node",
+  "id": 7315994722,
+  "lat": 13.7377554,
+  "lon": 100.5136807,
+  "tags": {
+    "artwork_type": "sculpture",
+    "image": "https://images.mapillary.com/2YYJnQBgqGTfrhffIC139Q/thumb-2048.jpg",
+    "mapillary": "221280302780999",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 7315994723,
+  "lat": 13.7376914,
+  "lon": 100.5136942,
+  "tags": {
+    "artwork_type": "sculpture",
+    "image": "https://images.mapillary.com/qL_UyvFe-k_oK3-0p2bQwA/thumb-2048.jpg",
+    "mapillary": "498002931397854",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 7315994725,
+  "lat": 13.7378553,
+  "lon": 100.5127449,
+  "tags": {
+    "artwork_type": "sculpture",
+    "image": "https://images.mapillary.com/N52YrD7u-qdJUvmqvg7sHQ/thumb-2048.jpg",
+    "mapillary": "402352340744336",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 7315994726,
+  "lat": 13.7377201,
+  "lon": 100.5138517,
+  "tags": {
+    "artwork_type": "sculpture",
+    "image": "https://images.mapillary.com/3Hpt2PDj4ljr67hvpyogrw/thumb-2048.jpg",
+    "mapillary": "519159272435415",
+    "material": "stone",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 7315994727,
+  "lat": 13.7378074,
+  "lon": 100.5138361,
+  "tags": {
+    "artwork_type": "sculpture",
+    "image": "https://images.mapillary.com/plqdFuX5kCIgXy4SYM3LDQ/thumb-2048.jpg",
+    "mapillary": "518236439301422",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 8017968685,
+  "lat": 13.7329960,
+  "lon": 100.5123095,
+  "tags": {
+    "amenity": "cafe",
+    "level": "2",
+    "name:en": "Mother Roaster",
+    "outdoor_seating": "yes",
+    "toilets": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8120513722,
+  "lat": 13.7312377,
+  "lon": 100.5057782,
+  "tags": {
+    "amenity": "cafe",
+    "check_date": "2023-09-18",
+    "description": "Cozy cafe with good coffee and desserts",
+    "name": "Walden Home Cafe",
+    "opening_hours": "Mo, We-Fr 08:30-17:30; Sa, Su 09:00-18:00",
+    "phone": "0623629915",
+    "website": "https://m.facebook.com/waldenhomecafe/"
+  }
+},
+{
+  "type": "node",
+  "id": 8325002002,
+  "lat": 13.7413123,
+  "lon": 100.5080291,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "barbecue;beef;street_food",
+    "name": "ย่างก้าว เนื้อย่าง 9 น้ำจิ้ม",
+    "name:en": "yangkao",
+    "website": "https://www.facebook.com/%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B9%89%E0%B8%B2%E0%B8%A7-%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87-9-%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%88%E0%B8%B4%E0%B9%89%E0%B8%A1-100904951"
+  }
+},
+{
+  "type": "node",
+  "id": 8325043597,
+  "lat": 13.7334599,
+  "lon": 100.5159941,
+  "tags": {
+    "addr:city": "แขวงมหาพฤฒาราม",
+    "addr:housenumber": "477-477/1",
+    "addr:postcode": "10500",
+    "addr:street": "ถนนมหาพฤฒาราม",
+    "air_conditioning": "yes",
+    "amenity": "restaurant",
+    "cuisine": "chinese;noodles;wonton;thai;catering",
+    "delivery": "yes",
+    "email": "summerbangkokth@gmail.com",
+    "image": "https://scontent.fbkk22-4.fna.fbcdn.net/v/t1.0-9/98181576_133597048304525_5239871568682680320_o.jpg?_nc_cat=109&ccb=2&_nc_sid=8bfeb9&_nc_eui2=AeH4sneFjeD8j_tavHjUG1bdgo7luXbeGMeCjuW5dt4Yx8MGQsuK1N38ChBheeqKFns&_nc_ohc=pWboN1FotpcAX8uy6ao&_nc_ht=scontent.f",
+    "name": "Summer Bangkok บะหมี่เกี๊ยวกุ้งจักรพรรดิ",
+    "name:en": "Summer Bangkok Wonton Noodles",
+    "opening_hours": "Mo-Su 10:00-20:00",
+    "phone": "+66925526552",
+    "reservation": "yes",
+    "takeaway": "yes",
+    "website": "https://www.facebook.com/summerbangkokth"
+  }
+},
+{
+  "type": "node",
+  "id": 8382550764,
+  "lat": 13.7375576,
+  "lon": 100.5098436,
+  "tags": {
+    "addr:city": "แขวงสัมพันธวงศ์",
+    "addr:housenumber": "627,629",
+    "addr:postcode": "10100",
+    "addr:street": "ซอยวาณิช 1",
+    "amenity": "place_of_worship",
+    "name": "บริษัท เอเซียดริ้งซ์ จำกัด (มิตรประมง)"
+  }
+},
+{
+  "type": "node",
+  "id": 9320435618,
+  "lat": 13.7339503,
+  "lon": 100.5121010,
+  "tags": {
+    "name": "รถเก่า",
+    "name:en": "Old Car",
+    "name:th": "รถเก่า",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 9321020617,
+  "lat": 13.7336206,
+  "lon": 100.5121101,
+  "tags": {
+    "name": "บ้านโซวเฮงไถ่",
+    "name:en": "The So Heng Tai Mansion",
+    "name:th": "บ้านโซวเฮงไถ่",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 9323526419,
+  "lat": 13.7300872,
+  "lon": 100.5131367,
+  "tags": {
+    "addr:postcode": "10100",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "internet_access": "wlan",
+    "name": "Starbucks",
+    "name:en": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9326289218,
+  "lat": 13.7336240,
+  "lon": 100.5129429,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "asian;thai",
+    "name": "นายชาติหมูตุ๋นพระนคร",
+    "name:en": "Nai Chart Tale of stewed pork (Thai rice noodle since 1996)"
+  }
+},
+{
+  "type": "node",
+  "id": 9329112618,
+  "lat": 13.7347427,
+  "lon": 100.5115917,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "breakfast;cake;coffee_shop;oriental",
+    "internet_access": "wlan",
+    "name": "ฮงเซียงกง",
+    "name:en": "Hong Sieng Kong",
+    "name:ko": "홍시엥꽁",
+    "name:th": "ฮงเซียงกง",
+    "opening_hours": "Tu-Su 10:00-18:00"
+  }
+},
+{
+  "type": "node",
+  "id": 9350016240,
+  "lat": 13.7305671,
+  "lon": 100.5137069,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "Subway",
+    "brand:wikidata": "Q244457",
+    "cuisine": "sandwich",
+    "name": "Subway",
+    "takeaway": "yes",
+    "website": "https://www.subway.com"
+  }
+},
+{
+  "type": "node",
+  "id": 9446215017,
+  "lat": 13.7401427,
+  "lon": 100.5100729,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "chinese;noodles",
+    "name:en": "Liw Roasted Duck"
+  }
+},
+{
+  "type": "node",
+  "id": 9465371938,
+  "lat": 13.7413966,
+  "lon": 100.5100080,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "asian;chinese;oriental;regional;tea",
+    "internet_access": "wlan",
+    "name:en": "Nam Dao Huu",
+    "name:zh": "南豆腐",
+    "name:zh-Latn-pinyin": "Nándòufu"
+  }
+},
+{
+  "type": "node",
+  "id": 9519329317,
+  "lat": 13.7402062,
+  "lon": 100.5098835,
+  "tags": {
+    "addr:street": "ถนนเยาวราช",
+    "amenity": "restaurant",
+    "cuisine": "chinese;thai",
+    "internet_access": "wlan",
+    "name:en": "Laoteng",
+    "opening_hours": "Su-Th 11:00-22:00; Fr-Sa 11:00-23:00"
+  }
+},
+{
+  "type": "node",
+  "id": 9582585187,
+  "lat": 13.7424114,
+  "lon": 100.5099091,
+  "tags": {
+    "air_conditioning": "no",
+    "amenity": "restaurant",
+    "bar": "no",
+    "cuisine": "Thai-chinese",
+    "delivery": "yes",
+    "name": "Ba-mee Jab-gang",
+    "opening_hours": "Mo-Su 08:00-17:30",
+    "outdoor_seating": "yes",
+    "takeaway": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9599765017,
+  "lat": 13.7404607,
+  "lon": 100.5094426,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "บะหมี่ มังกรขาว เยาวราช",
+    "opening_hours": "Tu-Su 18:15-23:45"
+  }
+},
+{
+  "type": "node",
+  "id": 9729668217,
+  "lat": 13.7415608,
+  "lon": 100.5112206,
+  "tags": {
+    "addr:postcode": "10100",
+    "amenity": "cafe",
+    "cuisine": "thai;vietnamese",
+    "diet:vegan": "yes",
+    "email": "sovegan.th3@gmail.com",
+    "name": "So Vegan",
+    "phone": "0988252547",
+    "website": "https://www.happycow.net/reviews/so-vegan-bangkok-189511",
+    "website:menu": "https://www.happycow.net/reviews/so-vegan-bangkok-189511"
+  }
+},
+{
+  "type": "node",
+  "id": 9821017717,
+  "lat": 13.7340915,
+  "lon": 100.5130578,
+  "tags": {
+    "amenity": "bar",
+    "name:en": "Q&A Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 9831373617,
+  "lat": 13.7395801,
+  "lon": 100.5113916,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Pa Tong Go Savoey"
+  }
+},
+{
+  "type": "node",
+  "id": 9831388317,
+  "lat": 13.7373910,
+  "lon": 100.5101327,
+  "tags": {
+    "addr:postcode": "10100",
+    "amenity": "fast_food",
+    "name": "Lim also Ngow Fishball Noodle",
+    "name:en": "Lim Lao Ngow Fishball Noodle",
+    "name:th": "Lim Lao Ngow Fishball Noodle",
+    "opening_hours": "Mo-Su 16:30-20:30"
+  }
+},
+{
+  "type": "node",
+  "id": 9950441117,
+  "lat": 13.7343375,
+  "lon": 100.5112456,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 9950441217,
+  "lat": 13.7344598,
+  "lon": 100.5118775,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "770",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยวาณิช 2",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "drive_through": "no",
+    "name": "Photohostel and Photocafe",
+    "name:en": "Photohostel and Photocafe",
+    "outdoor_seating": "no",
+    "phone": "+66 961688229"
+  }
+},
+{
+  "type": "node",
+  "id": 9950497920,
+  "lat": 13.7329225,
+  "lon": 100.5119077,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 10104654017,
+  "lat": 13.7431007,
+  "lon": 100.5105602,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "thai",
+    "name": "Nai Uu Pork Leg Stew"
+  }
+},
+{
+  "type": "node",
+  "id": 10107454420,
+  "lat": 13.7436947,
+  "lon": 100.5091474,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name": "Hia O Kha Mu"
+  }
+},
+{
+  "type": "node",
+  "id": 10107613117,
+  "lat": 13.7389904,
+  "lon": 100.5059040,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Jing Jang"
+  }
+},
+{
+  "type": "node",
+  "id": 10235119400,
+  "lat": 13.7350188,
+  "lon": 100.5115434,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Vanich House",
+    "outdoor_seating": "no",
+    "website": "https://aprsaprsaprs.com/Timo-Tintin"
+  }
+},
+{
+  "type": "node",
+  "id": 10565244088,
+  "lat": 13.7416511,
+  "lon": 100.5114459,
+  "tags": {
+    "name": "ASAI Bangkok Chinatown",
+    "phone": "+66 2 220 8999",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10578821441,
+  "lat": 13.7392753,
+  "lon": 100.5144638,
+  "tags": {
+    "addr:housenumber": "80",
+    "addr:postcode": "10100",
+    "addr:street": "ถนนไมตรีจิตต์",
+    "amenity": "bar",
+    "name:en": "Shuushuu.hiddenplace"
+  }
+},
+{
+  "type": "node",
+  "id": 10610838005,
+  "lat": 13.7307613,
+  "lon": 100.5153761,
+  "tags": {
+    "amenity": "bar",
+    "name": "Tropic City",
+    "opening_hours": "Mo-Su 19:00-01:00"
+  }
+},
+{
+  "type": "node",
+  "id": 10709321148,
+  "lat": 13.7417793,
+  "lon": 100.5143824,
+  "tags": {
+    "addr:housenumber": "40/42",
+    "addr:street": "Soi Phantha Chit 2",
+    "name": "La Locanda",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10738413422,
+  "lat": 13.7301770,
+  "lon": 100.5151027,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name": "Kannika",
+    "name:en": "Kannika"
+  }
+},
+{
+  "type": "node",
+  "id": 10760950092,
+  "lat": 13.7332679,
+  "lon": 100.5130404,
+  "tags": {
+    "name:en": "Holy tree",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 10772408005,
+  "lat": 13.7394799,
+  "lon": 100.5114665,
+  "tags": {
+    "amenity": "fast_food",
+    "name:en": "Pa Tong Go Savoey"
+  }
+},
+{
+  "type": "node",
+  "id": 10970017729,
+  "lat": 13.7424600,
+  "lon": 100.5087861,
+  "tags": {
+    "amenity": "restaurant",
+    "diet:vegetarian": "yes",
+    "name": "Jae Oa"
+  }
+},
+{
+  "type": "node",
+  "id": 10980403400,
+  "lat": 13.7389917,
+  "lon": 100.5150453,
+  "tags": {
+    "addr:postcode": "10100",
+    "addr:street": "ถนนไมตรีจิตต์",
+    "amenity": "cafe",
+    "name": "เดอะมัสแตงบลูคาเฟ่",
+    "name:en": "The Mustang Blu Café",
+    "name:th": "เดอะมัสแตงบลูคาเฟ่"
+  }
+},
+{
+  "type": "node",
+  "id": 10980403421,
+  "lat": 13.7403677,
+  "lon": 100.5144544,
+  "tags": {
+    "amenity": "restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 10980403427,
+  "lat": 13.7403700,
+  "lon": 100.5155206,
+  "tags": {
+    "amenity": "bench"
+  }
+},
+{
+  "type": "node",
+  "id": 10980403444,
+  "lat": 13.7391103,
+  "lon": 100.5155228,
+  "tags": {
+    "amenity": "bench"
+  }
+},
+{
+  "type": "node",
+  "id": 10980403445,
+  "lat": 13.7390214,
+  "lon": 100.5155218,
+  "tags": {
+    "amenity": "bench"
+  }
+},
+{
+  "type": "node",
+  "id": 10980403446,
+  "lat": 13.7391688,
+  "lon": 100.5155228,
+  "tags": {
+    "amenity": "bench"
+  }
+},
+{
+  "type": "node",
+  "id": 10980403610,
+  "lat": 13.7426869,
+  "lon": 100.5157297,
+  "tags": {
+    "amenity": "bench"
+  }
+},
+{
+  "type": "node",
+  "id": 11005449716,
+  "lat": 13.7365719,
+  "lon": 100.5142701,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "cafe",
+    "contact:facebook": "https://web.facebook.com/Mana-Craft-100901172729891/?_rdc=1&_rdr",
+    "description": "A cozy cafe' that serves home bake bakery and sourdough breads, breakfast and all-day brunch with varieties tea and coffee menu. The cafe also introduce their very own products such hand crafted pottery and natural dyed fabric and garments.",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "มานาคราฟต์",
+    "name:en": "Mana Craft",
+    "name:th": "มานาคราฟต์",
+    "outdoor_seating": "no",
+    "phone": "+6695 529 1789",
+    "shop": "art",
+    "stroller": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11063201970,
+  "lat": 13.7371705,
+  "lon": 100.5126894,
+  "tags": {
+    "email": "bkk@overtheinfluence.com",
+    "name": "โอเวอร์ ดิอินฟลูเอนซ์",
+    "name:en": "Over the Influence",
+    "name:th": "โอเวอร์ ดิอินฟลูเอนซ์",
+    "opening_hours": "We-Su 11:00-20:00",
+    "tourism": "gallery",
+    "website": "https://overtheinfluence.com"
+  }
+},
+{
+  "type": "node",
+  "id": 11095399405,
+  "lat": 13.7392335,
+  "lon": 100.5116084,
+  "tags": {
+    "addr:housenumber": "538",
+    "addr:street": "ถนนเยาวราช",
+    "amenity": "cafe",
+    "contact:facebook": "LhongTouYaowarat",
+    "cuisine": "chinese;coffee_shop;tea",
+    "internet_access": "wlan",
+    "name": "Tai Seng",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "phone": "+66 64 935 6499"
+  }
+},
+{
+  "type": "node",
+  "id": 11107333386,
+  "lat": 13.7304134,
+  "lon": 100.5148686,
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "fee": "yes",
+    "female": "yes",
+    "male": "yes",
+    "payment:cash": "yes",
+    "payment:coins": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11107333397,
+  "lat": 13.7307234,
+  "lon": 100.5149088,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "japanese",
+    "name": "JUA",
+    "website": "https://www.tavolos.com/jua"
+  }
+},
+{
+  "type": "node",
+  "id": 11107363552,
+  "lat": 13.7311673,
+  "lon": 100.5150027,
+  "tags": {
+    "historic": "wayside_shrine",
+    "name": "ศาลพระภูมิ"
+  }
+},
+{
+  "type": "node",
+  "id": 11107363553,
+  "lat": 13.7309296,
+  "lon": 100.5151328,
+  "tags": {
+    "artwork_type": "graffiti",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11107363562,
+  "lat": 13.7311107,
+  "lon": 100.5151227,
+  "tags": {
+    "amenity": "restaurant",
+    "email": "eatlikethais@gmail.com",
+    "name": "Mad Sugar",
+    "phone": "+66822465614"
+  }
+},
+{
+  "type": "node",
+  "id": 11115619749,
+  "lat": 13.7390452,
+  "lon": 100.5059446,
+  "tags": {
+    "description": "free water refill station",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Mangkon Hostel",
+    "smoking": "separated",
+    "tourism": "hostel",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 11212240140,
+  "lat": 13.7403582,
+  "lon": 100.5142136,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Ba hao 八號"
+  }
+},
+{
+  "type": "node",
+  "id": 11281661769,
+  "lat": 13.7406390,
+  "lon": 100.5091468,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Guy Kao Grilled Squid"
+  }
+},
+{
+  "type": "node",
+  "id": 11281709069,
+  "lat": 13.7402594,
+  "lon": 100.5102328,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Ah There Sharkfins"
+  }
+},
+{
+  "type": "node",
+  "id": 11281766569,
+  "lat": 13.7392500,
+  "lon": 100.5115084,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Lhong Tou Cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 11281775469,
+  "lat": 13.7427316,
+  "lon": 100.5081256,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Jing Jing Icecream"
+  }
+},
+{
+  "type": "node",
+  "id": 11281792469,
+  "lat": 13.7409405,
+  "lon": 100.5110891,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Ba Hao Tian Mi Dessert"
+  }
+},
+{
+  "type": "node",
+  "id": 11282924170,
+  "lat": 13.7434702,
+  "lon": 100.5100708,
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:housenumber": "23",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ตรอกอิศรานุภาพ",
+    "addr:subdistrict": "ป้อมปราบ",
+    "amenity": "restaurant",
+    "check_date": "2025-08-29",
+    "check_date:currency:XBT": "2026-02-05",
+    "contact:facebook": "https://www.facebook.com/share/1ZBMcFJSY9/?mibextid=wwXIfr",
+    "cuisine": "thai;chinese",
+    "currency:XBT": "yes",
+    "diet:meat": "yes",
+    "name": "จกโต๊ะเดียว",
+    "name:en": "Jok one Table Dumplings",
+    "opening_hours": "Mo-Su 08:00-18:30",
+    "payment:lightning": "yes",
+    "payment:lightning_contactless": "no",
+    "payment:onchain": "no",
+    "phone": "+66 81 919 9468",
+    "survey:date": "2025-12-23"
+  }
+},
+{
+  "type": "node",
+  "id": 11300240869,
+  "lat": 13.7406252,
+  "lon": 100.5091948,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Guay Jub Ouan Pochana"
+  }
+},
+{
+  "type": "node",
+  "id": 11311211169,
+  "lat": 13.7428441,
+  "lon": 100.5063777,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "AO roasked Pork"
+  }
+},
+{
+  "type": "node",
+  "id": 11311211170,
+  "lat": 13.7412711,
+  "lon": 100.5099070,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Plaeng Nam ChIcken Rice"
+  }
+},
+{
+  "type": "node",
+  "id": 11323108169,
+  "lat": 13.7410376,
+  "lon": 100.5082780,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "ผัดไทย OK2",
+    "name:en": "OK 2 Pad Thai",
+    "name:th": "ผัดไทย OK2"
+  }
+},
+{
+  "type": "node",
+  "id": 11323190969,
+  "lat": 13.7420136,
+  "lon": 100.5104022,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Khao Kha Moo Sai Tua Jae Ta"
+  }
+},
+{
+  "type": "node",
+  "id": 11323223569,
+  "lat": 13.7401583,
+  "lon": 100.5106041,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "T & K seafood"
+  }
+},
+{
+  "type": "node",
+  "id": 11377008318,
+  "lat": 13.7415124,
+  "lon": 100.5138838,
+  "tags": {
+    "addr:city": "แขวงป้อมปราบ",
+    "addr:housenumber": "511",
+    "addr:postcode": "10100",
+    "addr:street": "ถนนไมตรีจิตต์",
+    "amenity": "bar",
+    "brewery": "wine;cocktail;beer;เหล้า",
+    "min_age": "18",
+    "name": "Thansamai room",
+    "name:th": "ทันสมัย รูม",
+    "opening_hours": "Tu-Su 18:00-24:00"
+  }
+},
+{
+  "type": "node",
+  "id": 11378452919,
+  "lat": 13.7400941,
+  "lon": 100.5124781,
+  "tags": {
+    "historic": "wayside_shrine",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "node",
+  "id": 11378452920,
+  "lat": 13.7401348,
+  "lon": 100.5124522,
+  "tags": {
+    "historic": "wayside_shrine",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "node",
+  "id": 11380757583,
+  "lat": 13.7362198,
+  "lon": 100.5135415,
+  "tags": {
+    "artwork_type": "statue",
+    "material": "metal",
+    "name": "หุ่นยนต์ทรานส์ฟอร์มเมอร์ส",
+    "name:en": "Transformers Statue",
+    "name:th": "หุ่นยนต์ทรานส์ฟอร์มเมอร์ส",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11427981869,
+  "lat": 13.7400736,
+  "lon": 100.5105920,
+  "tags": {
+    "addr:housenumber": "51",
+    "addr:street": "ถนนผดุงด้าว",
+    "amenity": "restaurant",
+    "name:en": "T & K Seafood"
+  }
+},
+{
+  "type": "node",
+  "id": 11433406610,
+  "lat": 13.7341199,
+  "lon": 100.5156972,
+  "tags": {
+    "amenity": "bench"
+  }
+},
+{
+  "type": "node",
+  "id": 11433406611,
+  "lat": 13.7342001,
+  "lon": 100.5156820,
+  "tags": {
+    "amenity": "bench"
+  }
+},
+{
+  "type": "node",
+  "id": 11433406612,
+  "lat": 13.7342309,
+  "lon": 100.5157126,
+  "tags": {
+    "amenity": "bench"
+  }
+},
+{
+  "type": "node",
+  "id": 11433406613,
+  "lat": 13.7341630,
+  "lon": 100.5157056,
+  "tags": {
+    "amenity": "bench"
+  }
+},
+{
+  "type": "node",
+  "id": 11463127017,
+  "lat": 13.7306767,
+  "lon": 100.5139281,
+  "tags": {
+    "artwork_type": "mural",
+    "name": "#เรารักตลาดน้อย",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11463127056,
+  "lat": 13.7313932,
+  "lon": 100.5145469,
+  "tags": {
+    "artist_name": "yullP.",
+    "artwork_type": "mural",
+    "name": "#colorofcharoenkrung",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11463127057,
+  "lat": 13.7313508,
+  "lon": 100.5145109,
+  "tags": {
+    "artwork_type": "mural",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11463127058,
+  "lat": 13.7313154,
+  "lon": 100.5144772,
+  "tags": {
+    "artist_name": "Mukae",
+    "artwork_type": "mural",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11463141289,
+  "lat": 13.7315644,
+  "lon": 100.5147411,
+  "tags": {
+    "addr:housenumber": "11/1",
+    "addr:street": "ซอยเจริญกรุง 24",
+    "amenity": "bar",
+    "contact:facebook": "https://www.facebook.com/soysaucefactory/",
+    "name": "Soy Sauce Factory",
+    "name:en": "Soy Sauce Factory"
+  }
+},
+{
+  "type": "node",
+  "id": 11463141290,
+  "lat": 13.7315109,
+  "lon": 100.5148196,
+  "tags": {
+    "addr:housenumber": "11/1",
+    "addr:street": "ซอยเจริญกรุง 24",
+    "email": "contact@supples.co",
+    "name": "Supples",
+    "name:en": "Supples",
+    "phone": "+66 6 1095 1905",
+    "tourism": "gallery",
+    "website": "https://www.supples.co/"
+  }
+},
+{
+  "type": "node",
+  "id": 11463202420,
+  "lat": 13.7316520,
+  "lon": 100.5147033,
+  "tags": {
+    "artwork_type": "graffiti",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11463235175,
+  "lat": 13.7312510,
+  "lon": 100.5144174,
+  "tags": {
+    "artwork_type": "mural",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11463235177,
+  "lat": 13.7313423,
+  "lon": 100.5144052,
+  "tags": {
+    "artist_name": "@Sorimeo_",
+    "artwork_type": "mural",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11466028185,
+  "lat": 13.7326785,
+  "lon": 100.5133075,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "973",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยวาณิช 2",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "name": "Koff Aholic"
+  }
+},
+{
+  "type": "node",
+  "id": 11496575663,
+  "lat": 13.7331734,
+  "lon": 100.5145892,
+  "tags": {
+    "amenity": "restaurant",
+    "check_date": "2024-01-04",
+    "name": "Charmkrung",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 11533432592,
+  "lat": 13.7391573,
+  "lon": 100.5124744,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "noodle",
+    "name": "นายฮั่ง"
+  }
+},
+{
+  "type": "node",
+  "id": 11564040069,
+  "lat": 13.7406942,
+  "lon": 100.5094210,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "POR Sam Pao"
+  }
+},
+{
+  "type": "node",
+  "id": 11581721569,
+  "lat": 13.7397839,
+  "lon": 100.5102979,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "The Sea Food Cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 11640115614,
+  "lat": 13.7451326,
+  "lon": 100.5155131,
+  "tags": {
+    "addr:housenumber": "32",
+    "addr:street": "Mittraphan Rd",
+    "name": "Time Sabai 32",
+    "phone": "+66 020159242",
+    "tourism": "hostel",
+    "website": "https://timesabai32.zoombookdirect.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 11680265069,
+  "lat": 13.7407723,
+  "lon": 100.5092744,
+  "tags": {
+    "amenity": "restaurant",
+    "name:pt": "Tasca estrela Michelin"
+  }
+},
+{
+  "type": "node",
+  "id": 11703060914,
+  "lat": 13.7455550,
+  "lon": 100.5105076,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Street food and fruits"
+  }
+},
+{
+  "type": "node",
+  "id": 11764738269,
+  "lat": 13.7397286,
+  "lon": 100.5147315,
+  "tags": {
+    "addr:housenumber": "695-697",
+    "addr:street": "ถนนไมตรีจิตต์",
+    "amenity": "bar",
+    "name": "TAX"
+  }
+},
+{
+  "type": "node",
+  "id": 11764745469,
+  "lat": 13.7402176,
+  "lon": 100.5098093,
+  "tags": {
+    "addr:street": "ถนนเยาวราช",
+    "amenity": "bar",
+    "level": "3",
+    "name": "Widdershins"
+  }
+},
+{
+  "type": "node",
+  "id": 11836838317,
+  "lat": 13.7331121,
+  "lon": 100.5154667,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "ศาลเจ้าพ่อปู่ชัยมงคล",
+    "name:en": "Chao Pho Pu Chai Mongkol Shrine",
+    "name:th": "ศาลเจ้าพ่อปู่ชัยมงคล"
+  }
+},
+{
+  "type": "node",
+  "id": 11837653186,
+  "lat": 13.7387748,
+  "lon": 100.5119954,
+  "tags": {
+    "name": "New Empire Hotel",
+    "name:en": "New Empire Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11901114069,
+  "lat": 13.7398476,
+  "lon": 100.5105754,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "asian;seafood",
+    "name:en": "T&K Seafood"
+  }
+},
+{
+  "type": "node",
+  "id": 11906723875,
+  "lat": 13.7324897,
+  "lon": 100.5147939,
+  "tags": {
+    "addr:housenumber": "937",
+    "amenity": "bar",
+    "name": "To More",
+    "name:en": "To More"
+  }
+},
+{
+  "type": "node",
+  "id": 11906759379,
+  "lat": 13.7332486,
+  "lon": 100.5146301,
+  "tags": {
+    "artwork_type": "mural",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 11917381653,
+  "lat": 13.7325774,
+  "lon": 100.5138384,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "ฮั้นโภชนา",
+    "name:th": "ฮั้นโภชนา"
+  }
+},
+{
+  "type": "node",
+  "id": 11917397579,
+  "lat": 13.7327428,
+  "lon": 100.5145795,
+  "tags": {
+    "amenity": "bench",
+    "backrest": "yes",
+    "colour": "#ffffff",
+    "material": "stone",
+    "seats": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 11917397580,
+  "lat": 13.7327571,
+  "lon": 100.5145750,
+  "tags": {
+    "amenity": "bench",
+    "backrest": "yes",
+    "colour": "#ffffff",
+    "material": "stone",
+    "seats": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 11917451983,
+  "lat": 13.7336048,
+  "lon": 100.5138231,
+  "tags": {
+    "historic": "wayside_shrine"
+  }
+},
+{
+  "type": "node",
+  "id": 11917452003,
+  "lat": 13.7337896,
+  "lon": 100.5134763,
+  "tags": {
+    "historic": "wayside_shrine"
+  }
+},
+{
+  "type": "node",
+  "id": 11917481772,
+  "lat": 13.7339097,
+  "lon": 100.5131502,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "name": "หูฉลามตลาดน้อย"
+  }
+},
+{
+  "type": "node",
+  "id": 11917481946,
+  "lat": 13.7339580,
+  "lon": 100.5128891,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "cuisine": "noodle",
+    "name": "ก๋วยเตี๋ยวลูกชิ้นปลา"
+  }
+},
+{
+  "type": "node",
+  "id": 11917481947,
+  "lat": 13.7339098,
+  "lon": 100.5128849,
+  "tags": {
+    "historic": "wayside_shrine"
+  }
+},
+{
+  "type": "node",
+  "id": 11917933315,
+  "lat": 13.7359702,
+  "lon": 100.5135039,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "798/3",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "bar",
+    "email": "tripperbar.bkk@gmail.com",
+    "min_age": "21",
+    "name": "Tripper",
+    "phone": "+6664 179 1904",
+    "website": "https://www.instagram.com/tripper.newroad"
+  }
+},
+{
+  "type": "node",
+  "id": 11955967220,
+  "lat": 13.7345360,
+  "lon": 100.5143655,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name": "ชามกรุง",
+    "name:en": "Charmkrung",
+    "name:th": "ชามกรุง",
+    "phone": "+66979945523",
+    "website": "https://linktr.ee/Charmkrungbkk"
+  }
+},
+{
+  "type": "node",
+  "id": 12041548869,
+  "lat": 13.7302513,
+  "lon": 100.5155088,
+  "tags": {
+    "addr:housenumber": "1076",
+    "addr:postcode": "10500",
+    "addr:street": "ถนนเจริญกรุง",
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name": "สามล้อ",
+    "name:en": "Sam Lor",
+    "name:th": "สามล้อ",
+    "opening_hours": "We-Mo 18:00-22:30"
+  }
+},
+{
+  "type": "node",
+  "id": 12069939099,
+  "lat": 13.7372223,
+  "lon": 100.5130237,
+  "tags": {
+    "artwork_type": "sculpture",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 12069939100,
+  "lat": 13.7371317,
+  "lon": 100.5130158,
+  "tags": {
+    "artwork_type": "sculpture",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 12086882547,
+  "lat": 13.7309563,
+  "lon": 100.5157875,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "ข้าวแกง"
+  }
+},
+{
+  "type": "node",
+  "id": 12115582402,
+  "lat": 13.7409740,
+  "lon": 100.5125728,
+  "tags": {
+    "addr:housenumber": "460",
+    "addr:postcode": "10100",
+    "addr:street": "ถนนมิตรพันธ์",
+    "amenity": "restaurant",
+    "cuisine": "noodle",
+    "name": "หอมดีหมี่เกี๊ยว",
+    "name:en": "Hom Dee Wonton Noodle",
+    "name:th": "หอมดีหมี่เกี๊ยว"
+  }
+},
+{
+  "type": "node",
+  "id": 12144919401,
+  "lat": 13.7346790,
+  "lon": 100.5155777,
+  "tags": {
+    "addr:postcode": "10500",
+    "addr:street": "ถนนมหาพฤฒาราม",
+    "amenity": "restaurant",
+    "name": "เว้งหอยทอด",
+    "name:en": "Wang Hoy Tod",
+    "name:th": "เว้งหอยทอด",
+    "opening_hours": "Mo-Sa 00:00-24:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12144942001,
+  "lat": 13.7355158,
+  "lon": 100.5126009,
+  "tags": {
+    "name": "Motuga Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 12154162675,
+  "lat": 13.7434566,
+  "lon": 100.5056489,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "196",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเยาวราช",
+    "addr:subdistrict": "จักรวรรดิ",
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name": "ก๋วยเตี๋ยวเรือ เยาวราช"
+  }
+},
+{
+  "type": "node",
+  "id": 12164752827,
+  "lat": 13.7379281,
+  "lon": 100.5079772,
+  "tags": {
+    "air_conditioning": "no",
+    "amenity": "restaurant",
+    "cuisine": "dumplings",
+    "name": "กู่ หลง เปา ซาลาเปาโบราณ",
+    "name:en": "Gu Long Bao Artisan Bun Shop",
+    "name:th": "กู่ หลง เปา ซาลาเปาโบราณ",
+    "name:zh": "古笼包 包子店",
+    "opening_hours": "10:00-19:00",
+    "outdoor_seating": "yes",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12278721601,
+  "lat": 13.7332236,
+  "lon": 100.5145445,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Crab Streetfood"
+  }
+},
+{
+  "type": "node",
+  "id": 12280455901,
+  "lat": 13.7385267,
+  "lon": 100.5150426,
+  "tags": {
+    "addr:housenumber": "472",
+    "addr:postcode": "10100",
+    "addr:street": "ถนนไมตรีจิตต์",
+    "amenity": "restaurant",
+    "cuisine": "italian;mediterranean",
+    "internet_access": "wlan",
+    "name": "Contento"
+  }
+},
+{
+  "type": "node",
+  "id": 12339017238,
+  "lat": 13.7431975,
+  "lon": 100.5115584,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "restaurant",
+    "cuisine": "asian",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "only",
+    "indoor_seating": "yes",
+    "name": "ปัณสุข อาหารเจ",
+    "name:en": "Pun Suk - vegetarian food",
+    "opening_hours": "Th-Tu 06:00-20:00",
+    "outdoor_seating": "no",
+    "smoking": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12339756223,
+  "lat": 13.7382113,
+  "lon": 100.5103377,
+  "tags": {
+    "amenity": "bench",
+    "armrest": "yes",
+    "backrest": "yes",
+    "material": "wood"
+  }
+},
+{
+  "type": "node",
+  "id": 12339756228,
+  "lat": 13.7381035,
+  "lon": 100.5104611,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Wat Koh Cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 12339756257,
+  "lat": 13.7381922,
+  "lon": 100.5103057,
+  "tags": {
+    "amenity": "bench",
+    "armrest": "yes",
+    "backrest": "yes",
+    "material": "wood"
+  }
+},
+{
+  "type": "node",
+  "id": 12339756269,
+  "lat": 13.7381707,
+  "lon": 100.5103178,
+  "tags": {
+    "amenity": "bench",
+    "armrest": "yes",
+    "backrest": "yes",
+    "material": "wood"
+  }
+},
+{
+  "type": "node",
+  "id": 12339756274,
+  "lat": 13.7382009,
+  "lon": 100.5103582,
+  "tags": {
+    "amenity": "bench",
+    "armrest": "yes",
+    "backrest": "yes",
+    "material": "wood"
+  }
+},
+{
+  "type": "node",
+  "id": 12339756278,
+  "lat": 13.7381623,
+  "lon": 100.5103443,
+  "tags": {
+    "amenity": "bench",
+    "armrest": "yes",
+    "backrest": "yes",
+    "material": "wood"
+  }
+},
+{
+  "type": "node",
+  "id": 12344435578,
+  "lat": 13.7326362,
+  "lon": 100.5133259,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Owl"
+  }
+},
+{
+  "type": "node",
+  "id": 12409925501,
+  "lat": 13.7396398,
+  "lon": 100.5147563,
+  "tags": {
+    "addr:housenumber": "687",
+    "addr:postcode": "10100",
+    "addr:street": "ถนนไมตรีจิตต์",
+    "amenity": "bar",
+    "name": "Independence Cocktail Bar",
+    "opening_hours": "Mo-Su 19:00-01:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12409927201,
+  "lat": 13.7389805,
+  "lon": 100.5041866,
+  "tags": {
+    "addr:housenumber": "808",
+    "addr:postcode": "10100",
+    "addr:street": "ถนนทรงวาด",
+    "internet_access": "wlan",
+    "name": "Pier 808",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12429984201,
+  "lat": 13.7344392,
+  "lon": 100.5116201,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 12430008401,
+  "lat": 13.7317576,
+  "lon": 100.5149765,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Baba Mama Cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 12430031601,
+  "lat": 13.7301731,
+  "lon": 100.5133206,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Black Canyon",
+    "brand:wikidata": "Q125870828",
+    "cuisine": "coffee_shop",
+    "name": "Black Canyon",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12433296601,
+  "lat": 13.7416039,
+  "lon": 100.5113650,
+  "tags": {
+    "air_conditioning": "yes",
+    "alt_name": "Kentucky Fried Chicken",
+    "amenity": "fast_food",
+    "brand": "KFC",
+    "cuisine": "chicken",
+    "delivery": "yes",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "internet_access:captive_portal": "yes",
+    "internet_access:fee": "no",
+    "internet_access:registration": "yes",
+    "internet_access:registration:type": "given_name;surname;govt_id_num;mobile;email",
+    "internet_access:ssid": "KFC_AIS",
+    "level": "0",
+    "level:ref": "1",
+    "name": "KFC",
+    "operator": "RDCL",
+    "payment:alipay": "yes",
+    "payment:cash": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "ref:branch": "83065",
+    "takeaway": "yes",
+    "toilets": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 12433303501,
+  "lat": 13.7416429,
+  "lon": 100.5113132,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "MK Restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 12433325601,
+  "lat": 13.7415751,
+  "lon": 100.5112411,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 12433407201,
+  "lat": 13.7415620,
+  "lon": 100.5113754,
+  "tags": {
+    "air_conditioning": "yes",
+    "alt_name": "Starbucks @ I’m Chinatown",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "cuisine": "coffee_shop",
+    "indoor_seating": "yes",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12433407302,
+  "lat": 13.7454590,
+  "lon": 100.5111727,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "italian_pizza;pizza",
+    "name": "The Pizza Company"
+  }
+},
+{
+  "type": "node",
+  "id": 12433407401,
+  "lat": 13.7432496,
+  "lon": 100.5106738,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "The fat cow"
+  }
+},
+{
+  "type": "node",
+  "id": 12453066101,
+  "lat": 13.7393614,
+  "lon": 100.5091112,
+  "tags": {
+    "amenity": "bar",
+    "name": "Stash Cannabis Rooftop Bar & Lounge"
+  }
+},
+{
+  "type": "node",
+  "id": 12462447401,
+  "lat": 13.7426456,
+  "lon": 100.5136828,
+  "tags": {
+    "addr:housenumber": "304-324",
+    "addr:postcode": "10100",
+    "addr:street": "ถนนมิตรพันธ์",
+    "name": "Room 22",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 12529374071,
+  "lat": 13.7338996,
+  "lon": 100.5143885,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "cafe",
+    "bar": "no",
+    "changing_table": "no",
+    "cuisine": "coffee_shop",
+    "delivery": "yes",
+    "drive_through": "no",
+    "highchair": "yes",
+    "level": "0",
+    "name": "The Summer Coffee Company",
+    "opening_hours": "Mo-Su 08:00-20:00",
+    "organic": "yes",
+    "outdoor_seating": "no",
+    "reservation": "no",
+    "takeaway": "yes",
+    "toilets": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12529417326,
+  "lat": 13.7345488,
+  "lon": 100.5141965,
+  "tags": {
+    "artwork_type": "mural",
+    "name": "มหาลัยชีวิต",
+    "name:en": "Universal of Life",
+    "name:th": "มหาลัยชีวิต",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 12531354821,
+  "lat": 13.7350259,
+  "lon": 100.5157989,
+  "tags": {
+    "name": "ถังสติ",
+    "name:th": "ถังสติ",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 12531354832,
+  "lat": 13.7346598,
+  "lon": 100.5157801,
+  "tags": {
+    "amenity": "bench",
+    "armrest": "no",
+    "backrest": "no",
+    "material": "wood"
+  }
+},
+{
+  "type": "node",
+  "id": 12531354833,
+  "lat": 13.7345739,
+  "lon": 100.5157715,
+  "tags": {
+    "amenity": "bench",
+    "armrest": "no",
+    "backrest": "yes",
+    "material": "stone"
+  }
+},
+{
+  "type": "node",
+  "id": 12531354848,
+  "lat": 13.7352026,
+  "lon": 100.5157749,
+  "tags": {
+    "historic": "wayside_shrine"
+  }
+},
+{
+  "type": "node",
+  "id": 12531680502,
+  "lat": 13.7404881,
+  "lon": 100.5141859,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12546723502,
+  "lat": 13.7392761,
+  "lon": 100.5084376,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Potong"
+  }
+},
+{
+  "type": "node",
+  "id": 12571711201,
+  "lat": 13.7423760,
+  "lon": 100.5115630,
+  "tags": {
+    "addr:housenumber": "164",
+    "addr:postcode": "10100",
+    "addr:street": "ถนนสันติภาพ",
+    "amenity": "restaurant",
+    "cuisine": "deli;thai",
+    "name": "ข้าวเหนียวมะม่วง ป้าเล็ก-ป้าใหญ่",
+    "name:en": "Pa Lek-Pa Yai Mango Sticky Rice",
+    "name:th": "ข้าวเหนียวมะม่วง ป้าเล็ก-ป้าใหญ่",
+    "phone": "0818615523"
+  }
+},
+{
+  "type": "node",
+  "id": 12572413501,
+  "lat": 13.7381643,
+  "lon": 100.5075246,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "อุไร ห่านพะโล้",
+    "name:en": "Urai Han Palo Braised Goose"
+  }
+},
+{
+  "type": "node",
+  "id": 12609058601,
+  "lat": 13.7320266,
+  "lon": 100.5149750,
+  "tags": {
+    "amenity": "bar",
+    "name": "Yellow Cloud Craft Beer & Bottle Shop"
+  }
+},
+{
+  "type": "node",
+  "id": 12617092879,
+  "lat": 13.7436533,
+  "lon": 100.5053378,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "restaurant",
+    "indoor_seating": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "0",
+    "name": "WHITE DRAGON cafe & bistro",
+    "opening_hours": "Tu-Su 08:00-17:00",
+    "takeaway": "yes",
+    "toilets:access": "customers",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 12617646059,
+  "lat": 13.7325045,
+  "lon": 100.5123043,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name:en": "The Shrine of Divinity"
+  }
+},
+{
+  "type": "node",
+  "id": 12617734316,
+  "lat": 13.7344757,
+  "lon": 100.5118306,
+  "tags": {
+    "artwork_type": "installation",
+    "name": "Elephant Parade",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 12617939118,
+  "lat": 13.7366334,
+  "lon": 100.5150660,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "All Cafe",
+    "operator": "7-Eleven",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12617978887,
+  "lat": 13.7421792,
+  "lon": 100.5098497,
+  "tags": {
+    "name": "ทางออก 2",
+    "name:en": "Exit 2",
+    "name:th": "ทางออก 2",
+    "railway": "subway_entrance",
+    "ref": "2"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636801,
+  "lat": 13.7436462,
+  "lon": 100.5053616,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Coffee Room"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636804,
+  "lat": 13.7437500,
+  "lon": 100.5051253,
+  "tags": {
+    "amenity": "cafe",
+    "name": "CAPHE OI YAOWARAT"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636806,
+  "lat": 13.7434736,
+  "lon": 100.5052137,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Silk Root • Wok | Wraps | Burgers"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636807,
+  "lat": 13.7434210,
+  "lon": 100.5052828,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "HIA LEK CHINESE SOUP MOO SAM YANG"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636808,
+  "lat": 13.7431823,
+  "lon": 100.5053068,
+  "tags": {
+    "name": "Aesthera Home",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636809,
+  "lat": 13.7431715,
+  "lon": 100.5052962,
+  "tags": {
+    "name": "LillaLily House",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636810,
+  "lat": 13.7429293,
+  "lon": 100.5051055,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name": "ทองเดโช (ชุมชนเลื่อนฤทธิ)"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636811,
+  "lat": 13.7429312,
+  "lon": 100.5048987,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Póng Páng"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636812,
+  "lat": 13.7433442,
+  "lon": 100.5050544,
+  "tags": {
+    "amenity": "bar",
+    "name": "LEB_BAR_BKK"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636813,
+  "lat": 13.7433953,
+  "lon": 100.5050988,
+  "tags": {
+    "amenity": "bar",
+    "name": "Glass Half Full Bar Yaowarat เยาวราช"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636814,
+  "lat": 13.7434509,
+  "lon": 100.5051063,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "burger",
+    "name": "Twin Burger"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636815,
+  "lat": 13.7435079,
+  "lon": 100.5049220,
+  "tags": {
+    "amenity": "cafe",
+    "name": "18cafe 十八咖啡"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636816,
+  "lat": 13.7434867,
+  "lon": 100.5047926,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name": "134 Green House Cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 12618636817,
+  "lat": 13.7434465,
+  "lon": 100.5047550,
+  "tags": {
+    "name": "Ma's House - Homestay by Armie",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12619471943,
+  "lat": 13.7350410,
+  "lon": 100.5112538,
+  "tags": {
+    "fee": "no",
+    "name": "พิพิธตลาดน้อย",
+    "name:en": "Talad Noi Museum",
+    "name:th": "พิพิธตลาดน้อย",
+    "name:zh": "噠叻仔博物館",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 12619476346,
+  "lat": 13.7351654,
+  "lon": 100.5114717,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "674",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยโจวซือกง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "air_conditioning": "yes",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "drive_through": "no",
+    "email": "timoandtintin@gmail.com",
+    "name": "Timo and Tintin",
+    "opening_hours": "Mo-Su 09:00-18:00",
+    "outdoor_seating": "yes",
+    "phone": "+66 62 505 3546",
+    "website": "https://timoandtintin.com"
+  }
+},
+{
+  "type": "node",
+  "id": 12620399765,
+  "lat": 13.7346374,
+  "lon": 100.5116116,
+  "tags": {
+    "amenity": "toilets",
+    "check_date": "2025-12-06",
+    "fee": "no",
+    "portable": "no",
+    "toilets:disposal": "flush",
+    "toilets:handwashing": "yes",
+    "unisex": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12712575273,
+  "lat": 13.7418225,
+  "lon": 100.5102961,
+  "tags": {
+    "name": "ทางออก 1",
+    "name:en": "Exit 1",
+    "name:th": "ทางออก 1",
+    "railway": "subway_entrance",
+    "ref": "1",
+    "subway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12712706791,
+  "lat": 13.7376953,
+  "lon": 100.5137571,
+  "tags": {
+    "layer": "1",
+    "level": "2",
+    "name": "ศูนย์ประวัติศาสตร์เยาวราช",
+    "name:en": "Yaowarat Chinatown Heritage Center",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 12712708926,
+  "lat": 13.7376690,
+  "lon": 100.5136741,
+  "tags": {
+    "name": "พิพิธภัณฑ์วัดไตรมิตร",
+    "name:en": "Wat Traimit Museum",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 12712708927,
+  "lat": 13.7377181,
+  "lon": 100.5136317,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12712708928,
+  "lat": 13.7378262,
+  "lon": 100.5134218,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12712708929,
+  "lat": 13.7375516,
+  "lon": 100.5134801,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12712708930,
+  "lat": 13.7376598,
+  "lon": 100.5133091,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12712708936,
+  "lat": 13.7383489,
+  "lon": 100.5135247,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "changing_table": "no",
+    "check_date": "2025-12-07",
+    "fee": "no",
+    "toilets:disposal": "flush",
+    "toilets:handwashing": "yes",
+    "unisex": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12898808101,
+  "lat": 13.7380920,
+  "lon": 100.5075064,
+  "tags": {
+    "amenity": "restaurant",
+    "name:en": "Stewed Goose Michelin Star"
+  }
+},
+{
+  "type": "node",
+  "id": 12944660259,
+  "lat": 13.7430573,
+  "lon": 100.5047516,
+  "tags": {
+    "name": "Retro Retreat Chinatown",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12944660260,
+  "lat": 13.7434709,
+  "lon": 100.5047776,
+  "tags": {
+    "name": "Arun Sawad",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12944660261,
+  "lat": 13.7434990,
+  "lon": 100.5049134,
+  "tags": {
+    "name": "SuXiang 019",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12944660262,
+  "lat": 13.7432242,
+  "lon": 100.5045886,
+  "tags": {
+    "name": "SuXiang 154",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12944660263,
+  "lat": 13.7431278,
+  "lon": 100.5046567,
+  "tags": {
+    "name": "SuXiang 168",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12944660264,
+  "lat": 13.7431676,
+  "lon": 100.5049283,
+  "tags": {
+    "name": "Soho House Chinatown",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12944660265,
+  "lat": 13.7428350,
+  "lon": 100.5050211,
+  "tags": {
+    "name": "Puscha's Place",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12944660266,
+  "lat": 13.7431896,
+  "lon": 100.5050368,
+  "tags": {
+    "name": "Matta's Place",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12944660267,
+  "lat": 13.7430511,
+  "lon": 100.5047602,
+  "tags": {
+    "name": "Giffy's Place",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12944660268,
+  "lat": 13.7431345,
+  "lon": 100.5052656,
+  "tags": {
+    "name": "May's Place",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12944660269,
+  "lat": 13.7431192,
+  "lon": 100.5046731,
+  "tags": {
+    "name": "Nivas Wanit",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12944660270,
+  "lat": 13.7430581,
+  "lon": 100.5052128,
+  "tags": {
+    "name": "Nivas Wanit",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 12944660271,
+  "lat": 13.7433080,
+  "lon": 100.5046590,
+  "tags": {
+    "name": "Kraft House",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 13111794856,
+  "lat": 13.7375891,
+  "lon": 100.5146544,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "ราชาหอยทอด",
+    "name:th": "ราชาหอยทอด"
+  }
+},
+{
+  "type": "node",
+  "id": 13183407730,
+  "lat": 13.7420884,
+  "lon": 100.5122190,
+  "tags": {
+    "amenity": "restaurant",
+    "level": "0",
+    "name": "Felidae"
+  }
+},
+{
+  "type": "node",
+  "id": 13183407732,
+  "lat": 13.7422462,
+  "lon": 100.5122383,
+  "tags": {
+    "amenity": "cafe",
+    "indoor_seating": "yes",
+    "level": "0",
+    "name": "Kamon Kafe",
+    "smoking": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13228608580,
+  "lat": 13.7403490,
+  "lon": 100.5128967,
+  "tags": {
+    "name": "The city yaowarat",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13232041814,
+  "lat": 13.7332705,
+  "lon": 100.5131464,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "waffle;dessert",
+    "indoor_seating": "yes",
+    "level": "0",
+    "name": "Li Bing Waffle",
+    "name:en": "Li Bing Waffle",
+    "outdoor_seating": "yes",
+    "phone": "+66 81 546 3996",
+    "takeaway": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 13232043428,
+  "lat": 13.7372773,
+  "lon": 100.5146695,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "tap's"
+  }
+},
+{
+  "type": "node",
+  "id": 13232044130,
+  "lat": 13.7320459,
+  "lon": 100.5137759,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Sleepy Killer Handcraft Coffee"
+  }
+},
+{
+  "type": "node",
+  "id": 13232400134,
+  "lat": 13.7390346,
+  "lon": 100.5148228,
+  "tags": {
+    "amenity": "cafe",
+    "name": "The FAV"
+  }
+},
+{
+  "type": "node",
+  "id": 13240837102,
+  "lat": 13.7414980,
+  "lon": 100.5084122,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 13277895101,
+  "lat": 13.7385523,
+  "lon": 100.5145026,
+  "tags": {
+    "addr:housenumber": "94",
+    "addr:street": "Rama IV Road",
+    "amenity": "restaurant",
+    "name": "Bimbo",
+    "opening_hours": "Mo-Fr 17:00-00:00; Sa-Su 12:00-00:00"
+  }
+},
+{
+  "type": "node",
+  "id": 13306433301,
+  "lat": 13.7398731,
+  "lon": 100.5109010,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Lao Chen Braised Goose เล่าตั๊ง ห่านพะโล้ 老陳著名鹵鵝"
+  }
+},
+{
+  "type": "node",
+  "id": 13355392231,
+  "lat": 13.7307099,
+  "lon": 100.5128490,
+  "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "changing_table": "no",
+    "fee": "no",
+    "female": "yes",
+    "level": "0",
+    "male": "yes",
+    "portable": "no",
+    "toilets:disposal": "flush",
+    "toilets:handwashing": "yes",
+    "toilets:position": "seated;urinal",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13355392246,
+  "lat": 13.7356252,
+  "lon": 100.5138400,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "cafe",
+    "bar": "no",
+    "cuisine": "coffee_shop",
+    "drive_through": "no",
+    "highchair": "no",
+    "name": "The Coffee Store Charoenkrung",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 13355392254,
+  "lat": 13.7348554,
+  "lon": 100.5140407,
+  "tags": {
+    "artwork_type": "installation",
+    "name": "LEO Self Storage",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 13357286492,
+  "lat": 13.7350467,
+  "lon": 100.5110956,
+  "tags": {
+    "artwork_type": "sculpture",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 13357286493,
+  "lat": 13.7349969,
+  "lon": 100.5110225,
+  "tags": {
+    "amenity": "bench",
+    "armrest": "no",
+    "backrest": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13357286494,
+  "lat": 13.7329746,
+  "lon": 100.5120797,
+  "tags": {
+    "amenity": "bench",
+    "armrest": "no",
+    "backrest": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13357299104,
+  "lat": 13.7349175,
+  "lon": 100.5111700,
+  "tags": {
+    "amenity": "toilets",
+    "fee": "no",
+    "female": "yes",
+    "male": "yes",
+    "toilets:disposal": "flush",
+    "toilets:handwashing": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13357299105,
+  "lat": 13.7349689,
+  "lon": 100.5109834,
+  "tags": {
+    "amenity": "bench",
+    "armrest": "no",
+    "backrest": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13357299116,
+  "lat": 13.7350317,
+  "lon": 100.5111919,
+  "tags": {
+    "artwork_type": "sculpture",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 13357299118,
+  "lat": 13.7328977,
+  "lon": 100.5124855,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "bottle": "yes",
+    "fee": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13357299119,
+  "lat": 13.7350225,
+  "lon": 100.5110583,
+  "tags": {
+    "amenity": "bench",
+    "armrest": "no",
+    "backrest": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13357299121,
+  "lat": 13.7333155,
+  "lon": 100.5120104,
+  "tags": {
+    "amenity": "bench",
+    "armrest": "no",
+    "backrest": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13357299124,
+  "lat": 13.7333151,
+  "lon": 100.5119941,
+  "tags": {
+    "amenity": "bench",
+    "armrest": "no",
+    "backrest": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13357299128,
+  "lat": 13.7329453,
+  "lon": 100.5144714,
+  "tags": {
+    "artwork_type": "graffiti",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 13357304362,
+  "lat": 13.7326443,
+  "lon": 100.5143345,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop"
+  }
+},
+{
+  "type": "node",
+  "id": 13360575101,
+  "lat": 13.7371795,
+  "lon": 100.5130703,
+  "tags": {
+    "artwork_type": "sculpture",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 13360575116,
+  "lat": 13.7362100,
+  "lon": 100.5136738,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "741",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "changing_table": "no",
+    "cuisine": "coffee_shop",
+    "drive_through": "no",
+    "highchair": "no",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "level": "0",
+    "name": "Sunset Coffee",
+    "opening_hours": "Mo-Su 07:30-18:00",
+    "outdoor_seating": "no",
+    "reservation": "no",
+    "smoking": "no",
+    "takeaway": "yes",
+    "toilets": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 13360934754,
+  "lat": 13.7388858,
+  "lon": 100.5111648,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Jeen Coffee Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 13360934761,
+  "lat": 13.7412419,
+  "lon": 100.5113922,
+  "tags": {
+    "alt_name": "Kentucky Fried Chicken",
+    "amenity": "fast_food",
+    "brand": "KFC",
+    "brand:wikidata": "Q524757",
+    "cuisine": "chicken",
+    "name": "KFC",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13360934773,
+  "lat": 13.7413280,
+  "lon": 100.5114410,
+  "tags": {
+    "amenity": "toilets",
+    "fee": "no",
+    "female": "yes",
+    "male": "yes",
+    "portable": "no",
+    "toilets:disposal": "flush",
+    "toilets:handwashing": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13457982701,
+  "lat": 13.7412564,
+  "lon": 100.5083513,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name:en": "Lanzhou Noodles"
+  }
+},
+{
+  "type": "node",
+  "id": 13526158701,
+  "lat": 13.7397476,
+  "lon": 100.5096487,
+  "tags": {
+    "name": "Tian Tian Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 13532440901,
+  "lat": 13.7411993,
+  "lon": 100.5077462,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "shaxia snacks",
+    "name:zh_pinyin": "沙县小吃"
+  }
+},
+{
+  "type": "node",
+  "id": 13588942201,
+  "lat": 13.7435701,
+  "lon": 100.5055213,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Gyofu Vegetarian Dumplings"
+  }
+},
+{
+  "type": "node",
+  "id": 13591995501,
+  "lat": 13.7364460,
+  "lon": 100.5145291,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Cheng Thai Beef & Pork Noodle Soup"
+  }
+},
+{
+  "type": "node",
+  "id": 13605355082,
+  "lat": 13.7386220,
+  "lon": 100.5044397,
+  "tags": {
+    "amenity": "toilets",
+    "fee": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13608695596,
+  "lat": 13.7414062,
+  "lon": 100.5066608,
+  "tags": {
+    "amenity": "toilets",
+    "changing_table": "no",
+    "fee": "yes",
+    "level": "1",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 13608728734,
+  "lat": 13.7417612,
+  "lon": 100.5070969,
+  "tags": {
+    "amenity": "toilets",
+    "fee": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13767987839,
+  "lat": 13.7403055,
+  "lon": 100.5080312,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "เหมียวกู่ ตี้กวน",
+    "name:en": "Miaogu Diguan",
+    "name:ru": "Мяогу Дигуань",
+    "religion": "chinese_folk"
+  }
+},
+{
+  "type": "node",
+  "id": 13784545309,
+  "lat": 13.7399641,
+  "lon": 100.5086133,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "chinese_folk"
+  }
+},
+{
+  "type": "node",
+  "id": 13801012401,
+  "lat": 13.7399539,
+  "lon": 100.5141349,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese;thai",
+    "name": "Xin Xe Goi"
+  }
+},
+{
+  "type": "node",
+  "id": 13805381537,
+  "lat": 13.7392138,
+  "lon": 100.5078435,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "chinese_folk"
+  }
+},
+{
+  "type": "node",
+  "id": 13827271304,
+  "lat": 13.7385643,
+  "lon": 100.5044159,
+  "tags": {
+    "amenity": "game_feeding",
+    "attraction": "animal",
+    "fee": "yes",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 13920049201,
+  "lat": 13.7377302,
+  "lon": 100.5079095,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 13920665602,
+  "lat": 13.7367634,
+  "lon": 100.5089074,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 13955697790,
+  "lat": 13.7402997,
+  "lon": 100.5146751,
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:housenumber": "599",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยพันธจิตต์",
+    "addr:subdistrict": "ป้อมปราบ",
+    "check_date": "2026-08-01",
+    "name": "บางกอก คุนส์ฮาเลอ",
+    "name:de": "Bangkok Kunsthalle",
+    "name:en": "Bangkok Kunsthalle",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 14069642101,
+  "lat": 13.7392150,
+  "lon": 100.5084784,
+  "tags": {
+    "amenity": "bar",
+    "contact:facebook": "opiumbarbkk",
+    "contact:instagram": "opm.bkk",
+    "name": "Opium Bar",
+    "opening_hours": "Th-Tu 16:00-01:00",
+    "website": "https://opiumbarbangkok.com"
+  }
+},
+{
+  "type": "node",
+  "id": 14069651001,
+  "lat": 13.7398025,
+  "lon": 100.5143739,
+  "tags": {
+    "amenity": "bar",
+    "contact:facebook": "61556686408705",
+    "contact:instagram": "god_bkk",
+    "email": "gunn868@gmail.com",
+    "name": "G.O.D (Genius in Drugs)",
+    "opening_hours": "Mo-Su 19:00-01:00",
+    "website": "https://nightify.co/book/god"
+  }
+},
+{
+  "type": "node",
+  "id": 14072199501,
+  "lat": 13.7344650,
+  "lon": 100.5147718,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 14077958302,
+  "lat": 13.7340965,
+  "lon": 100.5123351,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 14091117301,
+  "lat": 13.7390791,
+  "lon": 100.5056003,
+  "tags": {
+    "amenity": "cafe",
+    "name:en": "Eggplant smoothies"
+  }
+},
+{
+  "type": "node",
+  "id": 14091119801,
+  "lat": 13.7390678,
+  "lon": 100.5056708,
+  "tags": {
+    "amenity": "cafe",
+    "name:en": "Agar Raga"
+  }
+},
+{
+  "type": "node",
+  "id": 14091126401,
+  "lat": 13.7385048,
+  "lon": 100.5066846,
+  "tags": {
+    "amenity": "cafe",
+    "name:en": "Jojoe"
+  }
+},
+{
+  "type": "node",
+  "id": 14091128801,
+  "lat": 13.7382476,
+  "lon": 100.5071017,
+  "tags": {
+    "amenity": "cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 14091141201,
+  "lat": 13.7383405,
+  "lon": 100.5074465,
+  "tags": {
+    "amenity": "cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 14091158102,
+  "lat": 13.7381150,
+  "lon": 100.5084948,
+  "tags": {
+    "amenity": "cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 14308438202,
+  "lat": 13.7356350,
+  "lon": 100.5102620,
+  "tags": {
+    "amenity": "restaurant"
+  }
+},
+{
+  "type": "node",
+  "id": 14308713501,
+  "lat": 13.7373457,
+  "lon": 100.5086283,
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "1396",
+    "addr:place": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนทรงวาด",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop;b",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "OhGuangTai",
+    "opening_hours": "10:00-20:00"
+  }
+},
+{
+  "type": "node",
+  "id": 14344729901,
+  "lat": 13.7413800,
+  "lon": 100.5101503,
+  "tags": {
+    "amenity": "bar",
+    "check_date": "2026-11-03",
+    "check_date:opening_hours": "2026-11-03",
+    "name": "บ้านพิพากษา",
+    "name:en": "Baan Phiphaksa",
+    "opening_hours": "Mo-Su 09:00-00:00"
+  }
+},
+{
+  "type": "node",
+  "id": 14354003334,
+  "lat": 13.7389297,
+  "lon": 100.5061387,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "vietnamese",
+    "name": "Sống Việt",
+    "name:en": "Song Viet",
+    "name:th": "ทรงเวียด",
+    "name:vi": "Sống Việt"
+  }
+},
+{
+  "type": "node",
+  "id": 14356488367,
+  "lat": 13.7449363,
+  "lon": 100.5123131,
+  "tags": {
+    "covered": "yes",
+    "historic": "wayside_shrine",
+    "natural": "tree_stump"
+  }
+},
+{
+  "type": "way",
+  "id": 241879479,
+  "center": {
+    "lat": 13.7421851,
+    "lon": 100.5135621
+  },
+  "tags": {
+    "historic": "memorial",
+    "memorial": "war_memorial"
+  }
+},
+{
+  "type": "way",
+  "id": 241879483,
+  "center": {
+    "lat": 13.7380904,
+    "lon": 100.5136289
+  },
+  "tags": {
+    "alt_name:en": "Wat Traimitra",
+    "amenity": "place_of_worship",
+    "denomination": "thai_mahanikaya",
+    "name": "วัดไตรมิตรวิทยารามวรวิหาร",
+    "name:de": "Wat Tramit",
+    "name:en": "Wat Traimit Witthayaram Worawihan",
+    "name:es": "el buda de oro",
+    "name:ko": "왓 트라이밋 윗타야람 워라 위한",
+    "name:ru": "Золотой Будда",
+    "name:th": "วัดไตรมิตรวิทยารามวรวิหาร",
+    "name:zh": "金佛寺",
+    "religion": "buddhist",
+    "short_name": "วัดไตรมิตร",
+    "short_name:en": "Wat Traimit",
+    "short_name:th": "วัดไตรมิตร",
+    "wikidata": "Q2552433",
+    "wikimedia_commons": "Category:Wat Traimit Witthayaram",
+    "wikipedia": "th:วัดไตรมิตรวิทยารามวรวิหาร"
+  }
+},
+{
+  "type": "way",
+  "id": 241879485,
+  "center": {
+    "lat": 13.7444639,
+    "lon": 100.5056345
+  },
+  "tags": {
+    "addr:country": "ไทย",
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนมหาจักร",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "alt_name:en": "Wat Chaichana Songkhram",
+    "amenity": "place_of_worship",
+    "barrier": "wall",
+    "denomination": "thai_mahanikaya",
+    "name": "วัดชัยชนะสงคราม",
+    "name:en": "Wat Chai Chana Songkhram",
+    "name:th": "วัดชัยชนะสงคราม",
+    "religion": "buddhist",
+    "wikidata": "Q13020660",
+    "wikimedia_commons": "Category:Wat Chaichana Songkhram, Bangkok",
+    "wikipedia": "th:วัดชัยชนะสงคราม"
+  }
+},
+{
+  "type": "way",
+  "id": 245676490,
+  "center": {
+    "lat": 13.7312611,
+    "lon": 100.5134793
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "alt_name": "โบสถ์กาลหว่าร์",
+    "alt_name:en": "Kalawar Church",
+    "alt_name:th": "โบสถ์กาลหว่าร์",
+    "amenity": "place_of_worship",
+    "architect": "Father Desalles",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "วัดแม่พระลูกประคำ",
+    "name:en": "Holy Rosary Church",
+    "name:pl": "Kościół Różańca Świetego",
+    "name:th": "วัดแม่พระลูกประคำ",
+    "operator": "เขตมิสซังกรุงเทพฯ",
+    "religion": "christian",
+    "start_date": "1891",
+    "wikidata": "Q18658070",
+    "wikimedia_commons": "Category:Holy Rosary Church (Bangkok)",
+    "wikipedia": "th:โบสถ์กาลหว่าร์"
+  }
+},
+{
+  "type": "way",
+  "id": 301157259,
+  "center": {
+    "lat": 13.7435258,
+    "lon": 100.5095773
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ป้อมปราบ",
+    "alt_name": "วัดเล่งเน่ยยี่",
+    "alt_name:en": "Wat Leng Noei Yi",
+    "alt_name:th": "วัดเล่งเน่ยยี่",
+    "amenity": "place_of_worship",
+    "denomination": "mahayana",
+    "name": "วัดมังกรกมลาวาส",
+    "name:en": "Wat Mangkon Kamalawat",
+    "name:ko": "망콘 카말라왓 사원 (렝네이이 사원)",
+    "name:th": "วัดมังกรกมลาวาส",
+    "name:zh-Hant": "龍蓮寺",
+    "religion": "buddhist",
+    "wikidata": "Q2242870",
+    "wikimedia_commons": "Category:Wat Mangkon Kamalawat",
+    "wikipedia": "th:วัดมังกรกมลาวาส"
+  }
+},
+{
+  "type": "way",
+  "id": 301157260,
+  "center": {
+    "lat": 13.7444250,
+    "lon": 100.5101082
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "thai_mahanikaya",
+    "name": "วัดคณิกาผล",
+    "name:en": "Wat Khanika Phon",
+    "name:th": "วัดคณิกาผล",
+    "religion": "buddhist",
+    "wikidata": "Q6630298",
+    "wikimedia_commons": "Category:Wat Khanikaphon",
+    "wikipedia": "th:วัดคณิกาผล"
+  }
+},
+{
+  "type": "way",
+  "id": 305102085,
+  "center": {
+    "lat": 13.7312718,
+    "lon": 100.5136972
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "area": "retail",
+    "landuse": "retail"
+  }
+},
+{
+  "type": "way",
+  "id": 305102087,
+  "center": {
+    "lat": 13.7393057,
+    "lon": 100.5111017
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "building": "yes",
+    "name": "Chinatown Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 305102088,
+  "center": {
+    "lat": 13.7428424,
+    "lon": 100.5102719
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ป้อมปราบ",
+    "amenity": "place_of_worship",
+    "name": "ศาลเจ้าหลีตีเมี้ยว",
+    "name:en": "Li Thi Miew Temple",
+    "name:th": "ศาลเจ้าหลีตีเมี้ยว",
+    "name:zh-Hant": "呂帝廟",
+    "religion": "taoist"
+  }
+},
+{
+  "type": "way",
+  "id": 305102092,
+  "center": {
+    "lat": 13.7350178,
+    "lon": 100.5117059
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "สมาคมกุศลสงเคราะห์",
+    "religion": "chinese_folk"
+  }
+},
+{
+  "type": "way",
+  "id": 305102093,
+  "center": {
+    "lat": 13.7319431,
+    "lon": 100.5127787
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "1280",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนโยธา",
+    "addr:subdistrict": "ตลาดน้อย",
+    "air_conditioning": "yes",
+    "amenity": "bank",
+    "architect": "Annibale Rigotti",
+    "branch": "ตลาดน้อย",
+    "brand": "ธนาคารไทยพาณิชย์",
+    "brand:en": "Siam Commercial Bank",
+    "brand:th": "ธนาคารไทยพาณิชย์",
+    "brand:wikidata": "Q2038986",
+    "building": "yes",
+    "drive_through": "no",
+    "historic": "building",
+    "name": "ธนาคารไทยพาณิชย์",
+    "name:en": "Siam Commercial Bank",
+    "name:th": "ธนาคารไทยพาณิชย์",
+    "wikidata": "Q28408054",
+    "wikipedia": "th:ธนาคารไทยพาณิชย์ สาขาตลาดน้อย"
+  }
+},
+{
+  "type": "way",
+  "id": 305102098,
+  "center": {
+    "lat": 13.7406418,
+    "lon": 100.5073359
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "345",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนมังกร",
+    "addr:subdistrict": "จักรวรรดิ",
+    "building": "yes",
+    "building:levels": "7",
+    "contact:facebook": "https://www.facebook.com/TTKGoldTrader/",
+    "historic": "building",
+    "name": "ห้างทองตั้งโต๊ะกัง",
+    "name:en": "Tang To Kang Gold Shop",
+    "name:th": "ห้างทองตั้งโต๊ะกัง",
+    "name:th-Latn": "Hang Thong Tang To Kang",
+    "name:zh": "陈焯刚",
+    "name:zh-Hans": "陈焯刚",
+    "name:zh-Hant": "陳焯剛",
+    "phone": "+66 22242422",
+    "shop": "jewelry",
+    "wikidata": "Q59603514",
+    "wikipedia": "th:ห้างทองตั้งโต๊ะกัง"
+  }
+},
+{
+  "type": "way",
+  "id": 305102099,
+  "center": {
+    "lat": 13.7389113,
+    "lon": 100.5118336
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "572",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "Yaowarat Rd.",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "building": "yes",
+    "name": "บจก.นิวเอ็มไพร์ โฮเต็ล",
+    "name:en": "The New Empire Hotel",
+    "name:th": "บจก.นิวเอ็มไพร์ โฮเต็ล",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 305102101,
+  "center": {
+    "lat": 13.7414197,
+    "lon": 100.5052705
+  },
+  "tags": {
+    "alt_name:en": "Wat Ga Buang Kim",
+    "amenity": "place_of_worship",
+    "name": "โรงเจบุญสมาคม",
+    "name:en": "Bun Samakhom Vegetarian Cafeteria",
+    "religion": "chinese_folk"
+  }
+},
+{
+  "type": "way",
+  "id": 305102104,
+  "center": {
+    "lat": 13.7454762,
+    "lon": 100.5125563
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "thai_mahanikaya",
+    "name": "วัดพลับพลาชัย",
+    "name:en": "Wat Phlapphla Chai",
+    "name:th": "วัดพลับพลาชัย",
+    "religion": "buddhist",
+    "wikidata": "Q99198041",
+    "wikimedia_commons": "Category:Wat Phlapphla Chai, Bangkok",
+    "wikipedia": "th:วัดพลับพลาชัย (กรุงเทพมหานคร)"
+  }
+},
+{
+  "type": "way",
+  "id": 305102108,
+  "center": {
+    "lat": 13.7429203,
+    "lon": 100.5070907
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "air_conditioning": "yes",
+    "building": "yes",
+    "check_date": "2024-02-29",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Grand China Hotel",
+    "name:en": "Grand China Hotel",
+    "name:th": "โรงแรมแกรนด์ไชน่า",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "tourism": "hotel",
+    "website": "https://www.grandchina.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 305102120,
+  "center": {
+    "lat": 13.7430923,
+    "lon": 100.5098979
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ป้อมปราบ",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "way",
+  "id": 305102128,
+  "center": {
+    "lat": 13.7380638,
+    "lon": 100.5121837
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "ศาลเจ้าแม่กวนอิม",
+    "name:en": "Kuan Yim Shrine",
+    "name:th": "ศาลเจ้าแม่กวนอิม",
+    "religion": "buddhist"
+  }
+},
+{
+  "type": "way",
+  "id": 320082376,
+  "center": {
+    "lat": 13.7383315,
+    "lon": 100.5082082
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "มัสยิดหลวงโกชาอิศหาก",
+    "name:en": "Luang Kocha Itsahak Mosque",
+    "religion": "muslim",
+    "wikimedia_commons": "Category:Luang Kocha Itsahak Mosque"
+  }
+},
+{
+  "type": "way",
+  "id": 320082377,
+  "center": {
+    "lat": 13.7360171,
+    "lon": 100.5122043
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "ศาลเจ้าเซียงกง",
+    "name:en": "Siang Kong Shrine",
+    "name:th": "ศาลเจ้าเซียงกง",
+    "religion": "taoist"
+  }
+},
+{
+  "type": "way",
+  "id": 327812630,
+  "center": {
+    "lat": 13.7406164,
+    "lon": 100.5099826
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "building": "yes",
+    "name": "Hotel Royal",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 333223521,
+  "center": {
+    "lat": 13.7470084,
+    "lon": 100.5139020
+  },
+  "tags": {
+    "alt_name": "วัดเทพศิรินทร์",
+    "amenity": "place_of_worship",
+    "denomination": "thai_thammayut",
+    "name": "วัดเทพศิรินทราวาสราชวรวิหาร",
+    "name:en": "Wat Thep Sirinthrawat Ratchaworawihan",
+    "name:th": "วัดเทพศิรินทราวาสราชวรวิหาร",
+    "religion": "buddhist",
+    "website": "http://www.watdebsirin.com/",
+    "wheelchair": "yes",
+    "wikidata": "Q13020911",
+    "wikimedia_commons": "Category:Wat Thepsirinthrawat",
+    "wikipedia": "th:วัดเทพศิรินทราวาสราชวรวิหาร"
+  }
+},
+{
+  "type": "way",
+  "id": 333223561,
+  "center": {
+    "lat": 13.7416640,
+    "lon": 100.5128972
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:housenumber": "422",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนมิตรพันธ์",
+    "addr:subdistrict": "ป้อมปราบ",
+    "building": "yes",
+    "email": "rsvn@w22hotel.com",
+    "internet_access": "wlan",
+    "name": "W22 by Burasari",
+    "phone": "+6620696999",
+    "tourism": "hotel",
+    "website": "https://www.w22hotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 342599700,
+  "center": {
+    "lat": 13.7349986,
+    "lon": 100.5134791
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "alt_name:vi": "Chùa Việt Nam ở Bangkok",
+    "amenity": "place_of_worship",
+    "denomination": "mahayana",
+    "name": "วัดอุภัยราชบำรุง",
+    "name:en": "Wat Uphai Rat Bamrung",
+    "name:th": "วัดอุภัยราชบำรุง",
+    "name:vi": "Chùa Khánh Vân",
+    "name:vi-Hani": "慶雲寺",
+    "name:zh": "慶雲寺",
+    "religion": "buddhist",
+    "wikidata": "Q11074230"
+  }
+},
+{
+  "type": "way",
+  "id": 376674390,
+  "center": {
+    "lat": 13.7324001,
+    "lon": 100.5079736
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "thai_mahanikaya",
+    "name": "วัดทองนพคุณ",
+    "name:en": "Wat Thong Nopphakhun",
+    "name:th": "วัดทองนพคุณ",
+    "religion": "buddhist",
+    "wikidata": "Q13020696",
+    "wikimedia_commons": "Category:Wat Thong Nopphakhun, Khlong San District, Bangkok",
+    "wikipedia": "th:วัดทองนพคุณ (กรุงเทพมหานคร)"
+  }
+},
+{
+  "type": "way",
+  "id": 376674391,
+  "center": {
+    "lat": 13.7334636,
+    "lon": 100.5052446
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "thai_mahanikaya",
+    "name": "วัดทองธรรมชาติวรวิหาร",
+    "name:en": "Wat Thong Thammachat Worawihan",
+    "name:th": "วัดทองธรรมชาติวรวิหาร",
+    "religion": "buddhist",
+    "wikidata": "Q56876219",
+    "wikimedia_commons": "Category:Wat Thong Thammachat, Bangkok",
+    "wikipedia": "th:วัดทองธรรมชาติวรวิหาร"
+  }
+},
+{
+  "type": "way",
+  "id": 462532630,
+  "center": {
+    "lat": 13.7386945,
+    "lon": 100.5122461
+  },
+  "tags": {
+    "highway": "primary",
+    "lanes": "5",
+    "maxspeed": "40",
+    "name": "ถนนเยาวราช",
+    "name:en": "Yaowarat Road",
+    "name:etymology:wikidata": "Q6636215",
+    "name:ja": "ヨーワラート通り",
+    "name:th": "ถนนเยาวราช",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tourism": "attraction",
+    "wikidata": "Q1518029",
+    "wikipedia": "th:ถนนเยาวราช"
+  }
+},
+{
+  "type": "way",
+  "id": 494638695,
+  "center": {
+    "lat": 13.7374315,
+    "lon": 100.5151618
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "23/34-35",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนมิตรภาพไทย-จีน",
+    "addr:subdistrict": "ตลาดน้อย",
+    "alt_name": "The Quarter Hualamphong By Hug",
+    "building": "yes",
+    "building:levels": "14",
+    "contact:facebook": "TheQuarterHualamphong",
+    "email": "info@quarterhualamphong.com",
+    "name": "The Quarter Hualamphong",
+    "name:en": "The Quarter Hualamphong",
+    "phone": "+ 66 (0) 2092 7999",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "http://www.quarterhualamphong.com"
+  }
+},
+{
+  "type": "way",
+  "id": 512181026,
+  "center": {
+    "lat": 13.7343811,
+    "lon": 100.5119514
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "768",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยวาณิช 2",
+    "addr:subdistrict": "ตลาดน้อย",
+    "building": "hotel",
+    "building:levels": "9",
+    "email": "info@riverviewbkk.com",
+    "fax": "+66 2237 5428",
+    "name": "River View Residence",
+    "phone": "+66 2234 5429",
+    "tourism": "hotel",
+    "website": "https://www.riverviewbkk.com"
+  }
+},
+{
+  "type": "way",
+  "id": 539977650,
+  "center": {
+    "lat": 13.7340638,
+    "lon": 100.5076183
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 539977651,
+  "center": {
+    "lat": 13.7344632,
+    "lon": 100.5077445
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 539977652,
+  "center": {
+    "lat": 13.7346088,
+    "lon": 100.5078931
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 539977653,
+  "center": {
+    "lat": 13.7343478,
+    "lon": 100.5081627
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 539977654,
+  "center": {
+    "lat": 13.7342022,
+    "lon": 100.5080142
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 539977664,
+  "center": {
+    "lat": 13.7338036,
+    "lon": 100.5074250
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 539977676,
+  "center": {
+    "lat": 13.7341217,
+    "lon": 100.5080476
+  },
+  "tags": {
+    "addr:housenumber": "248",
+    "addr:postcode": "10600",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "Chiang Mai Road;ถนนเชียงใหม่",
+    "landuse": "retail",
+    "name": "ล้ง 1919",
+    "name:en": "Lhong 1919",
+    "name:th": "ล้ง 1919",
+    "opening_hours": "Mo-Su 11:00-22:00",
+    "phone": "081 994 4597",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 658229378,
+  "center": {
+    "lat": 13.7426009,
+    "lon": 100.5079822
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "204,206,208",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "Charoen Krung Road 14 Khwaeng Samphanthawong, Khet Samphanthawong",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "brand": "iCheck Inn",
+    "building": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "iCheck Inn Regency Chinatown",
+    "operator": "Aspira",
+    "rooms": "34",
+    "smoking": "outside",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 707618990,
+  "center": {
+    "lat": 13.7384646,
+    "lon": 100.5115010
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "air_conditioning": "yes",
+    "building": "yes",
+    "building:levels": "6",
+    "guest_house": "guest_house",
+    "internet_access": "wlan",
+    "name": "Pho Place",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "way",
+  "id": 754824716,
+  "center": {
+    "lat": 13.7400148,
+    "lon": 100.5104489
+  },
+  "tags": {
+    "highway": "primary",
+    "lanes": "5",
+    "maxspeed": "40",
+    "name": "ถนนเยาวราช",
+    "name:en": "Yaowarat Road",
+    "name:etymology:wikidata": "Q6636215",
+    "name:ja": "ヨーワラート通り",
+    "name:th": "ถนนเยาวราช",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tourism": "attraction",
+    "wikidata": "Q1518029",
+    "wikipedia": "th:ถนนเยาวราช"
+  }
+},
+{
+  "type": "way",
+  "id": 832948770,
+  "center": {
+    "lat": 13.7412735,
+    "lon": 100.5083858
+  },
+  "tags": {
+    "alt_name": "Yaowarat Road Bangkok China Town",
+    "highway": "primary",
+    "lanes": "5",
+    "maxspeed": "40",
+    "name": "ถนนเยาวราช",
+    "name:en": "Yaowarat Road",
+    "name:etymology:wikidata": "Q6636215",
+    "name:ja": "ヨーワラート通り",
+    "name:th": "ถนนเยาวราช",
+    "oneway": "yes",
+    "sidewalk:both": "yes",
+    "surface": "asphalt",
+    "tourism": "attraction",
+    "wikidata": "Q1518029",
+    "wikipedia": "th:ถนนเยาวราช"
+  }
+},
+{
+  "type": "way",
+  "id": 872380813,
+  "center": {
+    "lat": 13.7406127,
+    "lon": 100.5094182
+  },
+  "tags": {
+    "alt_name": "Yaowarat Road Bangkok China Town",
+    "highway": "primary",
+    "lanes": "5",
+    "name": "ถนนเยาวราช",
+    "name:en": "Yaowarat Road",
+    "name:ja": "ヨーワラート通り",
+    "name:th": "ถนนเยาวราช",
+    "oneway": "yes",
+    "tourism": "attraction",
+    "wikidata": "Q1518029",
+    "wikipedia": "th:ถนนเยาวราช"
+  }
+},
+{
+  "type": "way",
+  "id": 905030451,
+  "center": {
+    "lat": 13.7411160,
+    "lon": 100.5095842
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "mahayana",
+    "name": "วัดมงคลสมาคม",
+    "name:en": "Wat Mongkhon Samakhom",
+    "name:th": "วัดมงคลสมาคม",
+    "religion": "buddhist",
+    "wikidata": "Q100699289",
+    "wikimedia_commons": "Category:Wat Mongkhon Samakhom"
+  }
+},
+{
+  "type": "way",
+  "id": 1000481578,
+  "center": {
+    "lat": 13.7383406,
+    "lon": 100.5101255
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "thai_thammayut",
+    "loc_name": "วัดเกาะ",
+    "loc_name:en": "Wat Ko",
+    "loc_name:th": "วัดเกาะ",
+    "name": "วัดสัมพันธวงศารามวรวิหาร",
+    "name:en": "Wat Samphanthawongsaram Worawihan",
+    "name:th": "วัดสัมพันธวงศารามวรวิหาร",
+    "religion": "buddhist",
+    "short_name": "วัดสัมพันธวง;วัดสัมพันธวงศาราม",
+    "short_name:en": "Wat Samphanthawong;Wat Samphanthawongsaram",
+    "short_name:th": "วัดสัมพันธวง;วัดสัมพันธวงศาราม",
+    "wikidata": "Q16004413",
+    "wikimedia_commons": "Category:Wat Samphanthawong",
+    "wikipedia": "th:วัดสัมพันธวงศารามวรวิหาร"
+  }
+},
+{
+  "type": "way",
+  "id": 1000481579,
+  "center": {
+    "lat": 13.7423582,
+    "lon": 100.5082146
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "thai_thammayut",
+    "name": "วัดกันมาตุยาราม",
+    "name:en": "Wat Kan Matuyaram",
+    "name:th": "วัดกันมาตุยาราม",
+    "religion": "buddhist",
+    "wikidata": "Q13020635",
+    "wikimedia_commons": "Category:Wat Kanmatuyaram",
+    "wikipedia": "th:วัดกันมาตุยาราม"
+  }
+},
+{
+  "type": "way",
+  "id": 1000481580,
+  "center": {
+    "lat": 13.7424227,
+    "lon": 100.5076802
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "alt_name:en": "Wat Chua Pho Phuoc",
+    "amenity": "place_of_worship",
+    "denomination": "mahayana",
+    "name": "วัดกุศลสมาคร",
+    "name:en": "Wat Kuson Samakhon",
+    "name:th": "วัดกุศลสมาคร",
+    "religion": "buddhist",
+    "wikidata": "Q19404823",
+    "wikipedia": "th:วัดกุศลสมาคร"
+  }
+},
+{
+  "type": "way",
+  "id": 1020490173,
+  "center": {
+    "lat": 13.7390727,
+    "lon": 100.5068291
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "จักรวรรดิ",
+    "alt_name": "ศาลเจ้าเผยอิง",
+    "alt_name:en": "Peiing Shrine",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "ศาลเจ้าเล่าปูนเถ้ากง",
+    "name:en": "San Chao Lao Pun Tao Kong",
+    "name:th": "ศาลเจ้าเล่าปูนเถ้ากง",
+    "name:zh": "大本頭公廟",
+    "religion": "chinese_folk"
+  }
+},
+{
+  "type": "way",
+  "id": 1021238326,
+  "center": {
+    "lat": 13.7388504,
+    "lon": 100.5115956
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1053934694,
+  "center": {
+    "lat": 13.7414447,
+    "lon": 100.5068342
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "จักรวรรดิ",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "mahayana",
+    "name": "วัดโลกานุเคราะห์",
+    "name:en": "Wat Lokanukhro",
+    "name:th": "วัดโลกานุเคราะห์",
+    "religion": "buddhist",
+    "wikidata": "Q100698875"
+  }
+},
+{
+  "type": "way",
+  "id": 1156218683,
+  "center": {
+    "lat": 13.7309298,
+    "lon": 100.5094533
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "fort",
+    "name": "ป้อมป้องปัจจามิตร",
+    "name:en": "Patchamit Fort",
+    "name:th": "ป้อมป้องปัจจามิตร",
+    "wikidata": "Q13017016",
+    "wikipedia": "th:ป้อมป้องปัจจามิตร"
+  }
+},
+{
+  "type": "way",
+  "id": 1157161871,
+  "center": {
+    "lat": 13.7328072,
+    "lon": 100.5122077
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "ศาลเจ้าโรงเกือก",
+    "name:th": "ศาลเจ้าโรงเกือก"
+  }
+},
+{
+  "type": "way",
+  "id": 1157161880,
+  "center": {
+    "lat": 13.7334218,
+    "lon": 100.5118388
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "บ้านริมน้ำตลาดน้อย",
+    "name:en": "Baan Rim Naam Talat Noi"
+  }
+},
+{
+  "type": "way",
+  "id": 1182436127,
+  "center": {
+    "lat": 13.7390975,
+    "lon": 100.5149892
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ป้อมปราบ",
+    "building": "yes",
+    "name": "เดอะมัสแตงบลู",
+    "name:en": "The Mustang Blu",
+    "name:th": "เดอะมัสแตงบลู",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1191586234,
+  "center": {
+    "lat": 13.7375607,
+    "lon": 100.5128978
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "building": "yes",
+    "information": "office",
+    "name": "ศูนย์บริการข้อมูลการท่องเที่ยว",
+    "name:en": "Tourist information Service Center",
+    "name:th": "ศูนย์บริการข้อมูลการท่องเที่ยว",
+    "tourism": "information"
+  }
+},
+{
+  "type": "way",
+  "id": 1196405769,
+  "center": {
+    "lat": 13.7360284,
+    "lon": 100.5041030
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "landuse": "retail",
+    "name": "สำเพ็ง ท่าดินแดง",
+    "name:en": "Samphen Tha-Din Daeng",
+    "name:th": "สำเพ็ง ท่าดินแดง"
+  }
+},
+{
+  "type": "way",
+  "id": 1196866474,
+  "center": {
+    "lat": 13.7337562,
+    "lon": 100.5086317
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "landuse": "religious",
+    "name": "วัดจีจินเกาะ",
+    "name:en": "Wat Chee Chin Khor",
+    "name:th": "วัดจีจินเกาะ",
+    "official_name": "สมาคมเผยแผ่คุณธรรม \"เต็กก่า\" จีจินเกาะ",
+    "official_name:th": "สมาคมเผยแผ่คุณธรรม \"เต็กก่า\" จีจินเกาะ",
+    "religion": "taoist",
+    "wikimedia_commons": "Category:Chee Chin Khor Foundation"
+  }
+},
+{
+  "type": "way",
+  "id": 1196869379,
+  "center": {
+    "lat": 13.7312513,
+    "lon": 100.5075408
+  },
+  "tags": {
+    "addr:housenumber": "53",
+    "addr:place": "คลองสาน",
+    "addr:postcode": "10600",
+    "addr:street": "สมเด็จเจ้าพระยา 17",
+    "air_conditioning": "yes",
+    "amenity": "restaurant",
+    "brewery": "various;leo;yes;singha;chan",
+    "building": "yes",
+    "building:levels": "2",
+    "capacity": "50",
+    "contact:facebook": "https://www.facebook.com/amrathaicuisine",
+    "cuisine": "asian;thai;seafood;chicken;noodle;juice;diner;soup;fries;beer;alcohol",
+    "delivery": "yes",
+    "diet:chicken": "yes",
+    "diet:fish": "yes",
+    "diet:healthy": "yes",
+    "diet:local": "yes",
+    "diet:meat": "yes",
+    "diet:non-halal": "yes",
+    "diet:non-vegetarian": "yes",
+    "diet:vegetarian": "yes",
+    "email": "amrarestaurants@gmail.com",
+    "highchair": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "AMRA Thai Cuisine",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "outdoor_seating": "yes",
+    "phone": "+66640177383",
+    "ref:vatin": "0105568127041",
+    "smoking": "outside",
+    "takeaway": "yes",
+    "toilets": "yes",
+    "website": "https://linktr.ee/amrathaicuisine",
+    "website:menu": "https://drive.google.com/file/d/14uTiBGpOp-I6YA_ysi6tES80_ngMH1P8/view",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 1197033848,
+  "center": {
+    "lat": 13.7308537,
+    "lon": 100.5148131
+  },
+  "tags": {
+    "addr:district": "บางรัก",
+    "addr:postcode": "10500",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "บางรัก",
+    "building": "yes",
+    "building:levels": "2",
+    "contact:facebook": "https://th-th.facebook.com/bcguesthouse.net/",
+    "name": "บีซี เกสเฮ้าส์",
+    "name:en": "BC Guesthouse",
+    "name:th": "บีซี เกสเฮ้าส์",
+    "phone": "+6696 130 8633",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "way",
+  "id": 1223810748,
+  "center": {
+    "lat": 13.7397418,
+    "lon": 100.5133409
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:housenumber": "67",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนพระรามที่ 4",
+    "addr:subdistrict": "ป้อมปราบ",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "4",
+    "name": "กะเพราขุนช้าง",
+    "name:en": "Kaprow Khun Chang",
+    "name:th": "กะเพราขุนช้าง"
+  }
+},
+{
+  "type": "way",
+  "id": 1223810759,
+  "center": {
+    "lat": 13.7399879,
+    "lon": 100.5130296
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:housenumber": "45",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนพระรามที่ 4",
+    "addr:subdistrict": "ป้อมปราบ",
+    "air_conditioning": "yes",
+    "amenity": "cafe",
+    "building": "commercial",
+    "building:levels": "4",
+    "contact:facebook": "https://www.facebook.com/Asiscoffeestand/",
+    "name": "As.Is",
+    "name:en": "As.Is",
+    "outdoor_seating": "no",
+    "phone": "+66 91 756 0956"
+  }
+},
+{
+  "type": "way",
+  "id": 1227028446,
+  "center": {
+    "lat": 13.7394965,
+    "lon": 100.5126508
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "607;609",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "alt_name": "Charoenkrung Bar & Bistro",
+    "amenity": "bar",
+    "building": "commercial",
+    "building:levels": "2",
+    "contact:facebook": "https://www.facebook.com/Charoenkrungbarandbistro/",
+    "name": "เจริญกรุง",
+    "name:en": "Charoenkrung",
+    "name:th": "เจริญกรุง",
+    "phone": "+66 99 448 5646"
+  }
+},
+{
+  "type": "way",
+  "id": 1227028447,
+  "center": {
+    "lat": 13.7394299,
+    "lon": 100.5126775
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "611",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "หลงเหมิน",
+    "name:en": "Lhongmen",
+    "name:th": "หลงเหมิน"
+  }
+},
+{
+  "type": "way",
+  "id": 1232561877,
+  "center": {
+    "lat": 13.7320541,
+    "lon": 100.5150785
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "alt_name": "ชัยพัฒนศิลป์",
+    "alt_name:en": "The Corner House",
+    "building": "yes",
+    "building:levels": "4",
+    "historic": "building",
+    "name": "อาคารชัยพัฒนศิลป์",
+    "name:en": "Chai Phatthanasilp Building",
+    "name:th": "อาคารชัยพัฒนศิลป์",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 1232563400,
+  "center": {
+    "lat": 13.7340364,
+    "lon": 100.5156511
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "building": "yes",
+    "building:levels": "1",
+    "historic": "wayside_shrine"
+  }
+},
+{
+  "type": "way",
+  "id": 1234946495,
+  "center": {
+    "lat": 13.7316324,
+    "lon": 100.5148261
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "9/2",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยเจริญกรุง 24",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "house",
+    "name": "เตยเอย",
+    "name:en": "They Aoey",
+    "name:th": "เตยเอย"
+  }
+},
+{
+  "type": "way",
+  "id": 1234957877,
+  "center": {
+    "lat": 13.7319444,
+    "lon": 100.5145342
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "5",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนโยธา",
+    "addr:subdistrict": "ตลาดน้อย",
+    "building": "yes",
+    "building:levels": "4",
+    "contact:facebook": "https://www.facebook.com/BunnyBurrowHostel/",
+    "name": "Bunny Burrow",
+    "phone": "+6663 191 4545",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 1234957878,
+  "center": {
+    "lat": 13.7319551,
+    "lon": 100.5145934
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "1;3",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนโยธา",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "bar": "yes",
+    "building": "yes",
+    "building:levels": "4",
+    "name": "The House",
+    "name:en": "The House",
+    "name:th": "เดอะเฮ้าส์",
+    "opening_hours": "Mo-Su 07:00-24:00"
+  }
+},
+{
+  "type": "way",
+  "id": 1234958767,
+  "center": {
+    "lat": 13.7318476,
+    "lon": 100.5143737
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "103",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยโรงน้ำแข็ง 1",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "yes",
+    "building:levels": "4",
+    "name": "ตั้งเกเตียง",
+    "name:en": "Tang Ke Tiang",
+    "name:th": "ตั้งเกเตียง"
+  }
+},
+{
+  "type": "way",
+  "id": 1234958779,
+  "center": {
+    "lat": 13.7316003,
+    "lon": 100.5142934
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "69",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยโยธา 1",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "yes",
+    "building:levels": "4",
+    "name": "ซี่โครงปราณ"
+  }
+},
+{
+  "type": "way",
+  "id": 1235084966,
+  "center": {
+    "lat": 13.7320330,
+    "lon": 100.5135806
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "landuse": "retail",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1235152440,
+  "center": {
+    "lat": 13.7320779,
+    "lon": 100.5137663
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "84",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนโยธา",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "5",
+    "name": "Primo2",
+    "name:en": "Primo2"
+  }
+},
+{
+  "type": "way",
+  "id": 1235152441,
+  "center": {
+    "lat": 13.7320940,
+    "lon": 100.5138245
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "80;82",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนโยธา",
+    "addr:subdistrict": "ตลาดน้อย",
+    "building": "commercial",
+    "building:levels": "5",
+    "name": "ที่นี่ตลาดน้อย",
+    "name:en": "Tiny Talad Noi",
+    "name:th": "ที่นี่ตลาดน้อย",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1235152443,
+  "center": {
+    "lat": 13.7321101,
+    "lon": 100.5138827
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "78",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนโยธา",
+    "addr:subdistrict": "ตลาดน้อย",
+    "building": "commercial",
+    "building:levels": "5",
+    "name": "Four Sisters Homestay",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 1235152444,
+  "center": {
+    "lat": 13.7321209,
+    "lon": 100.5139216
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "76",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนโยธา",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "5",
+    "name": "เจ๊ภา",
+    "name:en": "Jae Pha",
+    "name:th": "เจ๊ภา"
+  }
+},
+{
+  "type": "way",
+  "id": 1235161349,
+  "center": {
+    "lat": 13.7321973,
+    "lon": 100.5146548
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "brand": "คาเฟ่ อเมซอน",
+    "brand:en": "Café Amazon",
+    "brand:th": "คาเฟ่ อเมซอน",
+    "brand:wikidata": "Q43247503",
+    "building": "yes",
+    "building:levels": "3",
+    "cuisine": "coffee_shop",
+    "internet_access": "wlan",
+    "name": "คาเฟ่ อเมซอน",
+    "name:en": "Café Amazon",
+    "name:th": "คาเฟ่ อเมซอน",
+    "opening_hours": "Mo-Sa 06:20-19:00; Su 08:00-17:00",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1235200181,
+  "center": {
+    "lat": 13.7333405,
+    "lon": 100.5136572
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "127",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยเจริญกรุง 22",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 1235213212,
+  "center": {
+    "lat": 13.7330466,
+    "lon": 100.5132191
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "945;947",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยวาณิช 2",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "yes",
+    "building:levels": "2",
+    "cuisine": "noodle;thai",
+    "name": "เป็ดตุ๋น เจ้าท่า",
+    "name:en": "Ped Tunn Jao Tha",
+    "outdoor_seating": "yes",
+    "takeaway": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 1235213941,
+  "center": {
+    "lat": 13.7322701,
+    "lon": 100.5135224
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "999",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยวาณิช 2",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "4",
+    "name": "เกาเหลาเลือดหมู",
+    "name:th": "เกาเหลาเลือดหมู"
+  }
+},
+{
+  "type": "way",
+  "id": 1235213942,
+  "center": {
+    "lat": 13.7323170,
+    "lon": 100.5135064
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "995;997",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยวาณิช 2",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "4",
+    "name": "ช.โภชนา",
+    "name:en": "Chor Kitchen",
+    "name:th": "ช.โภชนา",
+    "start_date": "1955"
+  }
+},
+{
+  "type": "way",
+  "id": 1235213947,
+  "center": {
+    "lat": 13.7324577,
+    "lon": 100.5134584
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "987",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยวาณิช 2",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "4",
+    "name": "ข้าวหน้าไก่สูตรโบราณ",
+    "name:th": "ข้าวหน้าไก่สูตรโบราณ"
+  }
+},
+{
+  "type": "way",
+  "id": 1241296574,
+  "center": {
+    "lat": 13.7389461,
+    "lon": 100.5125442
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "724;726",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "5",
+    "cuisine": "noodle",
+    "name": "โอเดี้ยน",
+    "name:en": "Odean",
+    "name:th": "โอเดี้ยน"
+  }
+},
+{
+  "type": "way",
+  "id": 1241297495,
+  "center": {
+    "lat": 13.7390222,
+    "lon": 100.5132090
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "26",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนกลันตัน",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "commercial",
+    "building:levels": "3",
+    "name": "Friend's Coffee & Lounge",
+    "name:en": "Friend's Coffee & Lounge"
+  }
+},
+{
+  "type": "way",
+  "id": 1241297496,
+  "center": {
+    "lat": 13.7390602,
+    "lon": 100.5132032
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "24",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนกลันตัน",
+    "addr:subdistrict": "ตลาดน้อย",
+    "building": "commercial",
+    "building:levels": "3",
+    "name": "The Orientale",
+    "name:en": "The Orientale",
+    "name:th": "ดิ โอเรียนเทล",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 1242435092,
+  "center": {
+    "lat": 13.7420275,
+    "lon": 100.5076415
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "mahayana",
+    "name": "วัดบำเพ็ญจีนพรต",
+    "name:en": "Wat Bamphen Chin Phro",
+    "name:th": "วัดบำเพ็ญจีนพรต",
+    "name:zh-Hant": "永福寺",
+    "religion": "buddhist",
+    "wikidata": "Q13020715",
+    "wikimedia_commons": "Category:Wat Bamphen Chin Phrot",
+    "wikipedia": "th:วัดบำเพ็ญจีนพรต"
+  }
+},
+{
+  "type": "way",
+  "id": 1279255449,
+  "center": {
+    "lat": 13.7384841,
+    "lon": 100.5110532
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "161",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยแยกปทุมคงคา",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "amenity": "cafe",
+    "building": "commercial",
+    "building:levels": "6",
+    "name": "เฮี๊ยะแซ",
+    "name:th": "เฮี๊ยะแซ"
+  }
+},
+{
+  "type": "way",
+  "id": 1279262807,
+  "center": {
+    "lat": 13.7342284,
+    "lon": 100.5140053
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "894",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "5",
+    "cuisine": "chinese",
+    "name": "ภัตตาคารกว้านสิ่วกี่",
+    "name:en": "Khwan Sew Kee Restaurant",
+    "name:th": "ภัตตาคารกว้านสิ่วกี่"
+  }
+},
+{
+  "type": "way",
+  "id": 1283219443,
+  "center": {
+    "lat": 13.7329015,
+    "lon": 100.5150904
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "10;12;14",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยเจริญกรุง 35",
+    "addr:subdistrict": "ตลาดน้อย",
+    "air_conditioning": "yes",
+    "amenity": "restaurant",
+    "bar": "yes",
+    "building": "commercial",
+    "building:levels": "3",
+    "email": "curryshopcharmgang@gmail.com",
+    "name": "ชามแกง",
+    "name:en": "Charmgang",
+    "name:th": "ชามแกง",
+    "phone": "+66 98 882 3251",
+    "website": "https://linktr.ee/charmgangbkk",
+    "website:menu": "https://ugc.production.linktr.ee/703a214a-d0e7-49fc-ad56-889e6ce470bc_Food-V.22ap.pdf"
+  }
+},
+{
+  "type": "way",
+  "id": 1284584402,
+  "center": {
+    "lat": 13.7325766,
+    "lon": 100.5142967
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "988/12",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "building": "yes",
+    "building:levels": "6",
+    "name": "ตั๊กหลักเกี้ย",
+    "name:en": "Talakkia Boutique Hotel",
+    "name:th": "ตั๊กหลักเกี้ย",
+    "phone": "+66 2-639-1144",
+    "tourism": "hotel",
+    "website": "https://www.booking.com/Share-KAbnXnN"
+  }
+},
+{
+  "type": "way",
+  "id": 1284584410,
+  "center": {
+    "lat": 13.7328466,
+    "lon": 100.5144483
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "commercial",
+    "name": "Syrup and more"
+  }
+},
+{
+  "type": "way",
+  "id": 1284584414,
+  "center": {
+    "lat": 13.7329887,
+    "lon": 100.5144175
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "968",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "commercial",
+    "building:levels": "2",
+    "name": "เบญจพล",
+    "name:en": "Banja Phol",
+    "name:th": "เบญจพล"
+  }
+},
+{
+  "type": "way",
+  "id": 1284584417,
+  "center": {
+    "lat": 13.7330150,
+    "lon": 100.5144102
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "966/1",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "2",
+    "cuisine": "noodle",
+    "name": "ก๋วยเตี๋ยวรู",
+    "name:th": "ก๋วยเตี๋ยวรู",
+    "phone": "+66 22331697"
+  }
+},
+{
+  "type": "way",
+  "id": 1284584423,
+  "center": {
+    "lat": 13.7332329,
+    "lon": 100.5143588
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "952",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยเจริญกรุง 22",
+    "addr:subdistrict": "ตลาดน้อย",
+    "building": "commercial",
+    "building:levels": "6",
+    "name": "Loftel 22",
+    "phone": "+66021179322",
+    "tourism": "hostel",
+    "website": "http://www.loftel22bangkok.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1284589936,
+  "center": {
+    "lat": 13.7333638,
+    "lon": 100.5143354
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "942;944",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "2",
+    "cuisine": "noodle",
+    "name": "ก๋วยเตี๋ยวเรือกลางกรุง",
+    "name:th": "ก๋วยเตี๋ยวเรือกลางกรุง"
+  }
+},
+{
+  "type": "way",
+  "id": 1284589938,
+  "center": {
+    "lat": 13.7334198,
+    "lon": 100.5143154
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "946",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "commercial",
+    "contact:facebook": "https://www.facebook.com/fenghuang.cafe",
+    "email": "info.fenghuang@gmail.com",
+    "name": "เฟิ่งหวง",
+    "name:en": "Feng Huang",
+    "name:th": "เฟิ่งหวง",
+    "phone": "+66 89 668 6556"
+  }
+},
+{
+  "type": "way",
+  "id": 1284636754,
+  "center": {
+    "lat": 13.7346312,
+    "lon": 100.5130894
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "building": "commercial",
+    "building:levels": "3",
+    "contact:facebook": "https://www.facebook.com/caiyong2493",
+    "email": "Caiyong2493@gmail.com",
+    "name": "ไฉ่ย้ง",
+    "name:en": "Caiyong",
+    "name:th": "ไฉ่ย้ง",
+    "phone": "+66 95 365 0266",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1284652223,
+  "center": {
+    "lat": 13.7348791,
+    "lon": 100.5127696
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "taoist"
+  }
+},
+{
+  "type": "way",
+  "id": 1302706424,
+  "center": {
+    "lat": 13.7339233,
+    "lon": 100.5141282
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "920",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "air_conditioning": "yes",
+    "amenity": "cafe",
+    "branch": "ตลาดน้อย",
+    "building": "commercial",
+    "building:levels": "3",
+    "contact:facebook": "https://www.facebook.com/enviescafe/",
+    "email": "enviescafe@gmail.com",
+    "name": "Envies café",
+    "name:en": "Envies café",
+    "phone": "+66 81 655 6566",
+    "website": "https://www.instagram.com/envies_cafe/"
+  }
+},
+{
+  "type": "way",
+  "id": 1302706427,
+  "center": {
+    "lat": 13.7340609,
+    "lon": 100.5140731
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "920/4",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "2",
+    "capacity": "20",
+    "cuisine": "noodle",
+    "name": "เจ๊ฮวงตลาดน้อย",
+    "name:en": "Jay Houng Talat Noi",
+    "name:th": "เจ๊ฮวงตลาดน้อย",
+    "phone": "+66 2233-3663"
+  }
+},
+{
+  "type": "way",
+  "id": 1305598778,
+  "center": {
+    "lat": 13.7395058,
+    "lon": 100.5138137
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:housenumber": "106",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยนานา",
+    "addr:subdistrict": "ป้อมปราบ",
+    "amenity": "cafe",
+    "building": "commercial"
+  }
+},
+{
+  "type": "way",
+  "id": 1305598786,
+  "center": {
+    "lat": 13.7393822,
+    "lon": 100.5137863
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ป้อมปราบ",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "3",
+    "name": "ราดหน้าเฮงยอดผัก",
+    "name:en": "Lad Na Hengyod Pak Noodle",
+    "name:th": "ราดหน้าเฮงยอดผัก"
+  }
+},
+{
+  "type": "way",
+  "id": 1305599197,
+  "center": {
+    "lat": 13.7397670,
+    "lon": 100.5138889
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:housenumber": "86",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยนานา",
+    "addr:subdistrict": "ป้อมปราบ",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "3",
+    "cuisine": "chinese",
+    "name": "ช่วนช่วน นานา",
+    "name:en": "Hong Jiu",
+    "name:th": "ช่วนช่วน นานา"
+  }
+},
+{
+  "type": "way",
+  "id": 1305599200,
+  "center": {
+    "lat": 13.7398343,
+    "lon": 100.5139091
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:housenumber": "76",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยนานา",
+    "addr:subdistrict": "ป้อมปราบ",
+    "alt_name": "Teens of Thailand",
+    "amenity": "bar",
+    "building": "commercial",
+    "building:levels": "3",
+    "contact:instagram": "teens_of_thailand",
+    "full_name": "Teens of Thailand",
+    "name": "ToT"
+  }
+},
+{
+  "type": "way",
+  "id": 1305599202,
+  "center": {
+    "lat": 13.7398793,
+    "lon": 100.5139226
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:housenumber": "18",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยนานา",
+    "addr:subdistrict": "ป้อมปราบ",
+    "amenity": "bar",
+    "building": "commercial",
+    "building:levels": "3",
+    "name": "Brown Sugar",
+    "name:en": "Brown Sugar"
+  }
+},
+{
+  "type": "way",
+  "id": 1305599204,
+  "center": {
+    "lat": 13.7399242,
+    "lon": 100.5139361
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:housenumber": "14",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยนานา",
+    "addr:subdistrict": "ป้อมปราบ",
+    "amenity": "bar",
+    "building": "commercial",
+    "building:levels": "3",
+    "name": "HE.HA.PA.MAO"
+  }
+},
+{
+  "type": "way",
+  "id": 1305800722,
+  "center": {
+    "lat": 13.7392460,
+    "lon": 100.5117111
+  },
+  "tags": {
+    "highway": "primary",
+    "lanes": "5",
+    "maxspeed": "40",
+    "name": "ถนนเยาวราช",
+    "name:en": "Yaowarat Road",
+    "name:etymology:wikidata": "Q6636215",
+    "name:ja": "ヨーワラート通り",
+    "name:th": "ถนนเยาวราช",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tourism": "attraction",
+    "wikidata": "Q1518029",
+    "wikipedia": "th:ถนนเยาวราช"
+  }
+},
+{
+  "type": "way",
+  "id": 1324645060,
+  "center": {
+    "lat": 13.7374135,
+    "lon": 100.5139850
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "330/6",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนมิตรภาพไทย-จีน",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "commercial",
+    "building:levels": "2",
+    "name": "หลงตู้"
+  }
+},
+{
+  "type": "way",
+  "id": 1353962859,
+  "center": {
+    "lat": 13.7345804,
+    "lon": 100.5155223
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "177/20-22",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยโปลิศสภา",
+    "addr:subdistrict": "ตลาดน้อย",
+    "building": "commercial",
+    "building:levels": "6",
+    "name": "Ago Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1354137883,
+  "center": {
+    "lat": 13.7347820,
+    "lon": 100.5154208
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "ศาลเจ้าไท้ฮัว",
+    "name:en": "Tai Hua Shrine",
+    "name:th": "ศาลเจ้าไท้ฮัว",
+    "religion": "taoist"
+  }
+},
+{
+  "type": "way",
+  "id": 1354138163,
+  "center": {
+    "lat": 13.7348988,
+    "lon": 100.5154319
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "95/14-15",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยโปลิศสภา",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "commercial",
+    "building:levels": "6",
+    "name": "recordoffee.",
+    "opening_hours": "Mo-Su 09:00-19:00"
+  }
+},
+{
+  "type": "way",
+  "id": 1354140744,
+  "center": {
+    "lat": 13.7352598,
+    "lon": 100.5143445
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยเจริญกรุง 29",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "ข้าวแกงศรีไทย",
+    "name:th": "ข้าวแกงศรีไทย"
+  }
+},
+{
+  "type": "way",
+  "id": 1354140755,
+  "center": {
+    "lat": 13.7346040,
+    "lon": 100.5141976
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "831",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "bar",
+    "building": "commercial",
+    "building:levels": "4",
+    "contact:facebook": "https://www.facebook.com/foojohnjazzclub/",
+    "name": "Foo John Jazz club",
+    "name:en": "Foo John Jazz club"
+  }
+},
+{
+  "type": "way",
+  "id": 1354140780,
+  "center": {
+    "lat": 13.7349282,
+    "lon": 100.5141108
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "815",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "commercial",
+    "building:levels": "2",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "La Cabra",
+    "name:en": "La Cabra",
+    "opening_hours": "Tu-Su 09:00-17:00",
+    "outdoor_seating": "yes",
+    "phone": "+66 841554564"
+  }
+},
+{
+  "type": "way",
+  "id": 1354140781,
+  "center": {
+    "lat": 13.7349622,
+    "lon": 100.5141010
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "813",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "air_conditioning": "yes",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "2",
+    "contact:facebook": "https://www.facebook.com/motherbkk",
+    "delivery": "no",
+    "email": "motheroffood.bkk@gmail.com",
+    "name": "MotherBKK",
+    "name:en": "MotherBKK",
+    "opening_hours": "We-Su 18.00-00.00",
+    "phone": "+66 98 205 6383",
+    "reservation": "required",
+    "website": "https://motherbkk.com"
+  }
+},
+{
+  "type": "way",
+  "id": 1365348252,
+  "center": {
+    "lat": 13.7377916,
+    "lon": 100.5143193
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "89/1",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนมิตรภาพไทย-จีน",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "3",
+    "cuisine": "thai",
+    "name": "ส้มตำหน้าวัดไตรมิตร"
+  }
+},
+{
+  "type": "way",
+  "id": 1365352657,
+  "center": {
+    "lat": 13.7384160,
+    "lon": 100.5145173
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "4-6",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยสุกร",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "commercial",
+    "building:levels": "4",
+    "name": "Amass coffee art toys",
+    "shop": "toys"
+  }
+},
+{
+  "type": "way",
+  "id": 1365466782,
+  "center": {
+    "lat": 13.7386418,
+    "lon": 100.5143625
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "86",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนพระรามที่ 4",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "commercial",
+    "building:levels": "3"
+  }
+},
+{
+  "type": "way",
+  "id": 1365470047,
+  "center": {
+    "lat": 13.7388535,
+    "lon": 100.5140911
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "1",
+    "historic": "wayside_shrine",
+    "religion": "chinese_folk"
+  }
+},
+{
+  "type": "way",
+  "id": 1365470640,
+  "center": {
+    "lat": 13.7378385,
+    "lon": 100.5153189
+  },
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "building": "commercial",
+    "building:levels": "6",
+    "check_date": "2024-06-04",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "name:en": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "opening_hours": "Mo-Su 06:30-20:00",
+    "outdoor_seating": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1372975397,
+  "center": {
+    "lat": 13.7420107,
+    "lon": 100.5100069
+  },
+  "tags": {
+    "amenity": "cafe",
+    "brand": "คาเฟ่ อเมซอน",
+    "brand:en": "Café Amazon",
+    "brand:th": "คาเฟ่ อเมซอน",
+    "brand:wikidata": "Q43247503",
+    "building": "yes",
+    "cuisine": "coffee_shop",
+    "name": "คาเฟ่ อเมซอน",
+    "name:en": "Café Amazon",
+    "name:th": "คาเฟ่ อเมซอน",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1423496246,
+  "center": {
+    "lat": 13.7370570,
+    "lon": 100.5137631
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "290",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยเจริญกรุง 27",
+    "addr:subdistrict": "ตลาดน้อย",
+    "building": "commercial",
+    "building:levels": "4",
+    "name": "2499 Heritage Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1423496261,
+  "center": {
+    "lat": 13.7370990,
+    "lon": 100.5141802
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "292/5-6",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยสุกร 2",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "commercial",
+    "building:levels": "4",
+    "cuisine": "tea",
+    "name": "Chaidim",
+    "website": "https://www.chaidim.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1423496265,
+  "center": {
+    "lat": 13.7365782,
+    "lon": 100.5143640
+  },
+  "tags": {
+    "historic": "wayside_shrine",
+    "religion": "taoist"
+  }
+},
+{
+  "type": "way",
+  "id": 1424740279,
+  "center": {
+    "lat": 13.7370721,
+    "lon": 100.5148662
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "23/13-14",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยสุกร 1",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "commercial",
+    "building:levels": "6",
+    "name": "So-K Cafe"
+  }
+},
+{
+  "type": "way",
+  "id": 1424740282,
+  "center": {
+    "lat": 13.7372043,
+    "lon": 100.5148626
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "23/10",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยสุกร 1",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "6",
+    "name": "ก๋วยเตี๋ยวตรอกโรงหมู",
+    "name:en": "Trok Rong Moo Noodle",
+    "name:th": "ก๋วยเตี๋ยวตรอกโรงหมู",
+    "phone": "+66 82 826 6639"
+  }
+},
+{
+  "type": "way",
+  "id": 1424740285,
+  "center": {
+    "lat": 13.7373498,
+    "lon": 100.5148459
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "23/6",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยสุกร 1",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "6",
+    "cuisine": "noodle",
+    "name": "เจ๊ปู",
+    "name:en": "Jae Pu",
+    "name:th": "เจ๊ปู"
+  }
+},
+{
+  "type": "way",
+  "id": 1424740296,
+  "center": {
+    "lat": 13.7378674,
+    "lon": 100.5152023
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "360",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนมิตรภาพไทย-จีน",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "fast_food",
+    "building": "commercial",
+    "building:levels": "6",
+    "cuisine": "burger",
+    "name": "Burger 236"
+  }
+},
+{
+  "type": "way",
+  "id": 1424740300,
+  "center": {
+    "lat": 13.7378130,
+    "lon": 100.5150436
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "354",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนมิตรภาพไทย-จีน",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "commercial",
+    "building:levels": "6",
+    "cuisine": "bubble_tea",
+    "name": "ชานม",
+    "name:en": "Chanom",
+    "name:th": "ชานม"
+  }
+},
+{
+  "type": "way",
+  "id": 1424947675,
+  "center": {
+    "lat": 13.7375278,
+    "lon": 100.5142424
+  },
+  "tags": {
+    "amenity": "cafe",
+    "brand": "คาเฟ่ อเมซอน",
+    "brand:en": "Café Amazon",
+    "brand:th": "คาเฟ่ อเมซอน",
+    "brand:wikidata": "Q43247503",
+    "building": "commercial",
+    "building:levels": "3",
+    "cuisine": "coffee_shop",
+    "indoor_seating": "yes",
+    "name": "คาเฟ่ อเมซอน",
+    "name:en": "Café Amazon",
+    "name:th": "คาเฟ่ อเมซอน",
+    "outdoor_seating": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1424947676,
+  "center": {
+    "lat": 13.7375138,
+    "lon": 100.5143013
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนมิตรภาพไทย-จีน",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "fast_food",
+    "building": "commercial",
+    "building:levels": "3",
+    "cuisine": "donut",
+    "name": "ขนมโดนัท",
+    "name:th": "ขนมโดนัท"
+  }
+},
+{
+  "type": "way",
+  "id": 1426342252,
+  "center": {
+    "lat": 13.7376322,
+    "lon": 100.5145541
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "336",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนมิตรภาพไทย-จีน",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "5",
+    "cuisine": "noodle",
+    "name": "เป็นอบชานอ้อย",
+    "name:th": "เป็นอบชานอ้อย"
+  }
+},
+{
+  "type": "way",
+  "id": 1426343041,
+  "center": {
+    "lat": 13.7374392,
+    "lon": 100.5146194
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "62",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยสุกร 1",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "5",
+    "name": "เจ๊คิ้มโภชนา",
+    "name:th": "เจ๊คิ้มโภชนา"
+  }
+},
+{
+  "type": "way",
+  "id": 1426347577,
+  "center": {
+    "lat": 13.7371487,
+    "lon": 100.5146366
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "80-82",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยสุกร 1",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "name": "สีมรกต",
+    "name:en": "Si Morakot",
+    "name:th": "สีมรกต"
+  }
+},
+{
+  "type": "way",
+  "id": 1426347578,
+  "center": {
+    "lat": 13.7370841,
+    "lon": 100.5146329
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "84-86",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยสุกร 1",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "name": "ชองกี่ หมูสะเต๊ะ",
+    "name:en": "Chong Kee Mu Satay",
+    "name:th": "ชองกี่ หมูสะเต๊ะ"
+  }
+},
+{
+  "type": "way",
+  "id": 1426347584,
+  "center": {
+    "lat": 13.7368835,
+    "lon": 100.5145037
+  },
+  "tags": {
+    "addr:city": "แขวงรองเมือง",
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "100",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยสุกร 2",
+    "addr:subdistrict": "ตลาดน้อย",
+    "building": "commercial",
+    "building:levels": "4",
+    "email": "sale@theunforgottenbnb.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "The Unforgotten B&B",
+    "phone": "+662-082-2100, +669-7164-2910",
+    "tourism": "hostel",
+    "website": "http://www.theunforgottenbnb.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1426347592,
+  "center": {
+    "lat": 13.7373628,
+    "lon": 100.5143214
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "330/16",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยสุกร 2",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "commercial",
+    "building:levels": "2",
+    "name": "คาเฟ่ โกดัง",
+    "name:th": "คาเฟ่ โกดัง"
+  }
+},
+{
+  "type": "way",
+  "id": 1426347598,
+  "center": {
+    "lat": 13.7373340,
+    "lon": 100.5143331
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "330/15",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยสุกร 2",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "2",
+    "cuisine": "noodle",
+    "name": "ไทยรุ่งเรือง",
+    "name:th": "ไทยรุ่งเรือง"
+  }
+},
+{
+  "type": "way",
+  "id": 1426347599,
+  "center": {
+    "lat": 13.7373021,
+    "lon": 100.5143460
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "330/14",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยสุกร 2",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "2",
+    "name": "โจ๊กเจ๊มวยเกี้ย",
+    "name:th": "โจ๊กเจ๊มวยเกี้ย"
+  }
+},
+{
+  "type": "way",
+  "id": 1430199830,
+  "center": {
+    "lat": 13.7408783,
+    "lon": 100.5123391
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:housenumber": "468",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนมิตรพันธ์",
+    "addr:subdistrict": "ป้อมปราบ",
+    "amenity": "fast_food",
+    "building": "commercial",
+    "cuisine": "juice",
+    "name": "คั้นกี่น้ำเต้าทอง",
+    "name:en": "Kan Kee Nam Tao Thong",
+    "name:th": "คั้นกี่น้ำเต้าทอง",
+    "operator": "บริษัท คั้นกี่น้ำเต้าทอง จำกัด",
+    "website": "https://namtaothong.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1437085193,
+  "center": {
+    "lat": 13.7358593,
+    "lon": 100.5138365
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "763",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "bar",
+    "building": "yes",
+    "building:levels": "3",
+    "name:en": "Very Nice Bar",
+    "opening_hours": "Tu-Su 18:00-23:30"
+  }
+},
+{
+  "type": "way",
+  "id": 1453808648,
+  "center": {
+    "lat": 13.7384162,
+    "lon": 100.5130133
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "647",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนเจริญกรุง",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "cafe",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "leap"
+  }
+},
+{
+  "type": "way",
+  "id": 1466440973,
+  "center": {
+    "lat": 13.7356262,
+    "lon": 100.5119700
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "94",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนทรงวาด",
+    "addr:subdistrict": "ตลาดน้อย",
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "thai;coffee_shop",
+    "diet:non-vegetarian": "yes",
+    "diet:vegetarian": "yes",
+    "name": "กินกะเพราเคล้ากาแฟ",
+    "name:th": "กินกะเพราเคล้ากาแฟ",
+    "opening_hours": "Mo-Sa 08:00-15:00",
+    "phone": "+66 918344807"
+  }
+},
+{
+  "type": "way",
+  "id": 1487597298,
+  "center": {
+    "lat": 13.7359382,
+    "lon": 100.5099739
+  },
+  "tags": {
+    "addr:housenumber": "1620",
+    "addr:postcode": "10100",
+    "addr:street": "ถนนทรงวาด",
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "thai",
+    "name": "น้ำ หนึ่งหกศูนย์แปด",
+    "name:en": "NAAM 1608",
+    "opening_hours": "Tu-Su 11:00-22:00",
+    "phone": "+66 91 936 1632",
+    "website": "https://www.facebook.com/naam1608"
+  }
+},
+{
+  "type": "way",
+  "id": 1491143901,
+  "center": {
+    "lat": 13.7374845,
+    "lon": 100.5110025
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "2/7",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยคลองถมปทุมคงคา",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "amenity": "bar",
+    "building": "commercial",
+    "contact:facebook": "https://www.facebook.com/wedidntlandonthemoonsince1987chiangmai/",
+    "email": "wedidntlandonthemoon@gmail.com",
+    "name": "We Didn't Land on the Moon",
+    "name:en": "We Didn't Land on the Moon",
+    "short_name": "WDLOTM",
+    "short_name:en": "WDLOTM"
+  }
+},
+{
+  "type": "way",
+  "id": 1498869500,
+  "center": {
+    "lat": 13.7423762,
+    "lon": 100.5040190
+  },
+  "tags": {
+    "name:en": "Crocodiles pond",
+    "name:es": "Estanque con cocodrilos",
+    "natural": "water",
+    "tourism": "attraction",
+    "zoo": "reptile"
+  }
+},
+{
+  "type": "way",
+  "id": 1504079728,
+  "center": {
+    "lat": 13.7376791,
+    "lon": 100.5117929
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "66/9",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ซอยปทุมคงคา",
+    "addr:subdistrict": "สัมพันธวงศ์",
+    "brand": "OYO",
+    "brand:wikidata": "Q24906315",
+    "building": "commercial",
+    "building:levels": "3",
+    "name": "OYO 505 Ente Space Hostel",
+    "name:en": "OYO 505 Ente Space Hostel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1510182807,
+  "center": {
+    "lat": 13.7420782,
+    "lon": 100.5095439
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "ศาลเจ้าเล่งบ๊วยเอี๊ยะ",
+    "name:en": "Leng Buai Ia Shrine",
+    "name:zh": "龍尾古廟",
+    "religion": "chinese_folk",
+    "url": "https://youtu.be/s_GAcSOecpI",
+    "url:0": "https://youtu.be/mcd5q8aH4qU?t=235",
+    "wikidata": "Q2357415",
+    "wikimedia_commons": "Category:Leng Buai Ia Shrine",
+    "wikipedia": "th:ศาลเจ้าเล่งบ๊วยเอี๊ยะ"
+  }
+},
+{
+  "type": "way",
+  "id": 1510812671,
+  "center": {
+    "lat": 13.7426844,
+    "lon": 100.5099410
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Talat Kao",
+    "name:en": "Talat Kao",
+    "name:ru": "Талат Као",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 1524815706,
+  "center": {
+    "lat": 13.7418421,
+    "lon": 100.5089538
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "ตลาดอาหารจีน",
+    "name:en": "Chinese food market",
+    "name:ru": "Рынок китайское еды",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 1576017892,
+  "center": {
+    "lat": 13.7388256,
+    "lon": 100.5064237
+  },
+  "tags": {
+    "addr:district": "สัมพันธวงศ์",
+    "addr:housenumber": "829",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:street": "ถนนทรงวาด",
+    "addr:subdistrict": "จักรวรรดิ",
+    "amenity": "restaurant",
+    "building": "yes",
+    "building:levels": "3",
+    "cuisine": "thai;chinese",
+    "name": "อี-กา",
+    "name:en": "E-Ga",
+    "name:th": "อี-กา"
+  }
+},
+{
+  "type": "relation",
+  "id": 15688652,
+  "center": {
+    "lat": 13.7463194,
+    "lon": 100.5068662
+  },
+  "tags": {
+    "addr:district": "ป้อมปราบศัตรูพ่าย",
+    "addr:postcode": "10100",
+    "addr:province": "กรุงเทพมหานคร",
+    "addr:subdistrict": "ป้อมปราบ",
+    "amenity": "marketplace",
+    "building": "yes",
+    "name": "คลองถม เซ็นเตอร์",
+    "name:en": "Klongthom Center",
+    "name:th": "คลองถม เซ็นเตอร์",
+    "shop": "mall",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 17551859,
+  "center": {
+    "lat": 13.7364208,
+    "lon": 100.5109909
+  },
+  "tags": {
+    "addr:housenumber": "1620",
+    "addr:street": "ถนนทรงวาด",
+    "amenity": "place_of_worship",
+    "denomination": "thai_mahanikaya",
+    "name": "วัดปทุมคงคาราชวรวิหาร",
+    "name:en": "Wat Pathum Khongkha Ratchaworawihan",
+    "name:th": "วัดปทุมคงคาราชวรวิหาร",
+    "religion": "buddhist",
+    "short_name": "วัดปทุมคงคา",
+    "short_name:en": "Wat Pathum Khongkha",
+    "short_name:th": "วัดปทุมคงคา",
+    "type": "multipolygon",
+    "wikidata": "Q16004200",
+    "wikimedia_commons": "Category:Wat Pathum Khongkha",
+    "wikipedia": "th:วัดปทุมคงคาราชวรวิหาร"
+  }
+},
+{
+  "type": "relation",
+  "id": 17609885,
+  "center": {
+    "lat": 13.7341763,
+    "lon": 100.5134194
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "area": "yes",
+    "landuse": "retail",
+    "name": "ตลาดน้อย",
+    "name:en": "Talat Noi",
+    "name:ja": "トーラートナーオイ",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 20440796,
+  "center": {
+    "lat": 13.7412034,
+    "lon": 100.5060476
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "ตลาดสำเพ็ง",
+    "name:en": "Sampeng Lane Market",
+    "name:he": "שוק סמטת סמפנג",
+    "name:th": "ตลาดสำเพ็ง",
+    "name:zh": "萨彭巷市场",
+    "tourism": "attraction",
+    "type": "multipolygon",
+    "wikidata": "Q139293171"
+  }
+},
+{
+  "type": "relation",
+  "id": 20443106,
+  "center": {
+    "lat": 13.7402758,
+    "lon": 100.5088608
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "mahayana",
+    "loc_name": "วัดญวนตลาดเก่า",
+    "loc_name:en": "Wat Yuan Talat Kao",
+    "loc_name:th": "วัดญวนตลาดเก่า",
+    "location": "roof",
+    "name": "วัดชัยภูมิการาม",
+    "name:en": "Wat Chaiyaphummikaram",
+    "name:th": "วัดชัยภูมิการาม",
+    "religion": "buddhist",
+    "roof:colour": "black",
+    "roof:shape": "gabled",
+    "type": "multipolygon",
+    "wikidata": "Q100698877",
+    "wikimedia_commons": "Category:Wat Chaiyaphummikaram"
+  }
+},
+{
+  "type": "relation",
+  "id": 20596371,
+  "center": {
+    "lat": 13.7405723,
+    "lon": 100.5080899
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "name": "ตลาดเก่า",
+    "name:en": "Old Market",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

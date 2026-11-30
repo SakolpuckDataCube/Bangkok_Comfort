@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Activity log: changes and commands",
+      "trigger": "PostToolUse",
+      "description": "Append tool name and touched file paths to activity_log.json after file edits and shell commands",
+      "matcher": "^(fs_write|str_replace|execute_bash|smart_relocate|semantic_rename)$",
+      "action": {
+        "type": "command",
+        "command": "python3 \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/scripts/log_activity.py\" hook PostToolUse >/dev/null",
+        "timeout": 10
+      }
+    }
+  ]
+}

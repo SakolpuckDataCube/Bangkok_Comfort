@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Activity log: user prompt",
+      "trigger": "UserPromptSubmit",
+      "description": "Append each user prompt (truncated, secrets masked) to activity_log.json",
+      "action": {
+        "type": "command",
+        "command": "python3 \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/scripts/log_activity.py\" hook UserPromptSubmit >/dev/null",
+        "timeout": 10
+      }
+    }
+  ]
+}
