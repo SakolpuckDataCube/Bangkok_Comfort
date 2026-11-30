@@ -85,7 +85,6 @@ body.print .d{translate:none}
   <p class="small" style="margin-top:18px">พื้นที่ทดลอง: MRT วัดมังกร → เยาวราช → สำเพ็ง → ตลาดน้อย</p>
  </div>
  <div class="panel" style="left:90px;top:790px;width:1000px;padding:20px 34px;font-size:26px"><span class="badge">ข้อมูลจำลอง (mock) 48 จาก 48 segment</span> &nbsp;48 segment · 30 node · 15 POI (เวลาเปิดร้านจำลอง)</div>
- <div class="ph" style="left:90px;top:925px;width:1000px;font-size:24px">[ใส่ชื่อทีม และผู้ติดต่อ]</div>
 </section>
 
 <!-- 1 PROBLEM -->
@@ -107,7 +106,6 @@ body.print .d{translate:none}
   ที่มา: สำนักเทศกิจ กทม. data.bangkok.go.th/dataset/ced0065<br>
   <b>เป็นจำนวนครั้งที่ตรวจจับ ไม่ใช่จำนวนคน</b> · เฉพาะ 50 จุดกล้อง ไม่ใช่ทั้งเมือง · <b>ไม่ได้วัดความร้อนหรือร่มเงา</b> · ไม่ระบุสัญญาอนุญาต
  </div>
- <div class="ph" style="left:90px;top:910px;width:1000px;font-size:24px">[ใส่ตัวเลขจริง + แหล่งที่มา: ความร้อน/ร่มเงาที่ทำให้คนเลิกเดิน]</div>
  <div class="panel tilt" style="left:1140px;top:200px;width:690px;height:290px">
   <h3>1.2 กม. · เส้นเดียวสำหรับทุกเวลา</h3>
   <div><span class="num">17</span> นาที จาก MRT วัดมังกร ไปตลาดน้อย <span class="badge">จำลอง</span></div>
@@ -226,7 +224,7 @@ body.print .d{translate:none}
  <div class="panel tilt" style="left:515px;top:200px;width:440px;height:440px;font-size:27px"><img class="pimg" src="assets/i120.png" alt=""><h3>2 · คนทำงานย่านเก่า</h3><div>เดินกลับรถไฟฟ้าตอนค่ำ ต้องการตรอกที่สว่างและมีร้านเปิด</div></div>
  <div class="panel tilt" style="left:970px;top:200px;width:440px;height:440px;font-size:27px"><img class="pimg" src="assets/i118.png" alt=""><h3>3 · นักท่องเที่ยว</h3><div>รวมผู้ใช้รถเข็น ไม้เท้า รถเข็นเด็ก เด็ก ต้องการแผนที่ไปถึงตอนร้านเปิด</div></div>
  <div class="panel tilt" style="left:1425px;top:200px;width:435px;height:440px;font-size:27px"><img class="pimg" src="assets/i119.png" alt=""><h3>4 · ร้านเล็กในย่าน</h3><div>ได้ถูกเห็นตอนที่เปิด และคนแวะตรงเวลา</div></div>
- <div class="ph" style="left:60px;top:660px;width:1100px;font-size:24px">[ใส่ตัวเลขจริง + แหล่งที่มา: จำนวนคนต่อกลุ่ม] · กลุ่มเป้าหมายนี้ทีมเสนอเอง รอทีมยืนยัน</div>
+ <div style="position:absolute;left:60px;top:660px;width:1100px;font-size:24px;font-weight:700">กลุ่มเป้าหมายนี้ทีมเสนอเอง รอทีมยืนยัน</div>
  <div class="panel teal" style="left:60px;top:740px;width:1100px;height:250px;font-size:25px">
   <h3>ช่องทางหลัก · Sponsored Stop</h3>
   คาเฟ่ ร้านอาหาร แกลเลอรีได้รับการแนะนำตอนร้านเปิดและผู้ใช้เดินผ่าน ผู้ใช้เห็นต้นทุนเสมอ: “แวะร้านนี้เพิ่มเวลาเดิน 5 นาที และคะแนนความสบายใกล้เคียงเดิม”
@@ -246,7 +244,7 @@ body.print .d{translate:none}
  <div class="kicker">7 · ขั้นต่อไป</div>
  <h2 class="t">จาก pilot 4 ย่าน สู่ความร่วมมือที่ขยายได้</h2>
  <div class="panel tilt" style="left:60px;top:220px;width:590px;height:560px;font-size:25px"><span class="pill">ขั้น 1</span><h3 style="margin-top:10px">แปลงข้อมูลจำลองเป็นจริง</h3><ul><li>พิกัดจริงจาก OSM</li><li>สำรอง 48 segment · ถ่ายภาพที่ขาด 12 จุด</li><li>ขอ consent ร้าน</li><li>เวลาเปิดร้านจริง</li><li>ทดสอบกับผู้ใช้ 5 คน</li><li>ทดสอบ Tour Planner กับ AI จริง</li></ul></div>
- <div class="panel tilt" style="left:665px;top:220px;width:590px;height:560px;font-size:25px"><span class="pill">ขั้น 2</span><h3 style="margin-top:10px">พันธมิตร</h3><ul><li>ร้านค้าและสมาคมในย่านเยาวราช–ตลาดน้อย</li><li>ผู้ให้บริการรถไฟฟ้า เพื่อใช้เป็นเส้นทางช่วงสุดท้าย</li></ul><div class="ph" style="position:static;margin-top:20px;font-size:24px">[ใส่ชื่อพันธมิตรที่คุยแล้ว หรือที่จะคุยจริง ถ้าไม่มีให้ลบบรรทัดนี้]</div></div>
+ <div class="panel tilt" style="left:665px;top:220px;width:590px;height:560px;font-size:25px"><span class="pill">ขั้น 2</span><h3 style="margin-top:10px">พันธมิตร</h3><ul><li>ร้านค้าและสมาคมในย่านเยาวราช–ตลาดน้อย</li><li>ผู้ให้บริการรถไฟฟ้า เพื่อใช้เป็นเส้นทางช่วงสุดท้าย</li></ul></div>
  <div class="panel tilt" style="left:1270px;top:220px;width:590px;height:560px;font-size:25px"><span class="pill">ขั้น 3</span><h3 style="margin-top:10px">ขยายไปย่านถัดไป</h3>ร่มเงาคำนวณจาก OSM ได้ทั่วกรุงเทพฯ ส่วนที่ต้องเก็บเพิ่มคือแสงสว่างและกิจกรรมกลางคืน ผ่านภาพและ checkpoint ของคนที่เดินอยู่แล้ว<p class="small" style="margin-top:12px">Event Engine และ SME Location Intelligence ยังไม่ได้ทำ</p></div>
  <div class="panel teal" style="left:60px;top:810px;width:1800px;height:150px;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center">กลางวันพาไปทางร่ม กลางคืนพาไปทางที่มีชีวิต · ไม่ระบุตัวเลขรายได้หรือจำนวนผู้ใช้ เพราะยังไม่มีข้อมูลจริง</div>
  <div class="cnt">7 / 8</div>
@@ -291,7 +289,6 @@ body.print .d{translate:none}
   <div>GitHub: github.com/SakolpuckDataCube/Bangkok_Comfort</div>
   <div class="small" style="margin-top:8px">ข้อมูลทั้งหมดเป็นข้อมูลจำลอง · ตรวจด้วย python3 tools/verify_demo_gates.py</div>
  </div>
- <div class="ph" style="left:560px;top:520px;width:800px;text-align:center;font-size:24px">[ใส่ลิงก์เดโมออนไลน์ / ชื่อทีมและผู้ติดต่อ]</div>
 </section>
 
 </div>
