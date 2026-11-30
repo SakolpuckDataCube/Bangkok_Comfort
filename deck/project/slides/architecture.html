@@ -1,0 +1,19 @@
+<section id="architecture" class="footed" data-transition="fade">
+<p class="eyebrow">3 · สถาปัตยกรรม</p>
+<h2>AI คุมสองปลาย ตรรกะที่ตรวจได้อยู่ตรงกลาง</h2>
+<div style="height:40px"></div>
+<table>
+<tr><th>ขั้น</th><th>ทำอะไร</th><th>เครื่องมือ</th></tr>
+<tr><td class="hi">1 · Input</td><td>คำขอภาษาไทย หรือภาพถนน (jpg/png/webp ไม่เกิน 5 MB)</td><td class="dim">web/index.html → /api/ask, /api/vision/upload</td></tr>
+<tr><td class="hi">2 · AI ขาเข้า</td><td>Claude Haiku 4.5 แปลงคำขอเป็นต้นทาง ปลายทาง เวลา จากรายการ POI จริงเท่านั้น · Claude Sonnet 4.5 อ่านภาพเป็น JSON</td><td class="dim">Amazon Bedrock</td></tr>
+<tr><td class="hi">2b · Tour Planner</td><td>เลือกผู้เดิน (ไม่ต้องพิมพ์) + เวลาเปิดร้าน (ข้อมูลจำลอง) → AI เสนอแผนทีละจุดจากร้านที่เปิด</td><td class="dim">hours.py · tour.py</td></tr>
+<tr><td class="hi">3 · ตรวจ</td><td>schema validation + ประตู confidence · แผนท่องเที่ยวถูกตรวจเวลาเปิด เวลาเดิน และเส้นสบาย แก้ที่ AI พลาด</td><td class="dim">vision.py · tour.py</td></tr>
+<tr><td class="hi">4 · คำนวณ</td><td>มุมดวงอาทิตย์ → ร่มเงา · แสง · กิจกรรม → ต้นทุนเส้น → Dijkstra</td><td class="dim">sunshade.py · scoring.py · router.py</td></tr>
+<tr><td class="hi">5 · AI ขาออก / จัดใหม่</td><td>Haiku 4.5 อธิบายจากตัวเลขที่ router คำนวณแล้ว ตรวจผลก่อนแสดง</td><td class="dim">assistant.py</td></tr>
+<tr><td class="hi">6 · Output</td><td>แผนที่ เส้นทาง แผนเที่ยว คะแนน คำอธิบายไทย ป้ายระบุแหล่ง (AI จริง / โหมดสำรอง)</td><td class="dim">เสียงอ่านและข้อความทีละขั้น</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="big" style="max-width:1660px">ถ้าไม่มี credential ระบบถอยไปใช้ template และ fixture แล้ว<span style="color:var(--clay)">บอกบนจอตามจริง</span> ไม่แกล้งว่าเป็น AI</p>
+<div class="footer"><span>ข้อมูลทุกหน้าจอเป็น mock และมีป้าย “ข้อมูลจำลอง” · ชื่อโมเดลตั้งค่าได้ด้วย COMFORT_TEXT_MODEL / COMFORT_VISION_MODEL</span><span>3 / 8</span></div>
+<aside>ชี้ว่า AI อยู่ปลายสองด้าน ตรงกลางเป็นตรรกะที่ตรวจสอบได้ ชื่อโมเดลมาจาก src/comfort_router/llm.py ค่าเริ่มต้น Claude Sonnet 4.5 (vision) และ Claude Haiku 4.5 (text) ผ่าน Bedrock ตรวจชื่อ model id ให้ตรงกับที่ deploy จริงก่อนขึ้นเวที</aside>
+</section>

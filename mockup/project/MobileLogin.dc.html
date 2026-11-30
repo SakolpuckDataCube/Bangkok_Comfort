@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>มือถือ — เข้าสู่ระบบ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans Thai',Tahoma,sans-serif;color:#16211F;background:#F4F1E9;-webkit-font-smoothing:antialiased}
+a{color:#0E5C5F}a:hover{color:#0A4346}
+button,a,input,select{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0E5C5F;outline-offset:2px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:1800}to{stroke-dashoffset:0}}
+@keyframes ring{0%{r:8px;opacity:.6}100%{r:28px;opacity:0}}
+@keyframes shimmer{from{background-position:-500px 0}to{background-position:500px 0}}
+@keyframes scan{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(170px);opacity:0}}
+@keyframes shrink{from{width:var(--from)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.fade{animation:fade .8s ease both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}.d5{animation-delay:.4s}.d6{animation-delay:.48s}
+.route{stroke-dasharray:1800;animation:draw 1.6s cubic-bezier(.65,0,.25,1) .2s both}
+.ring{animation:ring 2s ease-out infinite}.flow{stroke-dasharray:6 10;animation:dash 1.2s linear infinite}
+.sk{background:linear-gradient(90deg,#ECE7DB 0,#F8F5EE 50%,#ECE7DB 100%);background-size:1000px 100%;animation:shimmer 1.4s linear infinite;border-radius:8px}
+.lift{transition:transform .2s ease,box-shadow .2s ease}.lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(22,33,31,.09)}
+.bar{transition:width .6s cubic-bezier(.2,.7,.2,1)}.shrink{animation:shrink 1.1s cubic-bezier(.6,0,.2,1) .6s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FFFDF8;display:flex;flex-direction:column;overflow:hidden">
+  <div style="height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#55656A" aria-hidden="true">Comfort Router</div>
+  <div style="flex:1;padding:16px 24px 24px;display:flex;flex-direction:column;gap:24px">
+    <div class="rise" style="display:flex;align-items:center;gap:12px"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#16211F"/><circle cx="22" cy="11" r="4.2" fill="#E9A979"/><path d="M7 25 C12 22 13 16 18 17 S24 22 27 19" fill="none" stroke="#F4F1E9" stroke-width="2.4" stroke-linecap="round"/></svg><span style="font-weight:700;font-size:17px">Comfort Router</span></div>
+    <div class="rise d1"><h1 style="margin:0;font-family:'Noto Serif Thai',Georgia,serif;font-size:28px;font-weight:700;line-height:1.4">เข้าสู่ระบบ<br>เมื่อคุณต้องการ</h1>
+      <p style="margin:8px 0 0;font-size:15px;line-height:1.7;color:#3E4D51">ดูเส้นทางได้ทันทีโดยไม่ล็อกอิน บัญชีใช้ตอนส่งภาพและบันทึกเส้นทาง</p></div>
+    <div class="rise d2">
+      <label for="mp" style="display:block;font-size:13px;font-weight:600;color:#55656A;margin-bottom:8px">เบอร์โทรศัพท์มือถือ</label>
+      <div style="display:flex;gap:8px"><span style="display:flex;align-items:center;padding:0 14px;border-radius:14px;border:1.5px solid #E4DDCD;background:#F7F4EC;font-size:17px">+66</span>
+      <input id="mp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="8X XXX XXXX" style="width:100%;box-sizing:border-box;font-size:17px;padding:14px;border-radius:14px;border:1.5px solid #E4DDCD;background:#FFFFFF;min-height:52px"></div>
+    </div>
+    <a href="MobileOtp.dc.html" class="rise d3" style="display:block;text-align:center;font-size:17px;font-weight:700;padding:16px;border-radius:14px;border:none;background:#16211F;color:#FFFDF8;text-decoration:none;width:100%;box-sizing:border-box;cursor:pointer;min-height:54px">ส่งรหัสยืนยัน</a>
+    <div style="flex:1"></div>
+    <a href="Mobile.dc.html" class="rise d4" style="display:block;text-align:center;font-size:15px;font-weight:600;padding:14px;border-radius:14px;border:1.5px solid #E4DDCD;color:#16211F;text-decoration:none">ใช้งานโดยไม่ล็อกอิน</a>
+    <div style="display:flex;gap:8px;align-items:center;justify-content:center;font-size:12px;color:#55656A"><span style="color:#0E5C5F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>ไม่ติดตามตำแหน่ง · ไม่ส่งเบอร์ให้ร้านค้า</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

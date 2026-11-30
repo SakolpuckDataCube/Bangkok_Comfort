@@ -1,0 +1,53 @@
+flowchart LR
+    subgraph laneIn ["ขาเข้า - ภาพและการเตรียม"]
+        pAuth{"ผู้ส่งล็อกอินแล้ว?"}
+        pLogin["พาไปยืนยันเบอร์ก่อน"]
+        pPhoto[/"ภาพถนนที่ส่งมา"/]
+        pCheck{"ไฟล์และขนาดใช้ได้?"}
+        pStop["แจ้งให้ส่งภาพใหม่"]
+        pBind["ผูก edge_id และช่วงเวลาจากระบบ"]
+    end
+    subgraph laneModel ["โมเดล - Bedrock"]
+        mReady{"ต่อโมเดลได้?"}
+        mCall["ส่งภาพและ prompt"]
+        mExtract["ดึง JSON ออกจากคำตอบ"]
+        mFixture["ใช้ fixture ที่ cache ไว้"]
+    end
+    subgraph laneGate ["ด่านตรวจ"]
+        gSchema{"ผ่าน schema 7 ข้อ?"}
+        gConf{"confidence มากกว่า 0.35?"}
+        gSkip["ไม่ทับคะแนน บันทึกเหตุผล"]
+        gApply["ทับคะแนน ติดป้าย vision_derived"]
+    end
+    subgraph laneOut ["ผลต่อเส้นทาง"]
+        oRoute["คิด comfort_cost และหาเส้นทางใหม่"]
+        oChanged{"เส้นทางเปลี่ยน?"}
+        oNew["แสดงเส้นใหม่ และคะแนนก่อนหลัง"]
+        oKeep["คงเส้นเดิม แจ้งว่าตรวจแล้ว"]
+    end
+    pAuth -->|"ยัง"| pLogin
+    pLogin -.-> pAuth
+    pAuth -->|"แล้ว"| pPhoto
+    pPhoto --> pCheck
+    pCheck -->|"ไม่ได้"| pStop
+    pCheck -->|"ได้"| pBind --> mReady
+    mReady -->|"ได้"| mCall --> mExtract --> gSchema
+    mReady -->|"ไม่ได้"| mFixture
+    mExtract -.->|"ดึงไม่ได้"| mFixture
+    mFixture --> gSchema
+    gSchema -->|"ไม่ผ่าน"| mFixture
+    gSchema -->|"ผ่าน"| gConf
+    gConf -->|"ต่ำกว่า"| gSkip
+    gConf -->|"ถึงเกณฑ์"| gApply
+    gApply --> oRoute
+    gSkip -.-> oRoute
+    oRoute --> oChanged
+    oChanged -->|"เปลี่ยน"| oNew
+    oChanged -->|"ไม่เปลี่ยน"| oKeep
+    style laneIn fill:#C2E5FF,stroke:#3DADFF
+    style laneModel fill:#DCCCFF,stroke:#874FFF
+    style laneGate fill:#FFECBD,stroke:#FFC943
+    style laneOut fill:#CDF4D3,stroke:#66D575
+    style pStop fill:#FFCDC2,stroke:#FF7556
+    style mFixture fill:#FFE0C2,stroke:#FF9E42
+    style gSkip fill:#FFE0C2,stroke:#FF9E42

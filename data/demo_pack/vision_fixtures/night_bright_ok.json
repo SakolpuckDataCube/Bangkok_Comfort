@@ -1,0 +1,19 @@
+{
+  "edge_id": "E-YW-02",
+  "photo_id": "PH04",
+  "captured_period": "night",
+  "scores": {
+    "lighting_score_night": 0.96,
+    "activity_score_night": 0.93,
+    "obstruction_score": 0.5,
+    "walkability_score": 0.4
+  },
+  "observations": [
+    "ไฟหน้าร้านและไฟถนนสว่างต่อเนื่อง",
+    "มีแผงอาหารและคนเดินหนาแน่น"
+  ],
+  "confidence": 0.88,
+  "model": "fixture/offline",
+  "analyzed_at": "2026-11-29T20:12:00+07:00",
+  "data_label": "mock"
+}

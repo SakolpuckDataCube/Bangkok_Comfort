@@ -1,0 +1,13 @@
+photo_id,filename,edge_id,condition_tag,license,attribution_text,source_url,captured_at,status,notes
+PH01,,E-SP-01,shade_heavy,,,,,pending,ตรอกมีกันสาดคลุม กลางวัน
+PH02,,E-SP-02,shade_heavy,,,,,pending,ตรอกตลาด กลางวัน
+PH03,,E-YW-01,full_sun,,,,,pending,ถนนใหญ่เปิดโล่ง กลางวัน
+PH04,,E-YW-02,bright_night,,,,,pending,ถนนเยาวราช กลางคืน ไฟสว่าง
+PH05,,E-YW-03,high_activity,,,,,pending,ร้านอาหารริมถนน กลางคืน
+PH06,,E-CK-02,moderate_shade,,,,,pending,ทางเท้าถนนใหญ่ กลางวัน
+PH07,,E-TI-01,obstruction,,,,,pending,ของวางขายกีดขวางทางเดิน
+PH08,,E-TNA-01,dark_night,,,,,pending,ตรอกไฟน้อย กลางคืน
+PH09,,E-TNB-02,bright_night,,,,,pending,ตรอกมีไฟ กลางคืน
+PH10,,E-SW-02,moderate_shade,,,,,pending,ถนนทรงวาด กลางวัน
+PH11,,E-AR-02,shade_heavy,,,,,pending,ตรอกมีหลังคา กลางวัน
+PH12,,E-W2-02,obstruction,,,,,pending,มอเตอร์ไซค์จอดกีดขวาง

@@ -1,0 +1,86 @@
+{
+  "_readme": [
+    "น้ำหนักของ comfort_cost ปรับได้ที่ไฟล์นี้ ไม่ต้องแก้โค้ด",
+    "comfort_cost = length_m * multiplier",
+    "multiplier = 1 + shade*(1-shade_day) + lighting*(1-lighting_night)",
+    "            + activity*activity_night + obstruction*obstruction_score",
+    "            + walkability*(1-walkability_score)",
+    "น้ำหนักติดลบคือโบนัส เช่น activity -0.6 หมายถึงยิ่งมีกิจกรรมยิ่งถูกลง",
+    "ส่วนเบี่ยงจาก 1.0 จะถูกหดตามค่า confidence ของ edge"
+  ],
+  "walk_speed_mps": 1.15,
+  "confidence_floor": 0.4,
+  "profiles": {
+    "fastest": {
+      "label_th": "เร็วที่สุด",
+      "label_en": "Fastest",
+      "active_hours": "any",
+      "weights": {
+        "shade": 0.0,
+        "lighting": 0.0,
+        "activity": 0.0,
+        "obstruction": 0.0,
+        "walkability": 0.0
+      }
+    },
+    "day_comfort": {
+      "label_th": "สบายกลางวัน",
+      "label_en": "Day Comfort",
+      "active_hours": "06:00-17:00",
+      "weights": {
+        "shade": 1.4,
+        "lighting": 0.0,
+        "activity": 0.0,
+        "obstruction": 0.8,
+        "walkability": 0.5
+      }
+    },
+    "step_free_gentle": {
+      "label_th": "ทางเรียบ เดินสบาย",
+      "label_en": "Gentle Flat Path",
+      "active_hours": "any",
+      "warning_th": "ข้อมูลทางลาด ขอบทาง ความกว้างทางเท้า ยังไม่ได้สำรวจ (ข้อมูลจำลอง) ไม่ควรใช้แทนการตรวจทางจริง",
+      "weights": {
+        "shade": 0.0,
+        "lighting": 0.0,
+        "activity": 0.0,
+        "obstruction": 2.5,
+        "walkability": 2.5
+      }
+    },
+    "night_experience": {
+      "label_th": "กลางคืนมีชีวิต",
+      "label_en": "Night Experience",
+      "active_hours": "17:00-24:00",
+      "weights": {
+        "shade": 0.0,
+        "lighting": 1.6,
+        "activity": -0.6,
+        "obstruction": 1.0,
+        "walkability": 0.4
+      }
+    }
+  },
+  "comfort_score_mix": {
+    "step_free_gentle": {
+      "inv_obstruction_score": 0.5,
+      "walkability_score": 0.5
+    },
+    "day_comfort": {
+      "shade_score_day": 0.55,
+      "inv_obstruction_score": 0.25,
+      "walkability_score": 0.2
+    },
+    "night_experience": {
+      "lighting_score_night": 0.45,
+      "activity_score_night": 0.3,
+      "inv_obstruction_score": 0.15,
+      "walkability_score": 0.1
+    },
+    "fastest": {
+      "shade_score_day": 0.55,
+      "inv_obstruction_score": 0.25,
+      "walkability_score": 0.2
+    }
+  }
+}

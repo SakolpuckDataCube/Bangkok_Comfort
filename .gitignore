@@ -27,3 +27,10 @@ venv/
 ios/Pods/
 android/.gradle/
 *.keystore
+
+# Project
+gate_report.json
+*.pem
+*.key
+.aws/
+credentials
