@@ -42,3 +42,9 @@ https://www.openstreetmap.org/copyright
 - สัญญาอนุญาต: not specified (ไม่ได้ระบุ) ไฟล์คัดลอกมาโดยไม่แก้ไข (UTF-8)
 - ข้อควรระวัง: ไม่มีข้อมูลบันได ทางลาด หรือลิฟต์ ค่า OCR (2-5) ไม่มีคำอธิบายในชุดข้อมูล ใช้แสดงตำแหน่งสะพานเท่านั้น ไม่ใช้คำนวณคะแนนเส้นทาง
 - data_label = open_data (ไม่ใช่ mock)
+
+<!-- osm-geometry -->
+## พิกัดและเส้นทางเดินจาก OpenStreetMap
+
+พิกัด node, POI และเส้นของ edge มาจาก OpenStreetMap (2026-11-30T07:05:11Z) © OpenStreetMap contributors สัญญาอนุญาต ODbL 1.0 https://www.openstreetmap.org/copyright
+สร้างด้วย tools/apply_osm_geometry.py · คะแนนของแต่ละช่วงยังเป็นข้อมูลจำลอง

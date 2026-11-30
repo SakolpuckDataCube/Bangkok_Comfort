@@ -272,8 +272,7 @@ class Planner(object):
         base.update({
             "minutes": round(r.duration_min, 1), "length_m": round(r.length_m, 1),
             "nodes": r.nodes, "streets": r.street_sequence(), "scores": scores,
-            "geometry": [[self.pack.nodes[n]["lat"], self.pack.nodes[n]["lon"]]
-                         for n in r.nodes],
+            "geometry": self.pack.path_coords(r.nodes, r.edge_ids),
             "note": " · ".join(bits) + (" (ข้อมูลจำลอง)" if bits else ""),
         })
         return base

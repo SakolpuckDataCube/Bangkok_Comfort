@@ -87,6 +87,24 @@ class DemoPack(object):
         """คัดลอกแบบตื้นพอให้แก้คะแนนได้โดยไม่กระทบต้นฉบับ"""
         return dict((eid, dict(e)) for eid, e in self.edges.items())
 
+    def edge_coords(self, edge_id, from_node=None):
+        """[[lat, lon], ...] ของ edge ตามถนนจริง (ไม่มีไฟล์ geometry ใช้เส้นตรงระหว่าง node)
+        from_node = node ที่เดินออก ถ้าเดินสวนทิศของ edge จะกลับลำดับให้"""
+        e = self.edges[edge_id]
+        pts = e.get("geometry") or [[self.nodes[n]["lat"], self.nodes[n]["lon"]]
+                                    for n in (e["from_node"], e["to_node"])]
+        return list(reversed(pts)) if from_node == e["to_node"] else list(pts)
+
+    def path_coords(self, nodes, edge_ids):
+        """ต่อเส้นของทุก edge ตามลำดับการเดิน nodes[i] -> nodes[i+1] ผ่าน edge_ids[i]"""
+        out = []
+        for n, eid in zip(nodes, edge_ids):
+            pts = self.edge_coords(eid, from_node=n)
+            out.extend(pts[1:] if out else pts)
+        if not out and nodes:
+            out = [[self.nodes[nodes[0]]["lat"], self.nodes[nodes[0]]["lon"]]]
+        return out
+
 
 def load_demo_pack(pack_dir):
     pack_dir = os.path.abspath(pack_dir)
@@ -164,6 +182,16 @@ def load_demo_pack(pack_dir):
     if missing_scores:
         raise ValueError("edge เหล่านี้ไม่มีคะแนนใน edge_scores.csv: %s"
                          % ", ".join(missing_scores[:10]))
+    # เส้นถนนจริงจาก OSM (tools/apply_osm_geometry.py) ไม่มีไฟล์ก็ใช้เส้นตรงระหว่าง node ได้
+    geom_file = os.path.join(pack_dir, "edge_geometry.json")
+    if os.path.exists(geom_file):
+        with open(geom_file, encoding="utf-8") as f:
+            geom = json.load(f).get("edges", {})
+        for eid, e in edges.items():
+            g = geom.get(eid)
+            # ใช้เฉพาะเมื่อปลายทั้งสองตรงกับ edges.csv กันไฟล์ค้างจากกราฟรุ่นเก่า
+            if g and g.get("from") == e["from_node"] and g.get("to") == e["to_node"]:
+                e["geometry"] = g["coords"]
 
     pois = {}
     for r in rows("demo_pois.csv"):

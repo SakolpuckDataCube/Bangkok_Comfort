@@ -38,6 +38,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 from .data import load_demo_pack, access_dict
 from .graph import Graph
+from .weather import WeatherService
 from .router import (route, nearest_transit, route_cost_breakdown, NoStepFreeRoute,
                      rest_summary, segment_info)
 from .scoring import route_scores, route_reason, comfort_score
@@ -111,6 +112,10 @@ class DemoState(object):
         self.call_llm = None
         # ฟังก์ชัน (edge_id, period) -> caller สำหรับอ่านภาพ ปล่อย None = ใช้ fixture
         self.make_vision_caller = None
+        # อากาศตอนนี้จาก Open-Meteo ที่กึ่งกลางพื้นที่นำร่อง (เรียกเน็ตเมื่อมีคนขอ /api/weather เท่านั้น)
+        lats = [n["lat"] for n in self.pack.nodes.values()]
+        lons = [n["lon"] for n in self.pack.nodes.values()]
+        self.weather = WeatherService((min(lats) + max(lats)) / 2, (min(lons) + max(lons)) / 2)
         self.reset()
 
     def reset(self):
@@ -434,7 +439,8 @@ class DemoState(object):
         return {
             "nodes": [
                 {"id": n["node_id"], "name_th": n["name_th"], "name_en": n["name_en"],
-                 "lat": n["lat"], "lon": n["lon"], "transit": n["is_transit_entrance"]}
+                 "lat": n["lat"], "lon": n["lon"], "transit": n["is_transit_entrance"],
+                 "coord_source": n.get("coord_source", "")}
                 for n in pack.nodes.values()
             ],
             "edges": [
@@ -444,7 +450,10 @@ class DemoState(object):
                  "awning_cover": e["awning_cover"],
                  "obstruction_score": e["obstruction_score"],
                  "walkability_score": e["walkability_score"],
-                 "access": access_dict(e)}
+                 "access": access_dict(e),
+                 # [[lat, lon], ...] จาก from ไป to ตามทางเดินจริงใน OSM
+                 "geometry": pack.edge_coords(e["edge_id"]),
+                 "geometry_source": e.get("geometry_source", "")}
                 for e in pack.edges.values()
             ],
             "pois": [
@@ -637,6 +646,8 @@ def make_handler(state):
                         speed=q.get("speed"), easy=q.get("easy")))
                 if path == "/api/status":
                     return self._json(state.status_payload())
+                if path == "/api/weather":
+                    return self._json(state.weather.current())
                 if path == "/api/reference/sidewalk":
                     return self._json(load_sidewalk_ref(state.pack.pack_dir))
                 if path == "/api/reference/footbridges":
