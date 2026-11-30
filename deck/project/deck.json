@@ -1,0 +1,25 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-11-29T02:12:15Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Bangkok Comfort Router — Pitch Deck",
+  "cover": "cover",
+  "order": ["cover", "problem", "solution", "architecture", "ai", "inclusive", "business", "roadmap", "demo", "thanks"],
+  "sections": {
+    "s1": { "description": "เปิดเรื่องและปัญหาของการเดินเที่ยวกรุงเทพฯ", "start": "cover" },
+    "s2": { "description": "ทางแก้ สถาปัตยกรรม และ AI", "start": "solution" },
+    "s3": { "description": "ออกแบบเพื่อทุกคน ธุรกิจ ขั้นต่อไป เดโม และปิด", "start": "inclusive" }
+  },
+  "faces": {
+    "noto-sans-thai": {
+      "family": "Noto Sans Thai",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap"
+    },
+    "noto-serif-thai": {
+      "family": "Noto Serif Thai",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,60 @@
+flowchart LR
+    subgraph laneReq ["ฝั่งร้านค้า - คำขอ"]
+        rStop[/"ร้านที่ขอเป็น Sponsored Stop"/]
+        rVerified{"ร้านยืนยันกิจการแล้ว?"}
+        rProfile["ระบุเส้นทางที่ร้านเหมาะ"]
+    end
+    subgraph laneCalc ["ระบบ - คำนวณต้นทุนจริง"]
+        cBase["คำนวณเส้นทางปกติ"]
+        cVia["คำนวณเส้นทางที่แวะร้าน"]
+        cDiff["หาส่วนต่างเวลาและ Comfort"]
+    end
+    subgraph laneGate ["ด่านนโยบาย - 4 เพดาน"]
+        g1{"เพิ่มเวลาไม่เกิน 6 นาที?"}
+        g2{"Comfort ลดไม่เกิน 8 แต้ม?"}
+        g3{"อยู่ใน 3 ร้านแรกของเส้นทาง?"}
+        g4{"ร้านให้ consent แล้ว?"}
+        xTime["ปฏิเสธ - เพิ่มเวลาเกินเพดาน"]
+        xComfort["ปฏิเสธ - Comfort ลดเกินเพดาน"]
+        xQuota["ผ่านเกณฑ์ แต่เกินโควตา"]
+    end
+    subgraph laneShow ["ฝั่งผู้ใช้ - สิ่งที่เห็น"]
+        sBadge["แสดงป้าย Sponsored"]
+        sNoBadge["แนะนำได้ แต่ปิดป้าย"]
+        sCost["บอกเวลาที่เพิ่มและ Comfort ก่อนหลังเสมอ"]
+        sNone["ไม่แสดงร้านนี้"]
+    end
+    subgraph laneBack ["ฝั่งร้านค้า - ผลย้อนกลับ"]
+        bWhy["ส่งเหตุผลที่ถูกปฏิเสธให้ร้าน"]
+        bFix["ร้านปรับเงื่อนไขหรือรอรอบถัดไป"]
+    end
+    rStop --> rVerified
+    rVerified -->|"ยัง"| sNone
+    rVerified -->|"แล้ว"| rProfile
+    rProfile --> cBase --> cVia --> cDiff --> g1
+    g1 -->|"ไม่ผ่าน"| xTime
+    g1 -->|"ผ่าน"| g2
+    g2 -->|"ไม่ผ่าน"| xComfort
+    g2 -->|"ผ่าน"| g3
+    g3 -->|"ไม่อยู่"| xQuota
+    g3 -->|"อยู่"| g4
+    g4 -->|"ยังไม่ให้"| sNoBadge
+    g4 -->|"ให้แล้ว"| sBadge
+    sBadge --> sCost
+    sNoBadge --> sCost
+    xTime --> sNone
+    xComfort --> sNone
+    xQuota --> sNone
+    xTime --> bWhy
+    xComfort --> bWhy
+    xQuota --> bWhy
+    bWhy --> bFix
+    bFix -.-> rStop
+    style laneReq fill:#C2E5FF,stroke:#3DADFF
+    style laneCalc fill:#FFECBD,stroke:#FFC943
+    style laneGate fill:#FFE0C2,stroke:#FF9E42
+    style laneShow fill:#CDF4D3,stroke:#66D575
+    style laneBack fill:#DCCCFF,stroke:#874FFF
+    style xTime fill:#FFCDC2,stroke:#FF7556
+    style xComfort fill:#FFCDC2,stroke:#FF7556
+    style sNone fill:#D9D9D9,stroke:#B3B3B3

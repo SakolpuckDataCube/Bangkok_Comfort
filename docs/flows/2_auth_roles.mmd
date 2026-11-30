@@ -1,0 +1,68 @@
+flowchart LR
+    subgraph laneGuest ["Guest - ไม่ล็อกอิน"]
+        gOpen(["เปิดแอป"])
+        gRole{"เลือกบทบาท"}
+        gUse["ดูเส้นทางได้ทันที ไม่เก็บข้อมูลส่วนตัว"]
+        gLimit["ส่งภาพ บันทึกเส้นทาง ไม่ได้"]
+    end
+    subgraph laneMember ["สมาชิก - ยืนยันด้วยเบอร์โทร"]
+        mPhone[/"กรอกเบอร์โทร"/]
+        mSend["ส่ง OTP 6 หลัก อายุ 5 นาที"]
+        mCode[/"กรอกรหัส"/]
+        mOk{"รหัสถูกต้อง?"}
+        mTries{"ผิดครบ 3 ครั้ง?"}
+        mLock["ล็อก 15 นาที แจ้งเวลาที่ปลดล็อก"]
+        mNew{"ผู้ใช้ใหม่?"}
+        mConsent["ยินยอม PDPA ข้อบังคับ 1 ข้อ ข้อเลือก 2 ข้อ"]
+        mDone(["เข้าสู่ระบบแล้ว"])
+    end
+    subgraph laneMerchant ["ร้านค้า - ยืนยันกิจการ"]
+        rLogin["ล็อกอินแบบสมาชิกก่อน"]
+        rDocs[/"ข้อมูลร้าน และเอกสารจดทะเบียน"/]
+        rTerms["ยอมรับเงื่อนไข Sponsored 4 เพดาน"]
+        rWait["สถานะ รอตรวจ"]
+        rResult{"ผู้ดูแลอนุมัติ?"}
+        rFix["แจ้งเหตุผล ให้แก้แล้วส่งใหม่"]
+        rOn(["consent = granted เปิดป้ายได้"])
+    end
+    subgraph laneAdmin ["ผู้ดูแลระบบ - สองขั้น"]
+        dLogin[/"อีเมลองค์กร และรหัสผ่าน"/]
+        d2fa{"ผ่านรหัสยืนยันขั้นที่สอง?"}
+        dRole{"มีสิทธิ์ผู้ดูแล?"}
+        dDeny["ปฏิเสธ บันทึก log"]
+        dReview["ตรวจเอกสารร้าน และข้อมูลที่ถูกรายงาน"]
+    end
+    gOpen --> gRole
+    gRole -->|"ไม่ล็อกอิน"| gUse --> gLimit
+    gLimit -.->|"อยากส่งภาพ"| mPhone
+    gRole -->|"สมาชิก"| mPhone
+    gRole -->|"ร้านค้า"| rLogin
+    gRole -->|"ผู้ดูแล"| dLogin
+    mPhone --> mSend --> mCode --> mOk
+    mOk -->|"ไม่"| mTries
+    mTries -->|"ยัง"| mCode
+    mTries -->|"ครบ"| mLock
+    mOk -->|"ใช่"| mNew
+    mNew -->|"ใช่"| mConsent --> mDone
+    mNew -->|"ไม่"| mDone
+    rLogin --> mPhone
+    mDone -.->|"บทบาทร้านค้า"| rDocs
+    rDocs --> rTerms --> rWait --> dReview
+    dLogin --> d2fa
+    d2fa -->|"ไม่"| dDeny
+    d2fa -->|"ใช่"| dRole
+    dRole -->|"ไม่"| dDeny
+    dRole -->|"ใช่"| dReview
+    dReview --> rResult
+    rResult -->|"ไม่"| rFix
+    rFix -.-> rDocs
+    rResult -->|"ใช่"| rOn
+    style laneGuest fill:#D9D9D9,stroke:#B3B3B3
+    style laneMember fill:#C2E5FF,stroke:#3DADFF
+    style laneMerchant fill:#FFE0C2,stroke:#FF9E42
+    style laneAdmin fill:#DCCCFF,stroke:#874FFF
+    style mLock fill:#FFCDC2,stroke:#FF7556
+    style dDeny fill:#FFCDC2,stroke:#FF7556
+    style rFix fill:#FFECBD,stroke:#FFC943
+    style mDone fill:#CDF4D3,stroke:#66D575
+    style rOn fill:#CDF4D3,stroke:#66D575

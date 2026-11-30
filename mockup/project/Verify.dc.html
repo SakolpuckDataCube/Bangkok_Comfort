@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Comfort Router — ยืนยันรหัส</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans Thai',Tahoma,sans-serif;color:#16211F;background:#F4F1E9;-webkit-font-smoothing:antialiased}
+a{color:#0E5C5F}a:hover{color:#0A4346}
+button,a,input,select{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0E5C5F;outline-offset:2px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:1800}to{stroke-dashoffset:0}}
+@keyframes ring{0%{r:8px;opacity:.6}100%{r:28px;opacity:0}}
+@keyframes shimmer{from{background-position:-500px 0}to{background-position:500px 0}}
+@keyframes scan{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(170px);opacity:0}}
+@keyframes shrink{from{width:var(--from)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.fade{animation:fade .8s ease both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}.d5{animation-delay:.4s}.d6{animation-delay:.48s}
+.route{stroke-dasharray:1800;animation:draw 1.6s cubic-bezier(.65,0,.25,1) .2s both}
+.ring{animation:ring 2s ease-out infinite}.flow{stroke-dasharray:6 10;animation:dash 1.2s linear infinite}
+.sk{background:linear-gradient(90deg,#ECE7DB 0,#F8F5EE 50%,#ECE7DB 100%);background-size:1000px 100%;animation:shimmer 1.4s linear infinite;border-radius:8px}
+.lift{transition:transform .2s ease,box-shadow .2s ease}.lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(22,33,31,.09)}
+.bar{transition:width .6s cubic-bezier(.2,.7,.2,1)}.shrink{animation:shrink 1.1s cubic-bezier(.6,0,.2,1) .6s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div style="display:flex;flex-wrap:wrap;min-height:900px;background:#FFFDF8">
+  <section aria-hidden="false" style="flex:1 1 460px;min-width:0;position:relative;background:#16211F;color:#F4F1E9;overflow:hidden;min-height:560px;box-sizing:border-box;padding:48px;display:flex;flex-direction:column;justify-content:space-between">
+    <svg viewBox="0 0 600 600" style="position:absolute;right:-120px;top:-60px;width:620px;height:620px;opacity:.16" aria-hidden="true">
+      <circle cx="420" cy="170" r="70" fill="#E9A979" class="fade"/>
+      <path d="M40 470 C160 400 190 300 300 320 S460 420 560 360" fill="none" stroke="#F4F1E9" stroke-width="14" stroke-linecap="round" class="route"/>
+    </svg>
+    <a href="Start.dc.html" style="position:relative;display:flex;align-items:center;gap:12px;text-decoration:none;color:#F4F1E9"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#16211F"/><circle cx="22" cy="11" r="4.2" fill="#E9A979"/><path d="M7 25 C12 22 13 16 18 17 S24 22 27 19" fill="none" stroke="#F4F1E9" stroke-width="2.4" stroke-linecap="round"/></svg><span style="font-weight:700;font-size:17px">Comfort Router</span></a>
+    <div class="rise" style="position:relative;max-width:460px">
+      <h1 style="margin:0;font-family:'Noto Serif Thai',Georgia,serif;font-size:44px;font-weight:700;line-height:1.3">อีกขั้นเดียว</h1>
+      <p style="margin:16px 0 0;font-size:16px;line-height:1.75;color:#C6D3D1">รหัสยืนยันถูกส่งไปที่เบอร์ของคุณ เราใช้รหัสนี้แทนรหัสผ่าน คุณจึงไม่ต้องจำอะไรเพิ่ม</p>
+    </div>
+    <ul class="rise d2" style="position:relative;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:14px;color:#C6D3D1">
+      <li style="display:flex;gap:12px;align-items:center"><span style="color:#6FBFB6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>ไม่ติดตามตำแหน่งต่อเนื่อง คุณเลือกต้นทางปลายทางเอง</li>
+      <li style="display:flex;gap:12px;align-items:center"><span style="color:#6FBFB6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>เก็บเบอร์โทรไว้ยืนยันตัวตนเท่านั้น ไม่ขาย ไม่ส่งต่อร้านค้า</li>
+      <li style="display:flex;gap:12px;align-items:center"><span style="color:#6FBFB6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>ลบบัญชีและข้อมูลทั้งหมดได้เองทุกเมื่อ</li>
+    </ul>
+  </section>
+  <section aria-label="กรอกรหัสยืนยัน" style="flex:1 1 520px;min-width:0;box-sizing:border-box;padding:48px;display:flex;align-items:center;justify-content:center">
+    <div style="width:100%;max-width:460px;display:flex;flex-direction:column;gap:24px">
+
+      <sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <a href="Login.dc.html" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;text-decoration:none;min-height:44px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>เปลี่ยนเบอร์
+          </a>
+          <div class="rise">
+            <h2 style="margin:0;font-size:28px;font-weight:700;line-height:1.4">กรอกรหัส 6 หลัก</h2>
+            <p style="margin:4px 0 0;font-size:15px;color:#55656A;line-height:1.6">ส่งไปที่ <b style="color:#16211F;font-variant-numeric:tabular-nums">+66 8X XXX XX12</b></p>
+          </div>
+
+          <div class="rise d1">
+            <label for="otp" style="display:block;font-size:13px;font-weight:600;color:#55656A;margin-bottom:8px">รหัสยืนยัน</label>
+            <div style="position:relative">
+              <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px" aria-hidden="true">
+                <sc-for list="{{boxes}}" as="b" hint-placeholder-count="6">
+                  <div style="height:64px;border-radius:14px;border:2px solid {{b.border}};background:{{b.bg}};display:flex;align-items:center;justify-content:center;font-family:'Noto Serif Thai',Georgia,serif;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;transition:border-color .2s,background .2s,transform .2s;transform:{{b.tf}}">{{b.ch}}</div>
+                </sc-for>
+              </div>
+              <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{code}}" onInput="{{onCode}}" disabled="{{locked}}" aria-describedby="otpHelp" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:text">
+            </div>
+            <div id="otpHelp" role="status" style="font-size:14px;margin-top:12px;line-height:1.6;color:{{msgColor}}">{{msg}}</div>
+          </div>
+
+          <button type="button" onClick="{{submit}}" disabled="{{cantSubmit}}" class="rise d2" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:16px;font-weight:700;padding:15px;border-radius:14px;border:none;background:#16211F;color:#FFFDF8;text-decoration:none;cursor:pointer;min-height:52px;box-sizing:border-box;opacity:{{submitOp}};transition:opacity .2s">ยืนยัน</button>
+
+          <div class="rise d3" style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;flex-wrap:wrap">
+            <span style="color:#55656A">ไม่ได้รับรหัส?</span>
+            <button type="button" onClick="{{resend}}" disabled="{{cantResend}}" style="font-size:14px;font-weight:700;background:none;border:none;color:{{resendColor}};cursor:pointer;min-height:44px;padding:0 4px;font-variant-numeric:tabular-nums">{{resendLabel}}</button>
+          </div>
+
+          <div class="rise d4" style="padding:12px 16px;border-radius:12px;background:#F4F1E9;font-size:13px;color:#3E4D51;line-height:1.7">ทดลองใน mockup: ใส่ตัวเลขใดก็ได้ 6 หลัก · <b>000000</b> จำลองรหัสผิด · ผิดครบ 3 ครั้งจะล็อก 15 นาที</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
+          <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+            <circle cx="48" cy="48" r="44" fill="#E3EFED"/>
+            <circle cx="48" cy="48" r="44" fill="none" stroke="#0E5C5F" stroke-width="4" style="stroke-dasharray:277;animation:draw .7s ease-out both"/>
+            <path d="M31 49l11 11 23-25" fill="none" stroke="#0E5C5F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s ease-out .5s forwards"/>
+          </svg>
+          <h2 class="rise d2" style="margin:0;font-size:28px;font-weight:700">ยืนยันเบอร์แล้ว</h2>
+          <p class="rise d3" style="margin:0;font-size:15px;color:#55656A;line-height:1.7;max-width:360px">ขั้นต่อไปคือเลือกว่าจะให้เราใช้ข้อมูลอะไรบ้าง ใช้เวลาไม่ถึงนาที</p>
+          <a href="Consent.dc.html" class="rise d4 lift" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:16px;font-weight:700;padding:15px;border-radius:14px;border:none;background:#16211F;color:#FFFDF8;text-decoration:none;cursor:pointer;min-height:52px;box-sizing:border-box;max-width:360px">ต่อไป</a>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.setState({ left: 60 });
+    this.iv = setInterval(() => {
+      const s = this.state || {};
+      if (s.left > 0) this.setState({ left: s.left - 1 });
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const s = this.state || {};
+    const code = s.code || '';
+    const tries = s.tries || 0;
+    const left = s.left != null ? s.left : 60;
+    const locked = tries >= 3;
+    const err = !!s.err;
+    const boxes = [0, 1, 2, 3, 4, 5].map(i => {
+      const ch = code[i] || '';
+      const active = i === code.length && !locked;
+      return {
+        ch,
+        border: err ? '#A8321E' : (active ? '#16211F' : (ch ? '#5A3E8E' : '#E4DDCD')),
+        bg: err ? '#FDF1EE' : (ch ? '#F6F2FB' : '#FFFFFF'),
+        tf: ch && !err ? 'translateY(-2px)' : 'none',
+      };
+    });
+    let msg = 'รหัสหมดอายุใน 5 นาที';
+    let msgColor = '#55656A';
+    if (locked) { msg = 'ใส่รหัสผิดครบ 3 ครั้ง ระบบล็อกไว้ 15 นาที เพื่อกันการเดารหัส'; msgColor = '#A8321E'; }
+    else if (err) { msg = 'รหัสไม่ถูกต้อง เหลืออีก ' + (3 - tries) + ' ครั้ง'; msgColor = '#A8321E'; }
+    return {
+      code, boxes, msg, msgColor, locked: locked ? 'disabled' : null,
+      notDone: !s.ok, done: !!s.ok,
+      onCode: (e) => this.setState({ code: e.target.value.replace(/[^0-9]/g, '').slice(0, 6), err: false }),
+      cantSubmit: code.length < 6 || locked ? 'disabled' : null,
+      submitOp: code.length < 6 || locked ? 0.4 : 1,
+      submit: () => {
+        if (code === '000000') this.setState({ err: true, tries: tries + 1, code: '' });
+        else this.setState({ ok: true });
+      },
+      cantResend: left > 0 || locked ? 'disabled' : null,
+      resendColor: left > 0 || locked ? '#8A9497' : '#0E5C5F',
+      resendLabel: left > 0 ? 'ส่งใหม่ได้ใน 0:' + String(left).padStart(2, '0') : 'ส่งรหัสใหม่',
+      resend: () => this.setState({ left: 60, code: '', err: false }),
+    };
+  }
+}
+</script>
+</body>
+</html>

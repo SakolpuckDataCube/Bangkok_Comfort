@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>มือถือ — รายงานสภาพถนน</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans Thai',Tahoma,sans-serif;color:#16211F;background:#F4F1E9;-webkit-font-smoothing:antialiased}
+a{color:#0E5C5F}a:hover{color:#0A4346}
+button,a,input,select{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0E5C5F;outline-offset:2px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:1800}to{stroke-dashoffset:0}}
+@keyframes ring{0%{r:8px;opacity:.6}100%{r:28px;opacity:0}}
+@keyframes shimmer{from{background-position:-500px 0}to{background-position:500px 0}}
+@keyframes scan{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(170px);opacity:0}}
+@keyframes shrink{from{width:var(--from)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.fade{animation:fade .8s ease both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}.d5{animation-delay:.4s}.d6{animation-delay:.48s}
+.route{stroke-dasharray:1800;animation:draw 1.6s cubic-bezier(.65,0,.25,1) .2s both}
+.ring{animation:ring 2s ease-out infinite}.flow{stroke-dasharray:6 10;animation:dash 1.2s linear infinite}
+.sk{background:linear-gradient(90deg,#ECE7DB 0,#F8F5EE 50%,#ECE7DB 100%);background-size:1000px 100%;animation:shimmer 1.4s linear infinite;border-radius:8px}
+.lift{transition:transform .2s ease,box-shadow .2s ease}.lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(22,33,31,.09)}
+.bar{transition:width .6s cubic-bezier(.2,.7,.2,1)}.shrink{animation:shrink 1.1s cubic-bezier(.6,0,.2,1) .6s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div style="width:390px;height:844px;box-sizing:border-box;background:#16211F;color:#F4F1E9;display:flex;flex-direction:column;overflow:hidden">
+  <div style="height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#A9BAB7" aria-hidden="true">Comfort Router</div>
+  <div style="flex:1;padding:8px 20px 24px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <a href="Mobile.dc.html" aria-label="กลับ" style="width:44px;height:44px;border-radius:50%;background:#22312F;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4F1E9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <h1 style="margin:0;font-size:18px;font-weight:700">รายงานสภาพถนน</h1>
+    </div>
+    <div style="position:relative;height:200px;border-radius:18px;overflow:hidden;background:#0F1615">
+      <svg viewBox="0 0 350 200" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%" role="img" aria-label="ภาพประกอบตรอกมืด ไม่ใช่ภาพถ่ายจริง">
+        <polygon points="0,0 125,70 125,150 0,200" fill="#1A2322"/><polygon points="350,0 225,70 225,150 350,200" fill="#172020"/>
+        <polygon points="125,150 225,150 350,200 0,200" fill="#232B29"/><rect x="125" y="70" width="100" height="80" fill="#0B100F"/>
+        <rect x="155" y="132" width="40" height="18" fill="#4A3A25"/><polygon points="205,150 212,126 219,150" fill="#A8541E"/>
+      </svg>
+      <sc-if value="{{scan}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:0;right:0;top:0;height:3px;background:#E9A979;box-shadow:0 0 18px 6px rgba(233,169,121,.55);animation:scan 1.6s ease-in-out infinite"></div></sc-if>
+    </div>
+    <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:14px;line-height:1.7;color:#C6D3D1">ส่งภาพช่วงถนนที่มืด มีของกีดขวาง หรือกันสาดถูกรื้อ ระบบจะปรับเส้นทางให้คนที่เดินหลังจากคุณ</div>
+        <button type="button" onClick="{{go}}" style="min-height:52px;font-size:16px;font-weight:700;border:none;border-radius:14px;background:#E9A979;color:#16211F;cursor:pointer">วิเคราะห์ภาพนี้</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{scan}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="display:flex;flex-direction:column;gap:8px"><div style="font-size:14px;color:#C6D3D1">กำลังวิเคราะห์ภาพ</div>
+        <div style="height:12px;width:70%;border-radius:6px;background:#22312F"></div><div style="height:12px;width:90%;border-radius:6px;background:#22312F"></div><div style="height:12px;width:50%;border-radius:6px;background:#22312F"></div></div>
+    </sc-if>
+    <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="rise"><div style="font-size:12px;font-weight:600;color:#6FBFB6;margin-bottom:6px">ผ่าน schema · confidence 0.74</div>
+          <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.7;color:#E4ECEA"><li style="margin-bottom:4px">ไม่พบโคมไฟถนนในเฟรม</li><li style="margin-bottom:4px">มีวัสดุก่อสร้างกองกีดขวางทางเดิน</li><li style="margin-bottom:4px">ไม่มีหน้าร้านที่เปิดไฟ</li></ul></div>
+        <div class="rise d1" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;padding:16px;border-radius:16px;background:#22312F">
+          <div><div style="font-size:24px;font-weight:700">69</div><div style="font-size:12px;color:#A9BAB7">ก่อน</div></div>
+          <div><div style="font-size:24px;font-weight:700;color:#F2A08F">65</div><div style="font-size:12px;color:#A9BAB7">ถ้าไม่เปลี่ยน</div></div>
+          <div><div style="font-size:24px;font-weight:700;color:#B9A5E0">71</div><div style="font-size:12px;color:#A9BAB7">เส้นใหม่</div></div>
+        </div>
+        <div class="rise d2" style="font-size:14px;line-height:1.6;color:#C6D3D1">เส้นทางปรับแล้ว เลี่ยงไปตรอกที่มีไฟ เวลาเดิน 17.6 → 19.5 นาที · ผลนี้มาจาก fixture เพราะ Vision API ยังไม่ต่อ</div>
+        <button type="button" onClick="{{reset}}" style="align-self:flex-start;min-height:44px;font-size:14px;padding:10px 16px;border-radius:10px;border:1px solid #3C5057;background:transparent;color:#F4F1E9;cursor:pointer">เล่นอีกครั้ง</button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const p = (this.state && this.state.p) || 'idle';
+    return {
+      idle: p === 'idle', scan: p === 'scan', done: p === 'done',
+      go: () => { this.setState({ p: 'scan' }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ p: 'done' }), 1800); },
+      reset: () => { clearTimeout(this.t); this.setState({ p: 'idle' }); },
+    };
+  }
+}
+</script>
+</body>
+</html>

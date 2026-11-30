@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Comfort Router — เข้าสู่ระบบ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans Thai',Tahoma,sans-serif;color:#16211F;background:#F4F1E9;-webkit-font-smoothing:antialiased}
+a{color:#0E5C5F}a:hover{color:#0A4346}
+button,a,input,select{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0E5C5F;outline-offset:2px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:1800}to{stroke-dashoffset:0}}
+@keyframes ring{0%{r:8px;opacity:.6}100%{r:28px;opacity:0}}
+@keyframes shimmer{from{background-position:-500px 0}to{background-position:500px 0}}
+@keyframes scan{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(170px);opacity:0}}
+@keyframes shrink{from{width:var(--from)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.fade{animation:fade .8s ease both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}.d5{animation-delay:.4s}.d6{animation-delay:.48s}
+.route{stroke-dasharray:1800;animation:draw 1.6s cubic-bezier(.65,0,.25,1) .2s both}
+.ring{animation:ring 2s ease-out infinite}.flow{stroke-dasharray:6 10;animation:dash 1.2s linear infinite}
+.sk{background:linear-gradient(90deg,#ECE7DB 0,#F8F5EE 50%,#ECE7DB 100%);background-size:1000px 100%;animation:shimmer 1.4s linear infinite;border-radius:8px}
+.lift{transition:transform .2s ease,box-shadow .2s ease}.lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(22,33,31,.09)}
+.bar{transition:width .6s cubic-bezier(.2,.7,.2,1)}.shrink{animation:shrink 1.1s cubic-bezier(.6,0,.2,1) .6s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div style="display:flex;flex-wrap:wrap;min-height:900px;background:#FFFDF8">
+  <section aria-hidden="false" style="flex:1 1 460px;min-width:0;position:relative;background:#16211F;color:#F4F1E9;overflow:hidden;min-height:560px;box-sizing:border-box;padding:48px;display:flex;flex-direction:column;justify-content:space-between">
+    <svg viewBox="0 0 600 600" style="position:absolute;right:-120px;top:-60px;width:620px;height:620px;opacity:.16" aria-hidden="true">
+      <circle cx="420" cy="170" r="70" fill="#E9A979" class="fade"/>
+      <path d="M40 470 C160 400 190 300 300 320 S460 420 560 360" fill="none" stroke="#F4F1E9" stroke-width="14" stroke-linecap="round" class="route"/>
+    </svg>
+    <a href="Start.dc.html" style="position:relative;display:flex;align-items:center;gap:12px;text-decoration:none;color:#F4F1E9"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#16211F"/><circle cx="22" cy="11" r="4.2" fill="#E9A979"/><path d="M7 25 C12 22 13 16 18 17 S24 22 27 19" fill="none" stroke="#F4F1E9" stroke-width="2.4" stroke-linecap="round"/></svg><span style="font-weight:700;font-size:17px">Comfort Router</span></a>
+    <div class="rise" style="position:relative;max-width:460px">
+      <h1 style="margin:0;font-family:'Noto Serif Thai',Georgia,serif;font-size:44px;font-weight:700;line-height:1.3">เข้าสู่ระบบ<br>เมื่อคุณต้องการ</h1>
+      <p style="margin:16px 0 0;font-size:16px;line-height:1.75;color:#C6D3D1">ดูเส้นทางได้ทันทีโดยไม่ต้องล็อกอิน บัญชีจำเป็นเฉพาะตอนส่งภาพสภาพถนน บันทึกเส้นทาง หรือจัดการร้านค้า</p>
+    </div>
+    <ul class="rise d2" style="position:relative;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:14px;color:#C6D3D1">
+      <li style="display:flex;gap:12px;align-items:center"><span style="color:#6FBFB6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>ไม่ติดตามตำแหน่งต่อเนื่อง คุณเลือกต้นทางปลายทางเอง</li>
+      <li style="display:flex;gap:12px;align-items:center"><span style="color:#6FBFB6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>เก็บเบอร์โทรไว้ยืนยันตัวตนเท่านั้น ไม่ขาย ไม่ส่งต่อร้านค้า</li>
+      <li style="display:flex;gap:12px;align-items:center"><span style="color:#6FBFB6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>ลบบัญชีและข้อมูลทั้งหมดได้เองทุกเมื่อ</li>
+    </ul>
+  </section>
+  <section aria-label="ฟอร์มเข้าสู่ระบบ" style="flex:1 1 520px;min-width:0;box-sizing:border-box;padding:48px;display:flex;align-items:center;justify-content:center">
+    <div style="width:100%;max-width:460px;display:flex;flex-direction:column;gap:24px">
+      <div class="rise">
+        <h2 style="margin:0;font-size:28px;font-weight:700;line-height:1.4">เข้าสู่ระบบ</h2>
+        <p style="margin:4px 0 0;font-size:15px;color:#55656A;line-height:1.6">เลือกบทบาทของคุณ</p>
+      </div>
+
+      <div role="tablist" aria-label="บทบาท" class="rise d1" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:#EFEADF">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+          <button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="{{t.style}}font-size:14px;font-weight:600;padding:10px;border-radius:10px;border:none;cursor:pointer;min-height:44px;transition:background .25s,color .25s,box-shadow .25s">{{t.label}}</button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{isPhone}}" hint-placeholder-val="{{ true }}">
+        <div class="rise" style="display:flex;flex-direction:column;gap:16px">
+          <div>
+            <label for="phone" style="display:block;font-size:13px;font-weight:600;color:#55656A;margin-bottom:8px">เบอร์โทรศัพท์มือถือ</label>
+            <div style="display:flex;gap:8px">
+              <span style="display:flex;align-items:center;padding:0 14px;border-radius:12px;border:1.5px solid #E4DDCD;background:#F7F4EC;font-size:16px;font-variant-numeric:tabular-nums">+66</span>
+              <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="8X XXX XXXX" style="width:100%;box-sizing:border-box;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid #E4DDCD;background:#FFFFFF;color:#16211F;min-height:48px">
+            </div>
+            <div style="font-size:13px;color:#55656A;margin-top:8px;line-height:1.6">เราจะส่งรหัส 6 หลักทาง SMS รหัสมีอายุ 5 นาที</div>
+          </div>
+          <a href="Verify.dc.html" class="lift" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:16px;font-weight:700;padding:15px;border-radius:14px;border:none;background:#16211F;color:#FFFDF8;text-decoration:none;cursor:pointer;min-height:52px;box-sizing:border-box">ส่งรหัสยืนยัน</a>
+          <div style="padding:16px;border-radius:14px;background:{{noteBg}};font-size:14px;line-height:1.7;color:#3E4D51">{{note}}</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isAdmin}}" hint-placeholder-val="{{ false }}">
+        <div class="rise" style="display:flex;flex-direction:column;gap:16px">
+          <div><label for="em" style="display:block;font-size:13px;font-weight:600;color:#55656A;margin-bottom:8px">อีเมลองค์กร</label><input id="em" type="email" autocomplete="username" placeholder="[ชื่อ]@[องค์กร]" style="width:100%;box-sizing:border-box;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid #E4DDCD;background:#FFFFFF;color:#16211F;min-height:48px"></div>
+          <div><label for="pw" style="display:block;font-size:13px;font-weight:600;color:#55656A;margin-bottom:8px">รหัสผ่าน</label><input id="pw" type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid #E4DDCD;background:#FFFFFF;color:#16211F;min-height:48px"></div>
+          <a href="Verify.dc.html" class="lift" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:16px;font-weight:700;padding:15px;border-radius:14px;border:none;background:#16211F;color:#FFFDF8;text-decoration:none;cursor:pointer;min-height:52px;box-sizing:border-box">ต่อไป · ยืนยันขั้นที่สอง</a>
+          <div style="padding:16px;border-radius:14px;background:#EAE3F5;font-size:14px;line-height:1.7;color:#3E2B66">ผู้ดูแลต้องผ่านรหัสขั้นที่สองทุกครั้ง และทุกการเข้าถึงถูกบันทึก log ไว้ตรวจย้อนหลัง</div>
+        </div>
+      </sc-if>
+
+      <div class="rise d3" style="display:flex;align-items:center;gap:12px;color:#55656A;font-size:13px">
+        <span style="flex:1;height:1px;background:#E4DDCD"></span>หรือ<span style="flex:1;height:1px;background:#E4DDCD"></span>
+      </div>
+
+      <a href="Start.dc.html" class="rise d3 lift" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-radius:14px;border:1.5px solid #E4DDCD;text-decoration:none;color:#16211F">
+        <span style="display:flex;flex-direction:column"><span style="font-size:15px;font-weight:700">ใช้งานโดยไม่ล็อกอิน</span><span style="font-size:13px;color:#55656A;line-height:1.6">ดูและเปรียบเทียบเส้นทางได้ครบ · ส่งภาพและบันทึกไม่ได้</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16211F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <p class="rise d4" style="margin:0;font-size:12px;color:#55656A;line-height:1.7">การเข้าสู่ระบบถือว่ายอมรับ <a href="Consent.dc.html">เงื่อนไขและนโยบายความเป็นส่วนตัว</a> · ระบบไม่รับประกันความปลอดภัยของเส้นทาง</p>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const role = (this.state && this.state.role) || 'member';
+    const on = 'background:#FFFFFF;color:#16211F;box-shadow:0 2px 8px rgba(22,33,31,.1);';
+    const off = 'background:transparent;color:#55656A;';
+    const tabs = [['member', 'ผู้ใช้'], ['merchant', 'ร้านค้า'], ['admin', 'ผู้ดูแลระบบ']].map(([k, label]) => ({
+      label, sel: role === k ? 'true' : 'false', style: role === k ? on : off, pick: () => this.setState({ role: k }),
+    }));
+    return {
+      tabs, isPhone: role !== 'admin', isAdmin: role === 'admin',
+      note: role === 'merchant'
+        ? 'ร้านค้าใช้เบอร์โทรเข้าสู่ระบบเหมือนผู้ใช้ จากนั้นต้องยืนยันกิจการและยอมรับ 4 เพดานของ Sponsored Stop ก่อนเปิดป้ายได้'
+        : 'สมาชิกส่งภาพสภาพถนนและบันทึกเส้นทางได้ การล็อกอินช่วยกันภาพสแปมที่จะบิดคะแนนถนนของคนอื่น',
+      noteBg: role === 'merchant' ? '#FBEED9' : '#E3EFED',
+    };
+  }
+}
+</script>
+</body>
+</html>

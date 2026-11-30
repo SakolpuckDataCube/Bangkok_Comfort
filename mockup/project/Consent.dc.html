@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Comfort Router — ความยินยอม</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans Thai',Tahoma,sans-serif;color:#16211F;background:#F4F1E9;-webkit-font-smoothing:antialiased}
+a{color:#0E5C5F}a:hover{color:#0A4346}
+button,a,input,select{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0E5C5F;outline-offset:2px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:1800}to{stroke-dashoffset:0}}
+@keyframes ring{0%{r:8px;opacity:.6}100%{r:28px;opacity:0}}
+@keyframes shimmer{from{background-position:-500px 0}to{background-position:500px 0}}
+@keyframes scan{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(170px);opacity:0}}
+@keyframes shrink{from{width:var(--from)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.fade{animation:fade .8s ease both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}.d5{animation-delay:.4s}.d6{animation-delay:.48s}
+.route{stroke-dasharray:1800;animation:draw 1.6s cubic-bezier(.65,0,.25,1) .2s both}
+.ring{animation:ring 2s ease-out infinite}.flow{stroke-dasharray:6 10;animation:dash 1.2s linear infinite}
+.sk{background:linear-gradient(90deg,#ECE7DB 0,#F8F5EE 50%,#ECE7DB 100%);background-size:1000px 100%;animation:shimmer 1.4s linear infinite;border-radius:8px}
+.lift{transition:transform .2s ease,box-shadow .2s ease}.lift:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(22,33,31,.09)}
+.bar{transition:width .6s cubic-bezier(.2,.7,.2,1)}.shrink{animation:shrink 1.1s cubic-bezier(.6,0,.2,1) .6s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div style="min-height:900px;background:#F4F1E9;display:flex;justify-content:center;padding:48px 24px;box-sizing:border-box">
+  <div style="width:100%;max-width:720px;display:flex;flex-direction:column;gap:24px">
+    <div class="rise">
+      <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0E5C5F">ขั้นที่ 2 จาก 2 · ความเป็นส่วนตัว</div>
+      <h1 style="margin:8px 0 0;font-family:'Noto Serif Thai',Georgia,serif;font-size:44px;font-weight:700;line-height:1.3">คุณเลือกเองว่าเราใช้อะไรได้</h1>
+      <p style="margin:12px 0 0;font-size:16px;line-height:1.75;color:#3E4D51">มีข้อเดียวที่จำเป็นต่อการใช้บัญชี ที่เหลือเป็นทางเลือก ปิดไว้ก็ใช้หาเส้นทางได้ครบเหมือนเดิม และเปลี่ยนใจได้ทุกเมื่อที่หน้าบัญชี</p>
+    </div>
+
+    <section class="rise d1" aria-label="สิ่งที่เราไม่ทำ" style="padding:20px 24px;border-radius:18px;background:#16211F;color:#E4ECEA;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+      <div style="display:flex;gap:12px;font-size:14px;line-height:1.6"><span style="color:#6FBFB6;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>ไม่ติดตาม GPS ต่อเนื่อง</div>
+      <div style="display:flex;gap:12px;font-size:14px;line-height:1.6"><span style="color:#6FBFB6;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>ไม่ส่งเบอร์โทรให้ร้านค้า</div>
+      <div style="display:flex;gap:12px;font-size:14px;line-height:1.6"><span style="color:#6FBFB6;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>ไม่เผยแพร่ประวัติการเดินรายบุคคล</div>
+    </section>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+        <div class="lift" style="display:flex;gap:16px;align-items:flex-start;padding:20px 24px;border-radius:18px;background:#FFFFFF;border:1.5px solid {{it.border}};transition:border-color .25s">
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span id="{{it.id}}" style="font-size:16px;font-weight:700">{{it.title}}</span>
+              <span style="font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:{{it.tagBg}};color:{{it.tagFg}}">{{it.tag}}</span>
+            </div>
+            <p style="margin:6px 0 0;font-size:14px;line-height:1.7;color:#3E4D51">{{it.body}}</p>
+            <div style="font-size:12px;color:#55656A;margin-top:6px">เก็บไว้ {{it.keep}}</div>
+          </div>
+          <button type="button" role="switch" aria-checked="{{it.on}}" aria-labelledby="{{it.id}}" onClick="{{it.toggle}}" disabled="{{it.lock}}" style="flex:none;width:56px;height:32px;border-radius:999px;border:none;padding:3px;cursor:{{it.cursor}};background:{{it.track}};transition:background .25s;margin-top:4px">
+            <span style="display:block;width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,.2);transform:translateX({{it.x}}px);transition:transform .25s cubic-bezier(.2,.7,.2,1)"></span>
+          </button>
+        </div>
+      </sc-for>
+    </div>
+
+    <div class="rise d3" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <a href="Start.dc.html" class="lift" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:16px;font-weight:700;padding:15px;border-radius:14px;border:none;background:#16211F;color:#FFFDF8;text-decoration:none;cursor:pointer;min-height:52px;box-sizing:border-box;flex:1 1 240px;width:auto">บันทึกและเริ่มใช้งาน</a>
+      <span style="font-size:13px;color:#55656A;flex:1 1 240px;line-height:1.6">เปิดอยู่ {{onCount}} จาก 4 ข้อ · แก้ได้ที่ บัญชีของฉัน › ความเป็นส่วนตัว</span>
+    </div>
+    <p style="margin:0;font-size:12px;color:#55656A;line-height:1.7">ระยะเวลาเก็บข้อมูลในหน้านี้เป็นค่าที่ทีมเสนอสำหรับ pilot ต้องให้ผู้เชี่ยวชาญด้าน PDPA ตรวจก่อนใช้จริง</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = (this.state && this.state.on) || { photo: true };
+    const defs = [
+      { k: 'terms', title: 'เงื่อนไขการใช้บัญชี', tag: 'จำเป็น', body: 'ใช้เบอร์โทรเพื่อยืนยันว่าคุณเป็นคนจริง และติดต่อเมื่อบัญชีมีปัญหาเท่านั้น', keep: 'จนกว่าคุณจะลบบัญชี', req: true },
+      { k: 'photo', title: 'ส่งภาพสภาพถนน', tag: 'ทางเลือก', body: 'ภาพที่คุณส่งใช้ปรับคะแนนช่วงถนนนั้น ใบหน้าและป้ายทะเบียนจะถูกเบลอก่อนเก็บ', keep: '90 วัน แล้วเหลือแค่คะแนน' },
+      { k: 'trail', title: 'ข้อมูลการเดินแบบไม่ระบุตัวตน', tag: 'ทางเลือก', body: 'เราดูว่าคนเลือกเส้นไหนในช่วงเวลาไหน รวมผลเป็นระดับช่วงถนน ไม่ผูกกับตัวคุณ', keep: '12 เดือน' },
+      { k: 'offer', title: 'ข้อเสนอจากร้านค้าบนเส้นทาง', tag: 'ทางเลือก', body: 'แสดงร้านที่ผ่านเพดานเวลาและความสบาย พร้อมป้าย Sponsored ปิดไว้ก็ยังเห็นเส้นทางครบ', keep: 'ไม่เก็บ คำนวณตอนแสดงผล' },
+    ];
+    let count = 0;
+    const items = defs.map(d => {
+      const on = d.req || !!st[d.k];
+      if (on) count++;
+      return {
+        id: 'c-' + d.k, title: d.title, tag: d.tag, body: d.body, keep: d.keep,
+        tagBg: d.req ? '#16211F' : '#EFEADF', tagFg: d.req ? '#FFFDF8' : '#3E4D51',
+        on: on ? 'true' : 'false', lock: d.req ? 'disabled' : null, cursor: d.req ? 'not-allowed' : 'pointer',
+        track: on ? (d.req ? '#7C8C90' : '#0E5C5F') : '#D3CBB8', x: on ? 24 : 0,
+        border: on && !d.req ? '#0E5C5F' : '#E4DDCD',
+        toggle: () => { if (d.req) return; const n = Object.assign({}, st); n[d.k] = !n[d.k]; this.setState({ on: n }); },
+      };
+    });
+    return { items, onCount: count };
+  }
+}
+</script>
+</body>
+</html>
