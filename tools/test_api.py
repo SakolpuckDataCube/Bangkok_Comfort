@@ -9,6 +9,7 @@ caller ปลอมในไฟล์นี้ใช้เฉพาะเพื�
 """
 
 import base64
+import http.client
 import json
 import os
 import sys
@@ -280,6 +281,56 @@ class StatusTests(unittest.TestCase):
         ai = s.get("/api/status")["ai"]
         self.assertTrue(ai["assistant"])
         self.assertFalse(ai["vision"])
+
+
+class StaticTests(unittest.TestCase):
+    """ไฟล์ static ใน web/: index ของโฟลเดอร์, redirect เติม /, MIME และกัน path traversal"""
+
+    def setUp(self):
+        self.s = Server()
+        self.addCleanup(self.s.close)
+
+    def raw(self, path):
+        """GET ดิบผ่าน http.client เพื่อไม่ให้ตาม redirect เอง"""
+        conn = http.client.HTTPConnection("127.0.0.1", self.s.port, timeout=10)
+        self.addCleanup(conn.close)
+        conn.request("GET", path)
+        r = conn.getresponse()
+        return r.status, r.getheader("Content-Type") or "", r.getheader("Location"), r.read()
+
+    def test_dir_with_slash_serves_index(self):
+        code, ctype, _, body = self.raw("/app/")
+        self.assertEqual(code, 200)
+        self.assertTrue(ctype.startswith("text/html"), ctype)
+        self.assertIn(b'id="map"', body)
+
+    def test_dir_without_slash_redirects(self):
+        code, _, loc, _ = self.raw("/app")
+        self.assertEqual(code, 301)
+        self.assertEqual(loc, "/app/")
+
+    def test_double_slash_redirect_is_normalized(self):
+        code, _, loc, _ = self.raw("//app")
+        self.assertEqual(code, 301)
+        self.assertEqual(loc, "/app/")
+
+    def test_root_index(self):
+        code, ctype, _, _ = self.raw("/")
+        self.assertEqual(code, 200)
+        self.assertTrue(ctype.startswith("text/html"), ctype)
+
+    def test_txt_mime(self):
+        code, ctype, _, _ = self.raw("/app/vendor/MAPLIBRE-LICENSE.txt")
+        self.assertEqual(code, 200)
+        self.assertTrue(ctype.startswith("text/plain"), ctype)
+
+    def test_traversal_blocked(self):
+        with open(os.path.join(ROOT, "README.md"), "rb") as f:
+            readme = f.read()
+        for path in ("/app/../../README.md", "/../README.md", "/app/%2e%2e/%2e%2e/README.md"):
+            code, _, _, body = self.raw(path)
+            self.assertIn(code, (403, 404), path)
+            self.assertNotEqual(body, readme, path)
 
 
 def _penalty(route_dict, edges):

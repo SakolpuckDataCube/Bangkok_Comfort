@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comfort Router</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet">
+<!-- MapLibre GL 4.7.1 is vendored (BSD-3, see vendor/MAPLIBRE-LICENSE.txt) so the UI still loads without internet -->
+<link href="vendor/maplibre-gl.css" rel="stylesheet">
+<link href="app.css" rel="stylesheet">
+</head>
+<body data-phase="day">
+<a class="sr" href="#view">ข้ามไปเนื้อหา</a>
+<div id="mapwrap"><div id="map" role="region" aria-label="แผนที่ย่านเยาวราชถึงตลาดน้อย"></div></div>
+<div class="veil" id="veil" hidden></div>
+<header class="nav lift-2" id="nav" hidden></header>
+<div id="menus"></div>
+<main id="view" tabindex="-1"><p style="padding:120px 24px;text-align:center">กำลังโหลด…</p></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
