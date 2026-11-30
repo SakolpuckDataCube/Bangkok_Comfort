@@ -357,3 +357,14 @@ details.more[open] summary::after{content:"–"}
 @keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .offline{display:inline-flex;gap:6px;align-items:center;font-weight:600;color:var(--warn)}
+/* login QR card (qr.js) */
+.qrcard{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.qrcard h3{margin:0 0 10px;font-size:1.05rem}
+.qr-box{width:min(220px,100%);margin:0 auto 12px;background:#fff;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;line-height:0}
+.qr-box:empty{display:none}
+.qr-box svg{width:100%;height:auto;display:block}
+.qr-hint{margin:8px 0;color:var(--warn);font-weight:500}
+.qr-err{margin:8px 0;color:var(--accent);font-weight:600}
+.qr-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.qr-text{flex:1;min-width:0;font-size:.82rem;word-break:break-all;user-select:all;color:var(--ink-2)}
+.qr-row .btn{min-height:44px;min-width:44px}

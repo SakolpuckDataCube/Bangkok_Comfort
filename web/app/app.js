@@ -423,7 +423,9 @@ function pageLogin(v){
       <div class="or">หรือเข้าด้วยบัญชีตัวอย่าง</div>
       <div class="roles">${["traveler", "merchant", "surveyor"].map(k => { const R = ROLES[k]; return `<button class="role" data-role="${k}"><span class="ic">${ic(R.ic)}</span><span><b>${R.th}</b><span>${R.desc}</span></span>${ic("chev", "arr")}</button>`; }).join("")}</div>
       <button class="btn quiet block" id="guest" style="margin-top:12px">ลองใช้โดยไม่ลงชื่อ</button>
+      <div class="qrcard" id="qrCard" aria-labelledby="qrH"></div>
     </section></div>`;
+  if (window.mountLoginQR) mountLoginQR($("#qrCard"));
   const otp = $$(".otp input");
   $("#phone").addEventListener("input", e => { const d = e.target.value.replace(/\D/g, "").slice(0, 10); e.target.value = d.replace(/^(\d{3})(\d{0,3})(\d{0,4}).*/, (m, a, b, c) => [a, b, c].filter(Boolean).join("-")); });
   otp.forEach((el, i) => {
