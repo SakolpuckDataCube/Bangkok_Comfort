@@ -20,6 +20,7 @@
   .tag{font-size:0.75rem;padding:5px 10px;border-radius:999px}
   .tag.pilot{background:#e6f1ef;color:var(--teal)}
   .tag.mock{background:#fbeed9;color:var(--warn)}
+  .tag.osm{background:#e4eef8;color:#1f4e79}
   .tag.vision{background:#fde8e4;color:#8c2a1e}
   main{display:flex;flex-wrap:wrap;align-items:flex-start}
   #panel{flex:0 0 430px;min-width:320px;padding:20px;display:flex;
@@ -387,6 +388,11 @@ function buildProjection(nodes) {
 }
 const nodeById = {};
 const xy = (id) => { const n = nodeById[id]; return PROJ(n.lat, n.lon); };
+function edgePoints(e) {
+  if (e.geometry && e.geometry.length > 1)
+    return e.geometry.map(([la,lo]) => PROJ(la, lo).join(",")).join(" ");
+  return xy(e.from).join(",") + " " + xy(e.to).join(",");
+}
 
 // ---- map -----------------------------------------------------------------
 function drawMap() {
@@ -399,12 +405,13 @@ function drawMap() {
   const width = {arterial:11, local_street:8, market_alley:6, arcade:6, lane:5,
                  alley:5, footway:4};
   for (const e of PACK.edges) {
-    const [x1,y1] = xy(e.from), [x2,y2] = xy(e.to);
-    gBase.append(el("line", {x1,y1,x2,y2, stroke:"#d6cfbd",
-      "stroke-width":width[e.kind]||6, "stroke-linecap":"round"}));
+    // geometry จริงจาก OSM (หลายจุด) ถ้าไม่มีให้ลากเส้นตรงระหว่าง node (ฐาน schematic)
+    const pts = edgePoints(e);
+    gBase.append(el("polyline", {points:pts, fill:"none", stroke:"#d6cfbd",
+      "stroke-width":width[e.kind]||6, "stroke-linecap":"round", "stroke-linejoin":"round"}));
     if ((DATA.flagged_edges||[]).includes(e.id)) {
-      gBase.append(el("line", {x1,y1,x2,y2, stroke:"#c0392b", "stroke-width":4,
-        "stroke-linecap":"round", "stroke-dasharray":"7 6"}));
+      gBase.append(el("polyline", {points:pts, fill:"none", stroke:"#c0392b", "stroke-width":4,
+        "stroke-linecap":"round", "stroke-linejoin":"round", "stroke-dasharray":"7 6"}));
     }
   }
 
@@ -413,7 +420,9 @@ function drawMap() {
     (a,b) => (a.profile===focus?1:0) - (b.profile===focus?1:0));
   for (const r of order) {
     const on = (r.profile === focus);
-    const pts = r.nodes.map(n => xy(n).join(",")).join(" ");
+    const pts = (r.path && r.path.length)
+      ? r.path.map(([la,lo]) => PROJ(la, lo).join(",")).join(" ")
+      : r.nodes.map(n => xy(n).join(",")).join(" ");
     if (document.body.classList.contains("easy") && !on) continue;
     gRoute.append(el("polyline", {points:pts, fill:"none", class:"rl-"+r.profile,
       stroke:COLORS[r.profile], "stroke-width": on?10:5,
@@ -555,7 +564,8 @@ function renderVision() {
 function renderTags() {
   const d = DATA.data_labels;
   const t = [`<span class="tag pilot">Pilot corridor · ${d.total_edges} segment</span>`,
-             `<span class="tag mock">Mock data ${d.mock_edges}/${d.total_edges}</span>`];
+             `<span class="tag osm" title="ถนนและคะแนนคำนวณจาก OpenStreetMap ไม่ได้สำรวจจริง">OSM-derived ${d.osm_derived_edges||0}/${d.total_edges}</span>`,
+             `<span class="tag mock" title="kerb ความกว้างทางเท้า พื้นผิว และเวลาเปิดที่ OSM ไม่มี ยังเป็นค่าจำลอง">Mock data ${d.mock_edges}/${d.total_edges} · accessibility ยังจำลอง</span>`];
   if (d.vision_edges) t.push(`<span class="tag vision">Vision ปรับแล้ว ${d.vision_edges} segment</span>`);
   $("tags").innerHTML = t.join("");
 }
@@ -628,7 +638,9 @@ function updateStartSun() {
 async function reloadPack() {
   PACK = await (await fetch("/api/pack")).json();
   PACK.nodes.forEach(n => nodeById[n.id] = n);
-  buildProjection(PACK.nodes);
+  // ขอบแผนที่คิดจาก node และทุกจุดของ geometry เพราะเส้นจริงอาจเลยออกนอก node
+  buildProjection(PACK.nodes.concat(PACK.edges.flatMap(
+    e => (e.geometry || []).map(([lat, lon]) => ({lat, lon})))));
   renderFixtures();
   if (DATA) drawMap();
 }

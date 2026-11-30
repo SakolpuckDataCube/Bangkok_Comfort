@@ -91,6 +91,10 @@ def route_scores(pack, result, mix_override=None):
     if mock_edges:
         result.notes.append("Mock data %d/%d segment"
                             % (len(mock_edges), len(result.edges)))
+    osm_edges = [e for e in result.edges if e.get("data_label") == "osm_derived"]
+    if osm_edges:
+        result.notes.append("OSM-derived %d/%d segment (คำนวณจาก OpenStreetMap ไม่ได้สำรวจจริง)"
+                            % (len(osm_edges), len(result.edges)))
     return result
 
 

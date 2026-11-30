@@ -223,7 +223,11 @@ def edge_shade(edge, nodes, year, month, day, hour, minute=0, tz_hours=7.0):
 
     alt, az = solar_position(year, month, day, hour, minute,
                              lat_mid, lon_mid, tz_hours)
-    bearing = segment_bearing(a["lat"], a["lon"], b["lat"], b["lon"])
+    bearing = edge.get("bearing_deg")
+    if bearing is None:
+        # ฐาน schematic: edge เป็นเส้นตรง ใช้ทิศจากปลายทั้งสอง
+        # ถ้ามี geometry จริง import_osm.py ใส่ bearing_deg (ทิศถ่วงด้วยความยาว) ไว้ให้
+        bearing = segment_bearing(a["lat"], a["lon"], b["lat"], b["lon"])
 
     kind = edge.get("kind", "local_street")
     hw = edge.get("h_over_w") or DEFAULT_H_OVER_W.get(kind, 1.2)

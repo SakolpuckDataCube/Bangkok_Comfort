@@ -245,6 +245,8 @@ class DemoState(object):
             "data_labels": {
                 "mock_edges": sum(1 for e in edges.values()
                                   if e.get("score_data_label") == "mock"),
+                "osm_derived_edges": sum(1 for e in edges.values()
+                                         if e.get("score_data_label") == "osm_derived"),
                 "total_edges": len(edges),
                 "vision_edges": sum(1 for e in edges.values()
                                     if e.get("vision_applied")),
@@ -439,6 +441,7 @@ class DemoState(object):
             "edges": [
                 {"id": e["edge_id"], "from": e["from_node"], "to": e["to_node"],
                  "street_th": e["street_name_th"], "kind": e["kind"],
+                 "geometry": e.get("geometry", []),
                  "length_m": e["length_m"], "h_over_w": e["h_over_w"],
                  "awning_cover": e["awning_cover"],
                  "obstruction_score": e["obstruction_score"],

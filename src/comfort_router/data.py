@@ -34,6 +34,16 @@ def access_dict(e):
     }
 
 
+def parse_geometry(text):
+    """geometry ใน edges.csv เก็บเป็น "lon lat;lon lat;..." คืน [[lat, lon], ...]
+    ว่าง = ไม่มี geometry จริง (ฐาน schematic) ผู้เรียกวาดเส้นตรงระหว่าง node แทน"""
+    out = []
+    for pair in (text or "").split(";"):
+        pair = pair.strip()
+        if pair:
+            lon, lat = pair.split()
+            out.append([float(lat), float(lon)])
+    return out
 def _f(row, key, default=0.0):
     v = row.get(key, "")
     if v is None or str(v).strip() == "":
@@ -82,6 +92,10 @@ class DemoPack(object):
 
     def mock_edge_count(self):
         return sum(1 for e in self.edges.values() if e.get("data_label") == "mock")
+    def osm_derived_edge_count(self):
+        """edge ที่ geometry/คะแนนคำนวณจาก OSM (ไม่ได้สำรวจ) ดู tools/import_osm.py"""
+        return sum(1 for e in self.edges.values()
+                   if e.get("score_data_label") == "osm_derived")
 
     def copy_edges(self):
         """คัดลอกแบบตื้นพอให้แก้คะแนนได้โดยไม่กระทบต้นฉบับ"""
@@ -156,6 +170,9 @@ def load_demo_pack(pack_dir):
             "h_over_w": _f(r, "h_over_w", 1.2),
             "awning_cover": _f(r, "awning_cover", 0.2),
             "geometry_source": r.get("geometry_source", ""),
+            "geometry": parse_geometry(r.get("geometry", "")),
+            "bearing_deg": _f(r, "bearing_deg", None),
+            "osm_match": r.get("osm_match", ""),
             "data_label": r.get("data_label", "mock"),
             "vision_applied": False,
         }

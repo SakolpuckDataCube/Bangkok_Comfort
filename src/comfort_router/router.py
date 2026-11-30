@@ -55,8 +55,21 @@ class RouteResult(object):
         """ใช้เทียบว่าสองเส้นทางต่างกันจริงหรือไม่"""
         return tuple(self.nodes)
 
+    def path(self):
+        """เส้นทางจริงเป็น [[lat, lon], ...] ต่อ geometry ของแต่ละ edge ตามทิศที่เดิน
+        edge ที่ไม่มี geometry (ฐาน schematic) ไม่ถูกใส่ ให้ผู้เรียกวาดเส้นตรงระหว่าง node"""
+        out = []
+        for i, e in enumerate(self.edges):
+            g = e.get("geometry") or []
+            if not g:
+                return []
+            if e["from_node"] != self.nodes[i]:
+                g = g[::-1]
+            out.extend(g if not out else g[1:])
+        return out
     def to_dict(self):
         return {
+            "path": self.path(),
             "profile": self.profile_name,
             "label_th": self.label_th,
             "label_en": self.label_en,
