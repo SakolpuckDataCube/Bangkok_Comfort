@@ -381,3 +381,8 @@ body.walking .sheet,body.walking .sunpill,body.walking .mapnote{display:none}
 .qr-row{display:flex;gap:8px;align-items:center;margin-top:8px}
 .qr-text{flex:1;min-width:0;font-size:.82rem;word-break:break-all;user-select:all;color:var(--ink-2)}
 .qr-row .btn{min-height:44px;min-width:44px}
+
+/* ไอคอน inline ต้องมีขนาดเสมอ (กัน svg ขยายเต็มกล่อง เช่น กล่องอากาศ) ความจำเพาะต่ำ ไม่ทับกฎของ .btn/.chip ฯลฯ */
+#wx svg,p>svg{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
+.linkbtn{background:none;border:0;padding:4px 2px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;min-height:24px}
+.linkbtn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
